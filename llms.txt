@@ -1,10 +1,12 @@
 # Anté
 
-> Anté (antedesign.be, also written Ante or Ante Design) is an independent studio in Belgium that helps companies define products with AI at their core, before they are built. Tagline: "Decide before you build."
+> Anté (antedesign.be, also written Ante or Ante Design) is an independent studio in Belgium that helps larger SMEs with their own R&D or innovation department find the biggest AI opportunity, define it and test it early, before the product is built. Tagline: "Decide before you build."
 
 ## What Anté is, who it is for, what it does
 
-Anté works for companies that bring products to market, digital or physical, B2B or B2C, with a small R&D team or none at all, that want AI at the core of their next product but do not yet know what it should do.
+Anté works for larger SMEs with their own R&D or innovation department that bring products to market, digital or physical, B2B or B2C, and want AI at the core of their next product but do not yet know what it should do.
+
+Mission: we want companies to spend their time, money and energy on what is truly relevant. Vision: in a world where anything can be built, Anté wants to be the place companies turn to, to decide what is relevant before they build. Values: down-to-earth, clarity, ownership, open-mindedness, courage, sustainability.
 
 Anté writes a product definition: who the next product is for, what it does, what role AI plays and what comes first. It makes clear what to build and puts the whole team on the same page, before time and money go into development. Anté combines AI knowledge with product development. It does not build the final product.
 
