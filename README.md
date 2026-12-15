@@ -1,6 +1,6 @@
 # Anté — antedesign.be
 
-Static website for Anté, an independent studio that helps companies define products with AI at their core. Built as plain HTML/CSS/JS — no build step required.
+Static website for Anté, an innovation agency that helps companies put their time, money and energy into what really matters. Built as plain HTML/CSS/JS — no build step required.
 
 ---
 

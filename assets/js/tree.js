@@ -1,4 +1,4 @@
-/* Beslisboom op /approach/: drie ja/nee-vragen → het juiste startpunt. */
+/* Beslisboom op /approach/: twee ja/nee-vragen → het juiste startpunt. */
 (function () {
   'use strict';
   var root = document.getElementById('tree');
@@ -13,15 +13,13 @@
   var NL = document.documentElement.lang === 'nl'; // /nl/ pages: Dutch strings
 
   var OUT = NL ? {
-    exploration: ['Begin met een AI Opportunity Exploration.', 'In twee weken brengen we in kaart waar AI waarde toevoegt, en zeggen we welk idee het waard is om verder te gaan, of dat je beter niets doet.'],
-    definition: ['Begin met een AI Product Definition.', 'Het idee heb je. Wij helpen je vastleggen wat het product doet, voor wie, welke rol AI speelt en welke functies eerst komen, zodat je een bouwer kunt briefen.'],
-    prototype: ['Begin met Prototype & Validation.', 'Je weet wat je wilt bouwen. Zet een eerste versie voor echte gebruikers en meet de eerste tractie, voor de volledige bouw.'],
-    ready: ['Misschien ben je klaar om te bouwen.', 'Je weet wat je bouwt, en gebruikers hebben het gezien. Wil je een tweede blik voor je je vastlegt, dan is het gesprek gratis.']
+    scan: ['Begin met de opportuniteitsscan.', 'Je bent nog niet met AI begonnen. We zoeken waar beginnen zinvol is.'],
+    together: ['We kiezen samen de stap die past.', 'Je bent met AI gestart, maar ziet de return er nog niet van. We bekijken wat je hebt en kiezen samen de stap die past. De stappen blijven dezelfde; we stemmen ze af op waar je staat.'],
+    ready: ['Je ziet de return al.', 'Wil je een tweede blik op wat de volgende stap is, dan is het gesprek gratis.']
   } : {
-    exploration: ['Start with an AI Opportunity Exploration.', 'In two weeks we map where AI can add value, and tell you which idea is worth pursuing, or that it is better to do nothing.'],
-    definition: ['Start with an AI Product Definition.', 'You have the idea. We help you define what the product does, for whom, what role AI plays and which features come first, so you can brief a builder.'],
-    prototype: ['Start with Prototype & Validation.', 'You know what to build. Put a first version in front of real users and measure early traction, before the full build.'],
-    ready: ['You may be ready to build.', 'You know what to build, and users have seen it. If you want a second look before you commit, the review call is free.']
+    scan: ['Start with the Opportunity scan.', "You haven't started with AI yet. We find where it makes sense to begin."],
+    together: ['We pick the step together.', "You've started with AI, but don't see the return yet. We look at what you have and, together, pick the step that fits. The steps stay the same; we scale them to where you stand."],
+    ready: ['You already see the return.', 'If you want a second look at what the next step is, the review call is free.']
   };
 
   function setStep(n) {
@@ -47,9 +45,8 @@
     var step = +btn.closest('.tree-step').dataset.step;
     btn.closest('.tree-answers').querySelectorAll('.tree-btn').forEach(function (b) { b.classList.toggle('is-picked', b === btn); });
     var yes = btn.dataset.a === 'yes';
-    if (step === 1) { yes ? setStep(2) : show('exploration'); }
-    else if (step === 2) { yes ? setStep(3) : show('definition'); }
-    else { show(yes ? 'ready' : 'prototype'); }
+    if (step === 1) { yes ? setStep(2) : show('scan'); }
+    else { show(yes ? 'ready' : 'together'); }
   });
 
   reset.addEventListener('click', function () {

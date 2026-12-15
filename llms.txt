@@ -1,18 +1,18 @@
 # Anté
 
-> Anté (antedesign.be, also written Ante or Ante Design) is an independent studio in Belgium that helps companies define products with AI at their core, before they are built. Tagline: "Decide before you build."
+> Anté (antedesign.be, also written Ante or Ante Design) is an innovation agency in Belgium that helps companies put their time, money and energy into what really matters: detect, define, deliver. Tagline: "Decide before you build."
 
 ## What Anté is, who it is for, what it does
 
-Anté works for companies that bring products to market, digital or physical, B2B or B2C, with a small R&D team or none at all, that want AI at the core of their next product but do not yet know what it should do.
+Anté works for CEOs of SMEs with an R&D or innovation team. They know they have to do something with AI to stay future-proof, but not where it pays off most.
 
-Anté writes a product definition: who the next product is for, what it does, what role AI plays and what comes first. It makes clear what to build and puts the whole team on the same page, before time and money go into development. Anté combines AI knowledge with product development. It does not build the final product.
+Anté spots, defines and implements what pays off most for a company: in its product, its process or its customer experience. AI is part of that. Anté does not push one fixed solution or tool, and combines knowledge of AI with knowledge of innovation and product development.
 
-Three services, each scaled to the project:
+Three steps, always the same, scaled to where the company stands:
 
-- AI Opportunity Exploration: for when you are torn between ideas, or don't know yet where AI fits. Ends with an opportunity map of scored opportunities and a clear go or no-go.
-- AI Product Definition: for when you know which idea and want it built right. Conversations with stakeholders, a working session with the team, then a product definition on one page, with appendices and a brief a builder can quote on.
-- Prototype & Validation: for when you have a definition and want it tested with real users.
+- Opportunity scan: where AI, automation or digitalisation can matter in the product, process or customer experience. Each opportunity is scored on value, feasibility and risk. Ends with a clear go or no-go.
+- Definition: how to solve that opportunity. Conversations with the people in the company, a working session with the team, then one page that says what the solution does, for whom, what role AI plays and what comes first.
+- Implementation: putting the solution into practice together with the company, so it understands what the solution does and how it works.
 
 Every project starts with a free 30-minute call.
 
@@ -25,7 +25,7 @@ Company: Anté VOF, company number BE 1041.127.724. Contact: https://antedesign.
 ## Key pages
 
 - [Home](https://antedesign.be/): what Anté does, in short
-- [Approach](https://antedesign.be/approach/): the three services, who they are for, how a project starts
+- [Approach](https://antedesign.be/approach/): the three steps, who they are for, how a project starts
 - [Example product definition](https://antedesign.be/example/): a fictional one-page AI product definition
 - [AI Product Check](https://antedesign.be/check/): nine questions about a product idea, answered with the questions Anté would ask
 - [Cases](https://antedesign.be/cases/): KU Leuven and Novare
@@ -37,7 +37,7 @@ Company: Anté VOF, company number BE 1041.127.724. Contact: https://antedesign.
 Anté werkt in het Nederlands en het Engels. De belangrijkste pagina's bestaan in beide talen.
 
 - [Home (NL)](https://antedesign.be/nl/): wat Anté doet
-- [Aanpak](https://antedesign.be/nl/aanpak/): de drie diensten, voor wie, hoe een project start
+- [Aanpak](https://antedesign.be/nl/aanpak/): de drie stappen, voor wie, hoe een project start
 - [Voorbeeld van een productdefinitie](https://antedesign.be/nl/voorbeeld/): een fictieve AI-productdefinitie op één pagina
 - [AI Product Check (NL)](https://antedesign.be/nl/check/): negen vragen over een productidee
 - [Cases (NL)](https://antedesign.be/nl/cases/): KU Leuven en Novare
