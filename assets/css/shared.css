@@ -2911,7 +2911,7 @@ p + h2 {
 @media (max-width: 900px) { .why-grid--fit { grid-template-columns: 1fr; } }
 
 /* ── Approach: three starting points ────────────────────── */
-.starts { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
+.starts { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2vw, 24px); }
 .start-card {
   display: flex; flex-direction: column; align-items: flex-start;
   background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-card);
@@ -3030,4 +3030,30 @@ p + h2 {
   letter-spacing: 0;
   border-bottom: none;
   opacity: 0.7;
+}
+
+/* ── Menu fixes (16/12/2026) ───────────────────────────────
+   1. The nav "Book a call" button turned frosted blue on hover, so it looked
+      like a second "AI Product Check" button. It now stays green, one shade darker.
+   2. On the hamburger layout the small floating EN | NL pill is too small to tap
+      and sits over the content; the language link in the mobile menu is used
+      instead, as a clear pill button. */
+.nav .btn-primary:hover,
+.mobile-menu-cta.btn-primary:hover {
+  background-color: #17503f;
+  border-color: #17503f;
+  color: var(--white);
+  transform: none;
+}
+@media (max-width: 860px) {
+  .lang-switch { display: none; }
+}
+.mobile-menu-links li.mobile-menu-lang a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: 1px solid var(--charcoal);
+  border-radius: 999px;
+  font-size: 15px;
+  opacity: 1;
 }
