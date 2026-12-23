@@ -4,11 +4,11 @@
     python3 scripts/en.py           schrijft en/
     python3 scripts/en.py --check   schrijft niets, faalt als en/ niet klopt met het Nederlands
 
-Het zet ook de witte balk bovenaan (balk.json) op elke pagina. Pas nooit iets aan in en/.
+Het zet ook de witte balk bovenaan (balk.json) op elke pagina en de openingsanimatie (intro.json) op de startpagina. Pas nooit iets aan in en/.
 Wijzig de Nederlandse pagina, zet de vertaling van elke nieuwe zin in scripts/en.json en
 draai dit script. Een zin zonder vertaling is een fout.
 """
-import html, json, re, sys
+import hashlib, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +20,7 @@ for p in sorted((ROOT / "cases").glob("*/index.html")):
 T = json.loads((ROOT / "scripts/en.json").read_text(encoding="utf-8"))
 BALK = json.loads((ROOT / "balk.json").read_text(encoding="utf-8"))   # de witte balk bovenaan, leeg = geen balk
 T[BALK["nl"]] = BALK["en"]
+INTRO_FOUT = 'intro.json moet {"aan": true} of {"aan": false} zijn'
 missing = {}
 
 
@@ -130,9 +131,36 @@ def balk(check):
     return bad
 
 
+def intro(check):
+    """Zet de openingsanimatie op de startpagina of haalt ze er volledig uit, volgens intro.json."""
+    try:
+        aan = json.loads((ROOT / "intro.json").read_text(encoding="utf-8"))["aan"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return [INTRO_FOUT]
+    if not isinstance(aan, bool):
+        return [INTRO_FOUT]
+    f = ROOT / "index.html"
+    s = f.read_text(encoding="utf-8")
+    out = re.sub(r"<!--intro-->.*?<!--/intro-->\n?", "", s, flags=re.S)
+    if aan:
+        v = {n: hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:10] for n in ("intro.js", "intro.css")}
+        kop = f'<!--intro--><script src="/intro.js?v={v["intro.js"]}"></script><link rel="stylesheet" href="/intro.css?v={v["intro.css"]}"><!--/intro-->\n'
+        laag = '<!--intro--><div class="opening" hidden><button class="link over-knop" type="button">Overslaan</button></div><!--/intro-->\n'
+        for voor, stuk in ((r'(?=<link rel="stylesheet" href="/stijl\.css)', kop), (r"(?<=<body>\n)", laag)):
+            out, n = re.subn(voor, lambda m: stuk, out, count=1)
+            if not n:
+                return ["index.html: plaats voor de openingsanimatie ontbreekt"]
+    if out == s:
+        return []
+    if check:
+        return ["index.html klopt niet met intro.json of met intro.css en intro.js, draai python3 scripts/en.py"]
+    f.write_text(out, encoding="utf-8")
+    return []
+
+
 def main():
     check = "--check" in sys.argv
-    bad = balk(check)
+    bad = balk(check) + intro(check)
     pages = [build(nl) for nl in NL]
     if missing:
         for t, p in missing.items():

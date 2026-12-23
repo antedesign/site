@@ -13,6 +13,7 @@ en/                                         Engelse versie, gemaakt door scripts
 stijl.css, hoeken.css, site.js, fonts/      stijl en gedrag van de pagina's hierboven
 beeld/                                      foto's en het deelbeeld (delen.jpg, delen-en.jpg)
 balk.json                                   tekst van de witte balk bovenaan
+intro.json, intro.css, intro.js             openingsanimatie van de startpagina, aan of uit
 insights/, tools/, assets/, posts-src/      blog en gratis tools, in het Engels, met een eigen stijl (assets/css/shared.css)
 nl/, about/, approach/, check/, example/, scorecard/   enkel doorverwijzingen van oude adressen, laten staan
 scripts/                                    hulpscripts, komen niet online (_config.yml)
@@ -31,6 +32,9 @@ De repo is publiek. Zet er geen interne notities, klantgegevens of sleutels in.
 
 **De witte balk bovenaan:** pas `balk.json` aan en draai stap 3 en 4. Een lege tekst bij `nl` haalt de balk weg.
 De maand na "case in" springt vanzelf mee: er staat altijd de volgende maand, dus op de 1e verspringt hij (`site.js`).
+
+**De openingsanimatie:** zet in `intro.json` `{"aan": true}` of `{"aan": false}` en draai stap 3 en 4. Bij `false` laadt de startpagina er niets van.
+Ze speelt enkel als je van buiten de site komt of herlaadt. Na een overname van `index.html` zet stap 3 ze vanzelf terug.
 
 **Stijl of script aangepast?** De versiecode achter `stijl.css?v=`, `site.js?v=` en `shared.css?v=` zijn de
 eerste 10 tekens van `shasum <bestand>`. De controle zegt welke code het moet zijn.

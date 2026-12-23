@@ -3,5 +3,6 @@ exclude:
   - README.md
   - CLAUDE.md
   - balk.json
+  - intro.json
   - scripts/
   - posts-src/
