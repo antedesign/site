@@ -8,12 +8,12 @@ doubt, it is a violation. A skipped post costs nothing; a wrong post is public.
 **R1. Nothing internal, ever.** No project, programme, partner, client, student, teacher,
 colleague, meeting, document, number, hour, budget, plan or opinion that comes from anything
 other than a public page you opened this run. This holds for the Anté internal repository,
-the DesignWorks project, any university course, any interview or workshop, and anything
+any project, any university course, any interview or workshop, and anything
 heard or read in a session, a note or a chat.
 
-**R2. AIPPD, DesignWorks and PO-1 are never named, linked, hinted at or paraphrased.** Not
-as a source, example, anecdote, event ("a launch event in Ghent"), partner list or thank-you.
-No indirect version either: no "a design education project in Belgium", no "recently at an
+**R2. Nothing on the private term list is ever named, linked, hinted at or paraphrased.** The
+list is not in this public repository (README, "The private term list"). Not as a source,
+example, anecdote, event, partner list or thank-you. No indirect version either: no "recently at an
 industry event", no "students we spoke to". Anté's own claim about its work is limited to what
 antedesign.be already says publicly.
 

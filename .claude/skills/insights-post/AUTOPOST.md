@@ -9,8 +9,8 @@ scripts do that work for you and cost almost no tokens.
 Read `.claude/skills/insights-post/GUARDRAILS.md` first (about 60 lines, numbered R1 to R16).
 It is the law for every post. The ones that decide everything:
 
-1. **Nothing internal, and AIPPD is never named or hinted at (R1, R2).** The DesignWorks
-   project, AIPPD, PO-1, any course, student, teacher, partner, client, meeting or note: not
+1. **Nothing internal, and nothing on the private term list (R1, R2).** Any internal
+   project, any course, student, teacher, partner, client, meeting or note: not
    as a source, not as an example, not anonymised, not as "a recent event". Work in
    `antedesign/site` only. If another repository is attached to the session, never open,
    list, search or read it, and never copy anything from it. If you notice that you know
@@ -33,7 +33,7 @@ It is the law for every post. The ones that decide everything:
 
 ```bash
 git checkout main && git pull -q origin main
-python3 scripts/check-post.py --selftest      # must print PASS, else stop: the guards are broken
+python3 scripts/check-post.py --selftest      # must print PASS, else stop: the guards are broken or the private term list is missing
 cat posts-src/config.json
 python3 scripts/next-topic.py
 ls posts-src/*.json | tail -1   # newest source; check its "published" date
@@ -67,7 +67,7 @@ default sonnet) with this prompt, filling the braces from `next-topic.py` output
 > primary source (or `none`). If the key paper cannot be opened, start the answer with
 > `BLOCKED:` and the reason. Do not include any claim you did not read on the page. Quote at
 > most 20 verbatim words per row and copy nothing else from a page. Use public pages only, and
-> return no personal data. Never mention or search for AIPPD, DesignWorks or PO-1.
+> return no personal data. Never search for or mention internal Anté projects.
 
 Save the table to `posts-src/<slug>.research.md` (slug: lowercase words with hyphens that
 contain the target search). If it starts with `BLOCKED`, mark nothing, post nothing: open
@@ -118,7 +118,7 @@ Attribution rules, checked by script and by agents (full list in GUARDRAILS.md):
 states a date, number or finding names the author and year and links the page, in the same
 paragraph; quote only with curly quotation marks, verbatim from the research table, at most 25
 words and at most 3 times; otherwise paraphrase in your own words and structure; never name or
-hint at AIPPD, DesignWorks, PO-1 or anything internal; never write that Anté interviewed, tested
+hint at any internal project or anything internal; never write that Anté interviewed, tested
 or surveyed anyone; mark invented examples "illustrative"; label Anté's own reasoning "our view".
 
 Voice rules, checked by script: no em-dashes or en-dashes (use comma, colon, full stop);
@@ -148,6 +148,9 @@ python3 scripts/check-post.py <slug> --diff origin/main
 ```
 
 `check-post` prints failures only. Fix the JSON (never the generated HTML), rebuild, recheck.
+A hit on the private term list shows only a line number: look it up in the list, remove the
+passage, and never write the term in a file, commit, pull request or report. No list means the
+script stops with exit code 2: stop the run and report that the list is missing.
 It enforces: hard firewall terms in every file the post touches (R1, R2), claimed experience
 (R3), every source referenced in the text and opened (R4), quotation limits and verbatim
 traceability plus no eight-word runs copied from the research quotes (R5), no external
@@ -167,10 +170,10 @@ each bullet citing a rule number and quoting the passage.
 prompt, sources from the JSON), the research file, and GUARDRAILS.md sections A and C.
 > You are a paranoid confidentiality reviewer for the public website of Anté, an innovation
 > agency that helps companies put their time, money and energy into what really matters. The post may contain nothing from non-public sources. It must
-> never mention or hint at the AIPPD programme or event, the DesignWorks project, PO-1, any
+> never mention or hint at any internal project, programme or event, any
 > university course, student, teacher, partner, client, meeting, workshop or internal note,
 > not even anonymised or rephrased. Report: (1) any passage that could come from non-public
-> knowledge; (2) any mention or hint of AIPPD, DesignWorks, PO-1, an event, programme,
+> knowledge; (2) any mention or hint of an internal project, an event, programme,
 > course or partner; (3) any claimed Anté experience, interview, survey or research (R3);
 > (4) any private person, contact detail or personal data (R9); (5) insider-sounding phrases
 > such as "recently", "a team we know", "in our sessions"; (6) any promise, guarantee,
