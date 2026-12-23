@@ -3,10 +3,12 @@
    7,8 s de rest verdwijnt en de titel blijft staan, 9,2 s de site opent rond die titel, 10,2 s klaar */
 html.opening-aan::before{content:"";position:fixed;inset:0;z-index:999;background:var(--groen)}
 html.opening-aan .opening{display:block!important;position:fixed;inset:0;z-index:1000;overflow:hidden;color:#fff;touch-action:none}
-.opening .over-knop{--r:10px;position:absolute;top:max(16px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));z-index:1;min-height:48px;padding:8px 20px}
+/* overslaan: gewone tekst met een lijn, het klikvlak eromheen is groter. Wit op groen, donker zolang de tegels eronder staan */
+.opening .over-knop{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:1;min-height:48px;padding:10px 12px;border:0;background:none;color:#fff;cursor:pointer}
 .opening .doek,.opening .mat{position:absolute;inset:0}
 /* de site opent: de laag zakt onder de pagina */
-html.opening-landt::before{content:none!important}html.opening-landt .opening{z-index:0}.loopt .over-knop{animation:weg .2s 9s both}@keyframes weg{to{opacity:0}}
+html.opening-landt::before{content:none!important}html.opening-landt .opening{z-index:0}.loopt .over-knop{animation:tint 8.7s both,weg .2s 9s both}@keyframes weg{to{opacity:0}}
+@keyframes tint{0%,43%{color:#fff}44.2%,93.4%{color:var(--inkt)}94.6%,100%{color:#fff}}
 
 /* tegels: het product krijgt alle plaats. De beweging staat in intro.js */
 .tegels{--in:clamp(10px,1.6vw,24px)}.tegels,.tegels div{position:absolute;inset:0}.tegels{background:#fff}.tegels div{background:var(--grijs)}.tegels .groen{background:var(--groen)}

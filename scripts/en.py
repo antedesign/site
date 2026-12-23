@@ -145,7 +145,7 @@ def intro(check):
     if aan:
         v = {n: hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:10] for n in ("intro.js", "intro.css")}
         kop = f'<!--intro--><script src="/intro.js?v={v["intro.js"]}"></script><link rel="stylesheet" href="/intro.css?v={v["intro.css"]}"><!--/intro-->\n'
-        laag = '<!--intro--><div class="opening" hidden><button class="knop a over-knop" type="button"><span>Overslaan</span></button></div><!--/intro-->\n'
+        laag = '<!--intro--><div class="opening" hidden><button class="link over-knop" type="button">Overslaan</button></div><!--/intro-->\n'
         for voor, stuk in ((r'(?=<link rel="stylesheet" href="/stijl\.css)', kop), (r"(?<=<body>\n)", laag)):
             out, n = re.subn(voor, lambda m: stuk, out, count=1)
             if not n:
