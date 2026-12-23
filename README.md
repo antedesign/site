@@ -192,9 +192,18 @@ A scheduled Claude Code routine publishes one post every other night, from topic
 | Source of a post | `posts-src/<slug>.json` + `.research.md` + `.review.md` | The text, the verified-claims table and the reviewer's verdict. Generated HTML is never edited by hand. |
 | Renderer | `scripts/build-post.py` | Page, cover (SVG + PNG), index card, sitemap, queue status. |
 | Gates | `scripts/check-post.py` | Voice rules, length, structure, firewall terms, numbers traceable to research, JSON-LD, links return 200. |
-| Guardrails | `.claude/skills/insights-post/GUARDRAILS.md` | 16 numbered rules: confidentiality (AIPPD and DesignWorks never named), copyright and attribution, people and companies, scope and safety. |
-| Hard terms | `scripts/firewall-terms.txt` | Terms that fail a post in any file it touches. Empty or missing file fails closed. `python3 scripts/check-post.py --selftest` proves the guards still catch them. |
+| Guardrails | `.claude/skills/insights-post/GUARDRAILS.md` | 16 numbered rules: confidentiality (nothing internal, and nothing on the private term list), copyright and attribution, people and companies, scope and safety. |
+| Private term list | `~/.config/ante-site/firewall-terms.txt`, **not in this repository** | Terms that fail a post in any file it touches. A missing, empty or incomplete list stops the check with exit code 2. See "The private term list" below. |
 | Settings | `posts-src/config.json` | `"autopublish": false` makes the routine open a pull request and stop, for review before anything goes live. |
+
+**The private term list.** This repository is public and GitHub Pages publishes its files, so the
+list never goes in here (`.gitignore` blocks the file name). `check-post.py` reads it from
+`~/.config/ante-site/firewall-terms.txt`, or from the path in the environment variable
+`ANTE_FIREWALL_TERMS_FILE`. A machine or cloud environment without the list cannot check or publish
+a post: put the file there first, by hand. `python3 scripts/check-post.py --selftest` must print
+`PASS selftest`. A hit is reported as a line number in the list, never as the term. Format: one
+term per line, `#` for a comment, a plain line matches anywhere in any case, `=` in front matches
+one exact word.
 
 Nothing is published unless a topic is approved, the scripted gates pass (including a scope guard
 that fails if any file outside the post's own set changed) and three independent agents all say PASS:

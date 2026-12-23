@@ -17,7 +17,7 @@ content, published as a static page under `/insights/<slug>/`.
 
 **This skill runs in the `site` repository and nowhere else.**
 
-Nothing from Anté's internal repository (the bedrijfsbrein) may appear on the
+Nothing from Anté's internal repository may appear on the
 website. Not client names, not project details, not internal strategy, pricing,
 positioning drafts, meeting notes, roadmap items or research. Not paraphrased,
 not "anonymised", not as an example.
