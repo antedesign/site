@@ -85,7 +85,10 @@ def main():
     titels, beschrijvingen = {}, {}
     for u, p in P.items():
         t = paginas[u][1]
+        voorlopig = 'class="klein voorlopig"' in t  # case met voorbeeldtekst: mag online, maar blijft uit Google
         for m in re.finditer(VERBODEN, t):
+            if voorlopig and m[0] == "Voorbeeldtekst":
+                continue
             fout(u, f"hoort niet online: {m[0]}")
         for l in p.links + ([p.refresh] if p.refresh else []):
             s = urlsplit(l)
@@ -121,8 +124,8 @@ def main():
             elif w in uniek:
                 fout(u, f"zelfde {naam} als {uniek[w]}")
             uniek[w] = u
-        if "noindex" in (p.meta.get("robots") or ""):
-            fout(u, "staat op noindex")
+        if ("noindex" in (p.meta.get("robots") or "")) != voorlopig:
+            fout(u, "voorbeeldtekst zonder noindex" if voorlopig else "staat op noindex")
         if p.canonical != BASE + u:
             fout(u, f"canonical is {p.canonical}")
         if not p.lang:
@@ -146,7 +149,7 @@ def main():
     if 'data-koppeling=""' in paginas["/contact/"][1]:
         fout("/contact/", "het formulier is nog niet gekoppeld (data-koppeling is leeg), antwoorden gaan verloren")
     kaart = re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text())
-    wil = {BASE + u for u, p in P.items() if not p.refresh and u != "/404.html"}
+    wil = {BASE + u for u, p in P.items() if not p.refresh and u != "/404.html" and "noindex" not in (p.meta.get("robots") or "")}
     for x in sorted(set(kaart) ^ wil):
         fout("sitemap.xml", ("te veel: " if x in kaart else "ontbreekt: ") + x)
     for x in re.findall(r"\((https://antedesign\.be[^)]*)\)", (ROOT / "llms.txt").read_text()):
