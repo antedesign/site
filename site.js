@@ -111,7 +111,7 @@ const vak=een('.vraagvak');if(vak){const st=[...vak.querySelectorAll('.stap')],r
   oud.hidden=true;oud.getAnimations().forEach(x=>x.cancel());nieuw.hidden=false;nu=n;kopje();if(nieuw.dataset.p==='afspraak'){stuurVragen();if(!een('#agendavak').hidden)agenda()}
   groei(h);komt([...nieuw.querySelectorAll('h3,.opties>*,h3~.klein,textarea,.verder,.keuze,[role=tabpanel],h3~p')],40*kant);
   nieuw.querySelector('h3').focus({preventScroll:true});naarBoven();bezig=false};
- const verder=n=>{if(bezig)return;weg.push(nu);toon(n)};
+ const verder=n=>{if(bezig)return;weg.push(nu);if(st[n].dataset.p[0]==='v')stuurVragen('bezig');toon(n)};
  // antwoord kiezen gaat meteen door. Bij "Iets anders" schuift eerst een veld open
  st.forEach((s,i)=>{const knoppen=[...s.querySelectorAll('.opties>button')],eigen=s.querySelector('.eigen');
   knoppen.forEach(b=>b.onclick=()=>{if(bezig)return;knoppen.forEach(x=>x.setAttribute('aria-pressed',x===b));s.querySelector('input[type=hidden]').value=b.dataset.waarde||b.textContent;const h=rail.offsetHeight,anders=b.hasAttribute('data-anders');
@@ -126,21 +126,24 @@ const vak=een('.vraagvak');if(vak){const st=[...vak.querySelectorAll('.stap')],r
  const tabs=[...vak.querySelectorAll('[role=tab]')],kies=(t,focus)=>{const h=rail.offsetHeight;tabs.forEach(x=>{const aan=x===t;x.setAttribute('aria-selected',aan);x.tabIndex=aan?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!aan});
   een('.keuze').style.setProperty('--kant',tabs.indexOf(t));if(focus)t.focus();groei(h);komt([document.getElementById(t.getAttribute('aria-controls'))],tabs.indexOf(t)?24:-24);if(t===tabs[0])agenda()};
  tabs.forEach((t,i)=>{t.onclick=()=>{if(t.getAttribute('aria-selected')!=='true')kies(t)};t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();kies(tabs[1-i],true)}}});
- // antwoorden bewaren: naar het Google-script uit de map koppeling. Zolang er geen adres is, wordt er niets verstuurd
- const adres=vak.dataset.koppeling,code=(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,18);let vorige='';
+ // antwoorden bewaren na elke vraag, alles van 1 bezoeker onder 1 code: naar het Google-script uit de map koppeling. Zolang er geen adres is, wordt er niets verstuurd
+ const adres=vak.dataset.koppeling,code=(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,18);let vorige='',nr=0;
  const waarde=n=>vak.elements[n]?.value.trim()||'';
  const antwoorden=()=>[1,2,3,4].map(i=>({keuze:waarde('vraag-'+i),eigen:waarde('vraag-'+i)==='Iets anders'?waarde('eigen-'+i):''})).concat({keuze:'',eigen:waarde('vraag-5')});
  const stuur=async(soort,extra={})=>{if(!adres)return false;const stop=new AbortController(),t=setTimeout(()=>stop.abort(),15000);
-  try{const r=await fetch(adres,{method:'POST',body:JSON.stringify({soort,code,website:waarde('website'),antwoorden:antwoorden(),...extra}),signal:stop.signal});if(!(await r.json()).ok)throw Error('geweigerd');return true}finally{clearTimeout(t)}};
- const stuurVragen=()=>{const a=antwoorden(),nieuw=JSON.stringify(a);if(nieuw===vorige||!a.some(x=>x.keuze||x.eigen))return;vorige=nieuw;stuur('vragen').catch(()=>{vorige=''})};
+  try{const r=await fetch(adres,{method:'POST',keepalive:true,body:JSON.stringify({soort,code,nr:++nr,website:waarde('website'),antwoorden:antwoorden(),...extra}),signal:stop.signal});if(!(await r.json()).ok)throw Error('geweigerd');return true}finally{clearTimeout(t)}};
+ const stuurVragen=(soort='vragen')=>{const a=antwoorden(),nieuw=soort+JSON.stringify(a);if(nieuw===vorige||!a.some(x=>x.keuze||x.eigen))return;vorige=nieuw;stuur(soort).catch(()=>{vorige=''})};
  // na het boeken: de kop en de tekst veranderen, de bevestiging van cal.com blijft eronder staan
  const staatVast=()=>{const s=st[welk('afspraak')],p=een('#agendavak>.tekst');s.querySelector('h3').textContent=taal('Je gesprek staat vast','Your call is booked');p.textContent=taal('Je krijgt een bevestiging per mail. We lezen je antwoorden op voorhand, zodat we meteen kunnen beginnen.','You get a confirmation by email. We read your answers beforehand, so we can start right away.');p.setAttribute('role','status');een('.keuze').hidden=een('#agendavak>.klein').hidden=true;weg.length=0;kopje();naarBoven()};
  // de agenda laadt pas als iemand zover is
- let geladen=false,geboekt=false;const agenda=()=>{if(geladen)return;geladen=true;
+ let geladen=false,geboekt=null;const agenda=()=>{if(geladen)return;geladen=true;
   (function(C,A,L){let p=(a,ar)=>a.q.push(ar),d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement('script')).src=A;cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)},n=ar[1];api.q=api.q||[];if(typeof n==='string'){cal.ns[n]=cal.ns[n]||api;p(cal.ns[n],ar);p(cal,['initNamespace',n])}else p(cal,ar);return}p(cal,ar)}})(window,'https://app.cal.com/embed/embed.js','init');
   Cal('init','gesprek',{origin:'https://cal.com'});Cal.ns.gesprek('inline',{elementOrSelector:'#agenda',config:{layout:'month_view',theme:'light',duration:'30'},calLink:vak.dataset.cal});
   Cal.ns.gesprek('ui',{theme:'light',cssVarsPerTheme:{light:{'cal-brand':'#206A5B'}},hideEventTypeDetails:false,layout:'month_view'});
-  ['bookingSuccessfulV2','bookingSuccessful'].forEach(action=>Cal.ns.gesprek('on',{action,callback:e=>{if(geboekt)return;geboekt=true;const d=e.detail?.data||{};staatVast();stuur('geboekt',{moment:String(d.startTime||d.date||'')}).catch(()=>{})}}))};
+  ['bookingSuccessfulV2','bookingSuccessful'].forEach(action=>Cal.ns.gesprek('on',{action,callback:e=>{const d=e.detail?.data||{},b=d.booking||{},wie=b.attendees?.[0]||{},r=b.responses||{},eerste=!geboekt;geboekt||={};
+   // cal.com stuurt 2 berichten: het ene met het moment, het andere met de naam en het e-mailadres. Even wachten en samen bewaren
+   const zet=(k,x)=>{if(!geboekt[k]&&typeof x==='string'&&x)geboekt[k]=x};zet('moment',d.startTime||b.startTime||d.date);zet('naam',wie.name||r.name);zet('email',wie.email||r.email);
+   if(eerste){staatVast();setTimeout(()=>stuur('geboekt',geboekt).catch(()=>{}),800)}}}))};
  // gegevens nakijken en versturen
  const mis=f=>f.required&&!f.value.trim()||!f.checkValidity(),toonFout=f=>{const m=mis(f);f.toggleAttribute('aria-invalid',m);if(m)f.setAttribute('aria-invalid','true');document.getElementById('fout-'+f.name).hidden=!m;return m};
  const velden=[...vak.querySelectorAll('.veldje input')],status=een('.status'),knop=een('.stuur');velden.forEach(f=>f.oninput=()=>{if(f.hasAttribute('aria-invalid'))toonFout(f)});
