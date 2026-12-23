@@ -306,7 +306,7 @@ def page_html(root, d, minutes, number):
     <header class="hero">
       <div class="container">
         <nav class="crumb reveal" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <a href="/insights/">Insights</a> <span>/</span> <span>{esc(d.get('crumb') or title_plain[:40])}</span>
+          <a href="/en/">Home</a> <span>/</span> <a href="/insights/">Insights</a> <span>/</span> <span>{esc(d.get('crumb') or title_plain[:40])}</span>
         </nav>
         <h1 class="article-title reveal">{h1}</h1>
         <p class="article-lede reveal">{d['lede']}</p>

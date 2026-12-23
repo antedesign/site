@@ -55,7 +55,7 @@ def ld_en(block, page):
         if not isinstance(v, str):
             return v
         if v.startswith(BASE):
-            return v if "/#" in v and not v.split("/#")[-1] == "webpage" else path_en(v)
+            return v.replace(BASE + "/#hoe-het-werkt", BASE + "/en/#hoe-het-werkt") if "/#" in v and not v.split("/#")[-1] == "webpage" else path_en(v)
         return v if key in keep else html.unescape(tr(v, page))
     return "\n" + json.dumps(walk(data), ensure_ascii=False, indent=1) + "\n"
 

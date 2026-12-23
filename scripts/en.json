@@ -108,8 +108,8 @@
  ".": ".",
  "Mail naar hello@antedesign.be of": "Email hello@antedesign.be or",
  "kies een moment op cal.com": "pick a time on cal.com",
- "Liever mailen?": "Rather email?",
- "Zo verloopt het gesprek": "How the call goes",
+ "Liever mailen?": "Prefer to email?",
+ "Zo verloopt het gesprek": "What to expect from the call",
  "Je vertelt waar de tijd bij jullie naartoe gaat.": "You tell us where your time goes.",
  "Wij stellen vragen over je team, je product en wat je al probeerde.": "We ask questions about your team, your product and what you already tried.",
  "Je hoort of we kunnen helpen en wat de eerste stap is.": "You hear whether we can help and what the first step is.",
@@ -180,7 +180,7 @@
  "Je wilt AI gebruiken waar ze echt helpt.": "You want to use AI where it really helps.",
  "Je wilt weten waar je begint voor je investeert.": "You want to know where to start before you invest.",
  "Niet iets voor jou": "Not for you",
- "Je zoekt enkel een chatbot of een Copilot-opleiding.": "You are only looking for a chatbot or a Copilot training.",
+ "Je zoekt enkel een chatbot of een Copilot-opleiding.": "You are only looking for a chatbot or Copilot training.",
  "Je koos de tool al en zoekt iemand die ze installeert.": "You already chose the tool and need someone to install it.",
  "Twijfel je? Na 1 gesprek weten we het allebei.": "Not sure? After 1 call we both know.",
  "Wat je misschien nog wilt weten": "What you may still want to know",
@@ -288,5 +288,12 @@
  "Vertrouwelijkheid": "Confidentiality",
  "Wat klanten ons vertellen, blijft vertrouwelijk. We delen of publiceren niets over een klant zonder uitdrukkelijk akkoord.": "What clients tell us stays confidential. We don't share or publish anything about a client without explicit consent.",
  "Aansprakelijkheid": "Liability",
- "Ons advies steunt op de informatie die er op dat moment is. De beslissing blijft bij de klant. Anté is niet aansprakelijk voor gevolgen van beslissingen die na de opdracht genomen worden.": "Our advice is based on the information available at that time. The decision remains with the client. Anté is not liable for the consequences of decisions made after the assignment."
+ "Ons advies steunt op de informatie die er op dat moment is. De beslissing blijft bij de klant. Anté is niet aansprakelijk voor gevolgen van beslissingen die na de opdracht genomen worden.": "Our advice is based on the information available at that time. The decision remains with the client. Anté is not liable for the consequences of decisions made after the assignment.",
+ "Op de contactpagina stellen we 5 korte vragen. Kom je na de vragen bij de agenda, dan bewaren we je antwoorden, ook als je daarna niets boekt. Je naam staat daar dan niet bij. Boek je wel een moment, dan bewaren we dat moment bij je antwoorden. Zo weten we met wie we praten. We gebruiken ze om het gesprek voor te bereiden, dat is ons gerechtvaardigd belang.": "On the contact page we ask 5 short questions. When you reach the calendar after the questions, we keep your answers, even if you don't book anything afterwards. Your name is not included at that point. If you do book a time, we keep that time with your answers, so we know who we are talking to. We use them to prepare the call, which is our legitimate interest.",
+ "Laat je je opbellen, dan bewaren we ook je voornaam, naam, bedrijf, telefoonnummer en, als je het invult, je e-mailadres. We gebruiken die alleen om contact op te nemen en het gesprek voor te bereiden, omdat je dat zelf vraagt.": "If you ask us to call you, we also keep your first name, last name, company, phone number and, if you fill it in, your email address. We only use those to contact you and to prepare the call, because you ask us to.",
+ ". Je kan je ook zonder tool inschrijven voor de samenvattingen. Die mails steunen op je toestemming, de vraag over de tool op ons gerechtvaardigd belang. Wat je in een tool invult, blijft in je eigen browser.": ". You can also sign up for the summaries without opening a tool. Those emails are based on your consent, the question about the tool on our legitimate interest. What you fill in inside a tool stays in your own browser.",
+ "Op de pagina's van Insights meten we met Metricool welke pagina's gelezen worden. Volgens Metricool gebeurt dat zonder cookies en zonder je IP-adres te bewaren. We doen dat om te weten wat nuttig is, dat is ons gerechtvaardigd belang. Meer uitleg staat in het cookiebeleid.": "On the Insights pages we use Metricool to measure which pages are read. According to Metricool, this happens without cookies and without keeping your IP address. We do this to know what is useful, which is our legitimate interest. The cookie policy explains more.",
+ "GitHub (hosting van de site, ziet je IP-adres), Google (mail, opslag en lettertypes op sommige pagina's), cal.com (afspraken), Metricool (metingen) en Anthropic (vroegere verslagen van de AI Product Check). Zij kunnen gegevens buiten de Europese Economische Ruimte verwerken, met de waarborgen die ze daarvoor bieden. We verkopen je gegevens niet.": "GitHub (hosts the site and sees your IP address), Google (email, storage and fonts on some pages), cal.com (appointments), Metricool (measurement) and Anthropic (earlier AI Product Check reports). They may process data outside the European Economic Area, with the safeguards they offer for that. We do not sell your data.",
+ "Op de pagina's van Insights telt Metricool welke pagina's gelezen worden. Volgens Metricool gebeurt dat zonder cookies, zonder iets op je toestel te bewaren en zonder je IP-adres bij te houden. We steunen daarvoor op hun uitleg.": "On the Insights pages Metricool counts which pages are read. According to Metricool, this happens without cookies, without storing anything on your device and without keeping your IP address. We rely on their explanation for this.",
+ "Ons advies steunt op de informatie die er op dat moment is. De beslissing blijft bij de klant. Voor zover de wet dat toelaat, is Anté niet aansprakelijk voor gevolgen van beslissingen die na de opdracht genomen worden.": "Our advice is based on the information available at that time. The decision remains with the client. As far as the law allows, Anté is not liable for the consequences of decisions made after the assignment."
 }

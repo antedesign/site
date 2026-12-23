@@ -143,6 +143,8 @@ def main():
                 json.loads(b)
             except ValueError as e:
                 fout(u, f"gestructureerde gegevens kapot: {e}")
+    if 'data-koppeling=""' in paginas["/contact/"][1]:
+        fout("/contact/", "het formulier is nog niet gekoppeld (data-koppeling is leeg), antwoorden gaan verloren")
     kaart = re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text())
     wil = {BASE + u for u, p in P.items() if not p.refresh and u != "/404.html"}
     for x in sorted(set(kaart) ^ wil):

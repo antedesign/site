@@ -277,7 +277,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 <!-- ── Nav ── -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="https://antedesign.be" class="brand-link" aria-label="Anté"><svg class="logo" role="img" aria-label="Anté"><use href="#ante-logo"/></svg></a>
+    <a href="https://antedesign.be/en/" class="brand-link" aria-label="Anté"><svg class="logo" role="img" aria-label="Anté"><use href="#ante-logo"/></svg></a>
     <div class="nav-meta">Idea Generation Toolkit<br>Decide before you build.</div>
   </div>
 </nav>
@@ -343,7 +343,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
           <div class="progress" style="width:140px"><i id="bar"></i></div>
         </div>
       </div>
-      <textarea id="ideas" data-save placeholder="One idea per line. Quantity over quality, no judging yet.&#10;1.&#10;2.&#10;3." style="min-height:200px"></textarea>
+      <textarea id="ideas" aria-label="Your ideas, one per line" data-save placeholder="One idea per line. Quantity over quality, no judging yet.&#10;1.&#10;2.&#10;3." style="min-height:200px"></textarea>
     </div>
   </div>
 </section>
@@ -384,27 +384,27 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div class="concepts" id="concepts">
         <!-- concept A -->
         <div class="concept">
-          <h4><span class="dotc" style="background:#206A5B"></span><input type="text" id="cA" data-save placeholder="Concept A" style="border:none;padding:0;font:inherit;color:inherit"></h4>
-          <div class="slider"><label>Desirability <b id="dA-v">3</b></label><input type="range" id="dA" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Feasibility <b id="fA-v">3</b></label><input type="range" id="fA" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Viability <b id="vA-v">3</b></label><input type="range" id="vA" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Uniqueness <b id="uA-v">3</b></label><input type="range" id="uA" data-save min="1" max="5" value="3"></div>
+          <h4><span class="dotc" style="background:#206A5B"></span><input type="text" id="cA" aria-label="Name of concept A" data-save placeholder="Concept A" style="border:none;padding:0;font:inherit;color:inherit"></h4>
+          <div class="slider"><label for="dA">Desirability <b id="dA-v">3</b></label><input type="range" id="dA" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="fA">Feasibility <b id="fA-v">3</b></label><input type="range" id="fA" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="vA">Viability <b id="vA-v">3</b></label><input type="range" id="vA" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="uA">Uniqueness <b id="uA-v">3</b></label><input type="range" id="uA" data-save min="1" max="5" value="3"></div>
         </div>
         <!-- concept B -->
         <div class="concept">
-          <h4><span class="dotc" style="background:#3596C0"></span><input type="text" id="cB" data-save placeholder="Concept B" style="border:none;padding:0;font:inherit;color:inherit"></h4>
-          <div class="slider"><label>Desirability <b id="dB-v">3</b></label><input type="range" id="dB" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Feasibility <b id="fB-v">3</b></label><input type="range" id="fB" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Viability <b id="vB-v">3</b></label><input type="range" id="vB" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Uniqueness <b id="uB-v">3</b></label><input type="range" id="uB" data-save min="1" max="5" value="3"></div>
+          <h4><span class="dotc" style="background:#3596C0"></span><input type="text" id="cB" aria-label="Name of concept B" data-save placeholder="Concept B" style="border:none;padding:0;font:inherit;color:inherit"></h4>
+          <div class="slider"><label for="dB">Desirability <b id="dB-v">3</b></label><input type="range" id="dB" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="fB">Feasibility <b id="fB-v">3</b></label><input type="range" id="fB" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="vB">Viability <b id="vB-v">3</b></label><input type="range" id="vB" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="uB">Uniqueness <b id="uB-v">3</b></label><input type="range" id="uB" data-save min="1" max="5" value="3"></div>
         </div>
         <!-- concept C -->
         <div class="concept">
-          <h4><span class="dotc" style="background:#28292B"></span><input type="text" id="cC" data-save placeholder="Concept C" style="border:none;padding:0;font:inherit;color:inherit"></h4>
-          <div class="slider"><label>Desirability <b id="dC-v">3</b></label><input type="range" id="dC" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Feasibility <b id="fC-v">3</b></label><input type="range" id="fC" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Viability <b id="vC-v">3</b></label><input type="range" id="vC" data-save min="1" max="5" value="3"></div>
-          <div class="slider"><label>Uniqueness <b id="uC-v">3</b></label><input type="range" id="uC" data-save min="1" max="5" value="3"></div>
+          <h4><span class="dotc" style="background:#28292B"></span><input type="text" id="cC" aria-label="Name of concept C" data-save placeholder="Concept C" style="border:none;padding:0;font:inherit;color:inherit"></h4>
+          <div class="slider"><label for="dC">Desirability <b id="dC-v">3</b></label><input type="range" id="dC" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="fC">Feasibility <b id="fC-v">3</b></label><input type="range" id="fC" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="vC">Viability <b id="vC-v">3</b></label><input type="range" id="vC" data-save min="1" max="5" value="3"></div>
+          <div class="slider"><label for="uC">Uniqueness <b id="uC-v">3</b></label><input type="range" id="uC" data-save min="1" max="5" value="3"></div>
         </div>
       </div>
 
