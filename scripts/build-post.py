@@ -122,7 +122,7 @@ def body_html(d):
               <div class="author-mark"><span>a</span></div>
               <div>
                 <h4>Anté</h4>
-                <p>An innovation agency in Antwerp that helps companies put their time, money and energy into what really matters. We spot, define and implement what pays off most, and we push no fixed solution, which is the only reason our advice on direction is worth anything. Decide before you build.</p>
+                <p>Product developers in Antwerp who know AI. We look at where companies lose time and solve it together, often with AI. We don't sell a tool of our own. Decide before you build.</p>
               </div>
             </div>""")
     return "\n\n            ".join(out)
@@ -306,7 +306,7 @@ def page_html(root, d, minutes, number):
     <header class="hero">
       <div class="container">
         <nav class="crumb reveal" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span> <a href="/insights/">Insights</a> <span>/</span> <span>{esc(d.get('crumb') or title_plain[:40])}</span>
+          <a href="/en/">Home</a> <span>/</span> <a href="/insights/">Insights</a> <span>/</span> <span>{esc(d.get('crumb') or title_plain[:40])}</span>
         </nav>
         <h1 class="article-title reveal">{h1}</h1>
         <p class="article-lede reveal">{d['lede']}</p>
@@ -354,10 +354,9 @@ def page_html(root, d, minutes, number):
       <div class="container">
         <div class="green-cta-block reveal">
           <h2>{esc(d.get('cta_heading') or 'Which decision are you about to make?')}</h2>
-          <p>In 30 minutes we look at your idea, where you stand and where it makes sense to start. Prefer to start on your own? Take the AI Product Check.</p>
+          <p>In 30 minutes we look at your idea, where you stand and where it makes sense to start.</p>
           <div class="btn-group">
-            <a href="/contact/" class="btn-primary">Book a 30-minute call</a>
-            <a href="/check/" class="btn-secondary">Take the AI Product Check</a>
+            <a href="/en/contact/" class="btn-primary">Book a 30-minute call</a>
           </div>
         </div>
       </div>
@@ -423,7 +422,7 @@ def wire_sitemap(root, d):
     block = f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{d['published']}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.8</priority>\n  </url>\n\n"
     anchor = "  <url>\n    <loc>" + SITE + "/insights/double-diamond-design-process/</loc>"
     if anchor not in s:
-        anchor = "  <url>\n    <loc>" + SITE + "/check/</loc>"
+        anchor = "  <url>\n    <loc>" + SITE + "/insights/</loc>"
     s = s.replace(anchor, block + anchor, 1)
     s = re.sub(r"(<loc>" + re.escape(SITE) + r"/insights/</loc>\s*<lastmod>)[^<]+(</lastmod>)", r"\g<1>" + d["published"] + r"\g<2>", s, count=1)
     p.write_text(s, encoding="utf-8")

@@ -1,0 +1,7 @@
+# GitHub Pages: deze bestanden blijven in de repo, maar komen niet op antedesign.be
+exclude:
+  - README.md
+  - CLAUDE.md
+  - balk.json
+  - scripts/
+  - posts-src/

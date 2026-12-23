@@ -1,215 +1,126 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  antedesign.be sitemap.
-  Add one <url> block per new Insights post. Keep <lastmod> honest:
-  only change it when the page content actually changed. A page that exists
-  in English and in Dutch gets one <url> block per language, each listing
-  both versions as xhtml:link (the same three lines as the hreflang tags).
--->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- lastmod: enkel wijzigen als de tekst op de pagina verandert -->
   <url>
     <loc>https://antedesign.be/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/"/>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/"/>
   </url>
-
   <url>
-    <loc>https://antedesign.be/nl/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/"/>
+    <loc>https://antedesign.be/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/"/>
   </url>
-
-  <url>
-    <loc>https://antedesign.be/approach/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/approach/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/aanpak/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/approach/"/>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/nl/aanpak/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/approach/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/aanpak/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/approach/"/>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/check/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/check/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/check/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/check/"/>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/nl/check/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/check/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/check/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/check/"/>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/example/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/example/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/voorbeeld/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/example/"/>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/nl/voorbeeld/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/example/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/voorbeeld/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/example/"/>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/insights/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/insights/icm-starter-kit/</loc>
-    <lastmod>2026-11-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/insights/double-diamond-design-process/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
   <url>
     <loc>https://antedesign.be/cases/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/cases/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/cases/"/>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cases/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cases/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cases/"/>
   </url>
-
   <url>
-    <loc>https://antedesign.be/nl/cases/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/cases/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/cases/"/>
+    <loc>https://antedesign.be/en/cases/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cases/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cases/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cases/"/>
   </url>
-
   <url>
-    <loc>https://antedesign.be/about/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/about/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/over-ons/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/about/"/>
+    <loc>https://antedesign.be/over-ons/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/over-ons/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/over-ons/"/>
   </url>
-
   <url>
-    <loc>https://antedesign.be/nl/over-ons/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/about/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/over-ons/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/about/"/>
+    <loc>https://antedesign.be/en/about/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/over-ons/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/over-ons/"/>
   </url>
-
   <url>
     <loc>https://antedesign.be/contact/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/contact/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/contact/"/>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/contact/"/>
   </url>
-
   <url>
-    <loc>https://antedesign.be/nl/contact/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/contact/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/nl/contact/"/>
+    <loc>https://antedesign.be/en/contact/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/contact/"/>
   </url>
-
-  <url>
-    <loc>https://antedesign.be/tools/222-double-diamond-blueprint/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/tools/333-idea-generation-toolkit/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://antedesign.be/tools/111-decide-before-build-checklist/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
   <url>
     <loc>https://antedesign.be/privacy/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/privacy/"/>
   </url>
-
   <url>
-    <loc>https://antedesign.be/terms/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <loc>https://antedesign.be/en/privacy/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/privacy/"/>
   </url>
-
   <url>
     <loc>https://antedesign.be/cookies/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cookies/"/>
   </url>
-
+  <url>
+    <loc>https://antedesign.be/en/cookies/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cookies/"/>
+  </url>
+  <url>
+    <loc>https://antedesign.be/terms/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/terms/"/>
+  </url>
+  <url>
+    <loc>https://antedesign.be/en/terms/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/terms/"/>
+  </url>
+  <url>
+    <loc>https://antedesign.be/insights/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://antedesign.be/insights/icm-starter-kit/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://antedesign.be/insights/double-diamond-design-process/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://antedesign.be/tools/111-decide-before-build-checklist/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://antedesign.be/tools/222-double-diamond-blueprint/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://antedesign.be/tools/333-idea-generation-toolkit/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
 </urlset>

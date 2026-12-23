@@ -17,7 +17,7 @@ content, published as a static page under `/insights/<slug>/`.
 
 **This skill runs in the `site` repository and nowhere else.**
 
-Nothing from Anté's internal repository (the bedrijfsbrein) may appear on the
+Nothing from Anté's internal repository may appear on the
 website. Not client names, not project details, not internal strategy, pricing,
 positioning drafts, meeting notes, roadmap items or research. Not paraphrased,
 not "anonymised", not as an example.
@@ -185,7 +185,7 @@ python3 .claude/skills/insights-post/make-cover-png.py <slug>
 - [ ] Add a `<url>` block to `sitemap.xml`, and bump `<lastmod>` on
       `https://antedesign.be/insights/`
 - [ ] Cross-link: at least one link to another Insights post or to a tool under
-      `/tools/`, and one from the new post to `/approach/` or `/scorecard/`
+      `/tools/`, and one from the new post to `/en/` or `/en/contact/`
 - [ ] Move the topic from `TOPICS.md` into the Published list at the bottom
 
 ## Step 7: verify before committing

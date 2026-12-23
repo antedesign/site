@@ -1,63 +1,51 @@
 # Anté
 
-> Anté (antedesign.be, also written Ante or Ante Design) is an innovation agency in Belgium that helps companies put their time, money and energy into what really matters: detect, define, deliver. Tagline: "Decide before you build."
+> Anté (antedesign.be, ook geschreven als Ante of Anté Design) is een team van productontwikkelaars uit Antwerpen dat AI kent. Anté kijkt waar een kmo tijd verliest en lost het samen met het team op, vaak met AI.
 
-## What Anté is, who it is for, what it does
+Missie: "Wij willen dat elk bedrijf zijn tijd, geld en energie steekt in wat er echt toe doet."
 
-Anté works for CEOs of SMEs with an R&D or innovation team. They know they have to do something with AI to stay future-proof, but not where it pays off most.
+## Voor wie
 
-Anté spots, defines and implements what pays off most for a company: in its product, its process or its customer experience. AI is part of that. Anté does not push one fixed solution or tool, and combines knowledge of AI with knowledge of innovation and product development.
+Kmo's die zelf een product ontwikkelen, fysiek of digitaal, en te weinig tijd hebben voor dat product. Niet voor wie enkel een chatbot of een Copilot-opleiding zoekt, of iemand zoekt om een gekozen tool te installeren.
 
-Three steps, always the same, scaled to where the company stands:
+## Hoe het werkt
 
-- Opportunity scan: where AI, automation or digitalisation can matter in the product, process or customer experience. Each opportunity is scored on value, feasibility and risk. Ends with a clear go or no-go.
-- Definition: how to solve that opportunity. Conversations with the people in the company, a working session with the team, then one page that says what the solution does, for whom, what role AI plays and what comes first.
-- Implementation: putting the solution into practice together with the company, so it understands what the solution does and how it works.
+1. Gesprek: 30 minuten, gratis, zonder voorbereiding.
+2. Scan: een halve dag bij het bedrijf, met de mensen die het werk doen. Daarna is duidelijk waar het bedrijf het meeste wint, wat eerst komt en wat kan wachten.
+3. Sprint: samen met een paar mensen uit het team 1 oplossing maken, testen en meten wat ze oplevert.
 
-Every project starts with a free 30-minute call.
+Voor de scan en de sprint is er vooraf een vaste prijs. Anté verkoopt geen eigen tool. Wat Anté bouwt, is van de klant.
 
-Team: Justin Lefebvre (co-founder), Jolan Dijkmans (co-founder), Margot Barajas Colpaert (strategic designer).
+## Cases
 
-Selected work: KU Leuven (a patented AI technology for pest detection, shaped into a product growers can use) and Novare (an AI tool for learning transfer).
+- KU Leuven: hun AI herkent plagen. Anté maakte het productplan voor telers.
+- Novare: een AI-tool om meer toe te passen van wat je leert, en hulp van AI bij het maken van sociale media.
+- VHSI Brugge: schoolkennis samengebracht op 1 plek.
 
-Company: Anté VOF, company number BE 1041.127.724. Contact: https://antedesign.be/contact/
+## Team en gegevens
 
-## Key pages
+Justin Lefebvre (medeoprichter), Jolan Dijkmans (medeoprichter) en Margot Barajas Colpaert (strategisch ontwerper). Anté VOF, ondernemingsnummer BE 1041.127.724. Mail: hello@antedesign.be. Talen: Nederlands en Engels.
 
-- [Home](https://antedesign.be/): what Anté does, in short
-- [Approach](https://antedesign.be/approach/): the three steps, who they are for, how a project starts
-- [Example product definition](https://antedesign.be/example/): a fictional one-page AI product definition
-- [AI Product Check](https://antedesign.be/check/): nine questions about a product idea, answered with the questions Anté would ask
-- [Cases](https://antedesign.be/cases/): KU Leuven and Novare
-- [About](https://antedesign.be/about/): why Anté exists and the team
-- [Contact](https://antedesign.be/contact/): book a 30-minute call or send a message
+## Pagina's
 
-## In het Nederlands
+- [Startpagina](https://antedesign.be/): wat Anté doet, hoe het werkt en veelgestelde vragen
+- [Cases](https://antedesign.be/cases/): werk voor klanten en eigen tools
+- [Over ons](https://antedesign.be/over-ons/): het team en de waarden
+- [Contact](https://antedesign.be/contact/): plan een gratis gesprek of laat je opbellen
 
-Anté werkt in het Nederlands en het Engels. De belangrijkste pagina's bestaan in beide talen.
+## In English
 
-- [Home (NL)](https://antedesign.be/nl/): wat Anté doet
-- [Aanpak](https://antedesign.be/nl/aanpak/): de drie stappen, voor wie, hoe een project start
-- [Voorbeeld van een productdefinitie](https://antedesign.be/nl/voorbeeld/): een fictieve AI-productdefinitie op één pagina
-- [AI Product Check (NL)](https://antedesign.be/nl/check/): negen vragen over een productidee
-- [Cases (NL)](https://antedesign.be/nl/cases/): KU Leuven en Novare
-- [Over ons](https://antedesign.be/nl/over-ons/): waarom Anté bestaat, en het team
-- [Contact (NL)](https://antedesign.be/nl/contact/): plan een gesprek van 30 minuten
+Anté is a team of product developers in Antwerp, Belgium, who know AI. They look at where an SME loses time and solve it together with the team, often with AI.
 
-## Insights
-
-- [Insights](https://antedesign.be/insights/): short, sourced writing on making products with AI
-- [The Double Diamond is two decisions, not four phases](https://antedesign.be/insights/double-diamond-design-process/)
-- [Agents made simple: build AI agents in plain language](https://antedesign.be/insights/icm-starter-kit/)
-
-## Tools
-
-- [The Decide Before Build Checklist](https://antedesign.be/tools/111-decide-before-build-checklist/): decide what AI should automate, what it should only prepare, and what only a human can validate
-- [The Double Diamond Blueprint](https://antedesign.be/tools/222-double-diamond-blueprint/): a guided workbook to find the right problem before you commit to a solution
-- [The Idea Generation Toolkit](https://antedesign.be/tools/333-idea-generation-toolkit/): generate more directions and compare them with a clear head
+- [Home](https://antedesign.be/en/)
+- [Cases](https://antedesign.be/en/cases/)
+- [About us](https://antedesign.be/en/about/)
+- [Contact](https://antedesign.be/en/contact/)
+- [Insights](https://antedesign.be/insights/): articles about making products with AI
+- [Decide Before Build Checklist](https://antedesign.be/tools/111-decide-before-build-checklist/), [Double Diamond Blueprint](https://antedesign.be/tools/222-double-diamond-blueprint/) and [Idea Generation Toolkit](https://antedesign.be/tools/333-idea-generation-toolkit/): free tools
 
 ## Optional
 
-- [Privacy policy](https://antedesign.be/privacy/)
-- [Terms of service](https://antedesign.be/terms/)
-- [Cookie policy](https://antedesign.be/cookies/)
+- [Privacybeleid](https://antedesign.be/privacy/)
+- [Cookiebeleid](https://antedesign.be/cookies/)
+- [Gebruiksvoorwaarden](https://antedesign.be/terms/)

@@ -8,6 +8,11 @@ Exit code 0 only if every gate passes. Prints failures only, one per line, plus 
 PASS/FAIL line, so the output costs almost no tokens. Fail closed: a missing guard file,
 an empty term list or an unreadable source is a failure, not a pass.
 
+The term list is private and never lives in this public repository. It is read from
+~/.config/ante-site/firewall-terms.txt, or from the path in ANTE_FIREWALL_TERMS_FILE. Without
+it every run stops at once with exit code 2. Hits are reported by line number in that list,
+never by the term itself, because this output can end up in a public pull request.
+
 Gates, with the rule numbers of .claude/skills/insights-post/GUARDRAILS.md:
   R1/R2  hard firewall terms in EVERY file the post touches (json, research, review, html)
   R3     no claimed experience ("we interviewed ...")
@@ -20,7 +25,7 @@ Gates, with the rule numbers of .claude/skills/insights-post/GUARDRAILS.md:
   R15    the closing prompt warns against pasting confidential data
   plus voice rules, length, structure, JSON-LD, wiring and live source URLs.
 """
-import argparse, html, json, re, subprocess, sys, urllib.request, urllib.error
+import argparse, html, json, os, re, subprocess, sys, urllib.request, urllib.error
 from pathlib import Path
 
 BANNED = ["delve", "leverage", "robust", "seamless", "unlock", "supercharge", "game-changer", "game changer",
@@ -42,28 +47,45 @@ def strip_tags(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
-def load_terms(root):
-    f = root / "scripts/firewall-terms.txt"
-    if not f.exists():
-        return None
+def terms_file():
+    own = os.environ.get("ANTE_FIREWALL_TERMS_FILE")
+    return Path(own).expanduser() if own else Path.home() / ".config/ante-site/firewall-terms.txt"
+
+
+def load_terms():
+    """The private list as two lists of (line number, term). Stops the whole run if it is not usable.
+
+    One term per line. "#" starts a comment, a plain line is a case-insensitive substring,
+    a "=" prefix is a case-sensitive whole word.
+    """
+    f = terms_file()
+    try:
+        lines = f.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError) as ex:
+        stop(f"cannot read the private term list {f} ({type(ex).__name__})")
     ci, cs = [], []
-    for ln in f.read_text(encoding="utf-8").splitlines():
+    for n, ln in enumerate(lines, 1):
         ln = ln.strip()
-        if not ln or ln.startswith("#"):
-            continue
-        (cs if ln.startswith("=") else ci).append(ln[1:] if ln.startswith("=") else ln.lower())
+        if ln.startswith("="):
+            if ln[1:].strip():
+                cs.append((n, ln[1:].strip()))
+        elif ln and not ln.startswith("#"):
+            ci.append((n, ln.lower()))
+    if not ci or not cs:
+        stop(f"the private term list {f} is empty or incomplete")
     return ci, cs
 
 
+def stop(reason):
+    print(f"STOP: {reason}. Nothing was checked, so nothing may be published. See README.md, 'The private term list'.")
+    sys.exit(2)
+
+
 def scan_terms(text, terms):
-    hits = []
+    """Line numbers in the private list, not the terms themselves."""
     low = text.lower()
-    for t in terms[0]:
-        if t in low:
-            hits.append(t)
-    for t in terms[1]:
-        if re.search(r"(?<![A-Za-z])" + re.escape(t) + r"(?![A-Za-z])", text):
-            hits.append(t)
+    hits = [n for n, t in terms[0] if t in low]
+    hits += [n for n, t in terms[1] if re.search(r"(?<![A-Za-z])" + re.escape(t) + r"(?![A-Za-z])", text)]
     return hits
 
 
@@ -117,7 +139,7 @@ def words_of(s):
     return re.findall(r"[a-z0-9']+", s.lower())
 
 
-def check(root, slug, offline):
+def check(root, slug, offline, terms):
     errs = []
     E = errs.append
     src = root / "posts-src" / f"{slug}.json"
@@ -131,23 +153,19 @@ def check(root, slug, offline):
     low = text.lower()
 
     # ---- R1/R2: firewall over every file the post touches
-    terms = load_terms(root)
-    if not terms or not (terms[0] or terms[1]):
-        E("R1: scripts/firewall-terms.txt missing or empty (fail closed)")
-    else:
-        files = [src, root / "posts-src" / f"{slug}.research.md", root / "posts-src" / f"{slug}.review.md",
-                 root / "posts-src" / f"{slug}.compliance.md", root / "insights" / slug / "index.html",
-                 root / "assets/images/insights" / f"{slug}.svg"]
-        for f in files:
-            if f.exists():
-                for h in scan_terms(f.read_text(encoding="utf-8", errors="ignore"), terms):
-                    E(f"R1/R2 firewall term '{h}' in {f.relative_to(root)}")
-        q = root / ".claude/skills/insights-post/QUEUE.md"
-        if q.exists():
-            for ln in q.read_text(encoding="utf-8").splitlines():
-                if re.match(rf"- \[[ xX]\] {re.escape(d['topic_id'])} \|", ln):
-                    for h in scan_terms(ln, terms):
-                        E(f"R1/R2 firewall term '{h}' in the queue line of {d['topic_id']}")
+    files = [src, root / "posts-src" / f"{slug}.research.md", root / "posts-src" / f"{slug}.review.md",
+             root / "posts-src" / f"{slug}.compliance.md", root / "insights" / slug / "index.html",
+             root / "assets/images/insights" / f"{slug}.svg"]
+    for f in files:
+        if f.exists():
+            for h in scan_terms(f.read_text(encoding="utf-8", errors="ignore"), terms):
+                E(f"R1/R2 private term (line {h} of the list) in {f.relative_to(root)}")
+    q = root / ".claude/skills/insights-post/QUEUE.md"
+    if q.exists():
+        for ln in q.read_text(encoding="utf-8").splitlines():
+            if re.match(rf"- \[[ xX]\] {re.escape(d['topic_id'])} \|", ln):
+                for h in scan_terms(ln, terms):
+                    E(f"R1/R2 private term (line {h} of the list) in the queue line of {d['topic_id']}")
 
     # ---- R9/R14 privacy and secrets in the post files
     for issue in scan_privacy(text):
@@ -317,7 +335,7 @@ def check(root, slug, offline):
     return errs
 
 
-def scope_guard(root, slug, base):
+def scope_guard(root, slug, base, terms):
     """R13/R1/R14: only the post's own files may change; scan every changed file."""
     errs = []
     def git(*args):
@@ -329,7 +347,6 @@ def scope_guard(root, slug, base):
         return [f"R13 cannot compute the diff against {base}: {ex}"]
     allowed_exact = {"insights/index.html", "sitemap.xml", ".claude/skills/insights-post/QUEUE.md", ".claude/skills/insights-post/TOPICS.md"}
     allowed_prefix = (f"posts-src/{slug}.", f"insights/{slug}/", f"assets/images/insights/{slug}.")
-    terms = load_terms(root)
     for ln in names:
         parts = ln.split("\t")
         status, path = parts[0], parts[-1]
@@ -342,10 +359,9 @@ def scope_guard(root, slug, base):
         f = root / path
         if f.exists() and f.suffix in (".json", ".md", ".html", ".svg", ".xml", ".txt"):
             t = f.read_text(encoding="utf-8", errors="ignore")
-            if terms:
-                for h in scan_terms(t, terms):
-                    # generated lines in shared files are scanned as a whole; the shared files must stay clean too
-                    errs.append(f"R1/R2 firewall term '{h}' in changed file {path}")
+            for h in scan_terms(t, terms):
+                # generated lines in shared files are scanned as a whole; the shared files must stay clean too
+                errs.append(f"R1/R2 private term (line {h} of the list) in changed file {path}")
             for issue in scan_privacy(t) if path not in allowed_exact else [i for i in scan_privacy(t) if "secret" in i]:
                 errs.append(f"R9/R14 {issue} in {path}")
     return errs
@@ -353,16 +369,19 @@ def scope_guard(root, slug, base):
 
 def selftest():
     """Prove the guards bite: each probe must be caught, a clean sentence must not."""
-    root = Path(__file__).resolve().parent.parent
-    terms = load_terms(root)
+    terms = load_terms()
     bad = 0
-    if not terms or not (terms[0] and terms[1]):
-        print("FAIL selftest: firewall terms missing")
-        sys.exit(1)
-    probes = ["We met at the AIPPD launch", "from the DesignWorks project", "PO-1 notes", "Teach the Teacher session",
-              "Elke said so", "at the University of Antwerp", "mail me at someone@example.com", "token = abcd1234efgh5678"]
-    for p in probes:
-        if not (scan_terms(p, terms) or scan_privacy(p)):
+    # every term on the private list must be caught in a sentence; report the line, never the term
+    for n, t in terms[0]:
+        if n not in scan_terms(f"We met at the {t.upper()} launch.", terms):
+            print(f"FAIL selftest: term on line {n} not caught")
+            bad += 1
+    for n, t in terms[1]:
+        if n not in scan_terms(f"Then {t} said so.", terms):
+            print(f"FAIL selftest: term on line {n} not caught")
+            bad += 1
+    for p in ["mail me at someone@example.com", "token = abcd1234efgh5678"]:
+        if not scan_privacy(p):
             print(f"FAIL selftest: not caught: {p}")
             bad += 1
     for ok in ["Each team chooses a direction.", "Contact hello@antedesign.be for questions."]:
@@ -390,9 +409,10 @@ def main():
     if not a.slug:
         ap.error("slug required")
     root = Path(a.root)
-    errs = check(root, a.slug, a.offline)
+    terms = load_terms()
+    errs = check(root, a.slug, a.offline, terms)
     if a.diff:
-        errs += scope_guard(root, a.slug, a.diff)
+        errs += scope_guard(root, a.slug, a.diff, terms)
     if a.final:
         cf = root / "posts-src" / f"{a.slug}.compliance.md"
         ct = cf.read_text(encoding="utf-8") if cf.exists() else ""
