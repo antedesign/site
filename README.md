@@ -30,6 +30,7 @@ De repo is publiek. Zet er geen interne notities, klantgegevens of sleutels in.
 4. Draai `python3 scripts/check-site.py`. Nul fouten is de norm. Dezelfde controle draait op GitHub.
 
 **De witte balk bovenaan:** pas `balk.json` aan en draai stap 3 en 4. Een lege tekst bij `nl` haalt de balk weg.
+De maand na "case in" springt vanzelf mee: tot en met de 7e staat er de huidige maand, vanaf de 8e de volgende (`site.js`).
 
 **Stijl of script aangepast?** De versiecode achter `stijl.css?v=`, `site.js?v=` en `shared.css?v=` zijn de
 eerste 10 tekens van `shasum <bestand>`. De controle zegt welke code het moet zijn.

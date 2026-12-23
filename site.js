@@ -155,3 +155,7 @@ const vak=een('.vraagvak');if(vak){const st=[...vak.querySelectorAll('.stap')],r
   catch{status.textContent=taal('Het versturen lukte niet. Probeer opnieuw of mail naar hello@antedesign.be.','Sending did not work. Try again or email hello@antedesign.be.')}
   knop.disabled=false});
  een('.alsnog').onclick=()=>{kies(tabs[0]);toon(welk('afspraak'),-1)}}
+
+// balk: de maand springt vanzelf mee. Tot en met de 7e staat er deze maand, vanaf de 8e de volgende. Enkel bij "case(s) in <maand>"
+const maanden=taal('januari februari maart april mei juni juli augustus september oktober november december','January February March April May June July August September October November December').split(' '),
+ balk=een('.balk')?.firstChild;if(balk){const d=new Date(),m=maanden[(d.getMonth()+(d.getDate()>7))%12];balk.data=balk.data.replace(RegExp('(cases? in )('+maanden.join('|')+')'),'$1'+m)}
