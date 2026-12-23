@@ -185,7 +185,7 @@ python3 .claude/skills/insights-post/make-cover-png.py <slug>
 - [ ] Add a `<url>` block to `sitemap.xml`, and bump `<lastmod>` on
       `https://antedesign.be/insights/`
 - [ ] Cross-link: at least one link to another Insights post or to a tool under
-      `/tools/`, and one from the new post to `/approach/` or `/scorecard/`
+      `/tools/`, and one from the new post to `/en/` or `/en/contact/`
 - [ ] Move the topic from `TOPICS.md` into the Published list at the bottom
 
 ## Step 7: verify before committing

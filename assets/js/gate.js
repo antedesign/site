@@ -6,8 +6,7 @@
 
    Verzenden: een Google Form ("EMAIL-WEBSITE") met twee vragen, id en email. Het formulier heeft geen
    derde vraag, dus de bron en de keuze voor nieuwsbrief gaan samen in het eerste veld, als
-   "tool=<naam>; news=yes|no" of "summary; news=yes". Zie 20-marketing/free-tools/ai-product-check/FORMULIER.md
-   in ante-base voor de koppeling en wat er in de Sheet komt. */
+   "tool=<naam>; news=yes|no" of "summary; news=yes" */
 (function () {
   'use strict';
   var GATE = {

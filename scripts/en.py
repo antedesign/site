@@ -4,8 +4,9 @@
     python3 scripts/en.py           schrijft en/
     python3 scripts/en.py --check   schrijft niets, faalt als en/ niet klopt met het Nederlands
 
-Het zet ook de witte balk bovenaan (balk.json) op elke pagina. Pas nooit iets aan in en/. Wijzig de Nederlandse pagina, zet de vertaling van elke nieuwe
-zin in scripts/en.json en draai dit script. Een zin zonder vertaling is een fout.
+Het zet ook de witte balk bovenaan (balk.json) op elke pagina. Pas nooit iets aan in en/.
+Wijzig de Nederlandse pagina, zet de vertaling van elke nieuwe zin in scripts/en.json en
+draai dit script. Een zin zonder vertaling is een fout.
 """
 import html, json, re, sys
 from pathlib import Path
@@ -91,6 +92,7 @@ def build(nl):
         out.append(tok)
     s = "".join(out)
     s = s.replace('<html lang="nl">', '<html lang="en">').replace('content="nl_BE"', 'content="en_GB"')
+    s = s.replace("/beeld/delen.jpg", "/beeld/delen-en.jpg")
     # antwoorden van het formulier komen altijd in het Nederlands binnen, dan telt de spreadsheet ze samen
     nl_src = f.read_text(encoding="utf-8")
     nl_btn = re.findall(r'<button class="a" type="button" aria-pressed="false"[^>]*>([^<]+)</button>', nl_src)
