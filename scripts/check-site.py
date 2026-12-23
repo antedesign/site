@@ -3,7 +3,7 @@
 
     python3 scripts/check-site.py
 
-Kijkt naar: Engels gelijk aan Nederlands, titels en beschrijvingen, canonical en taalregels,
+Kijkt naar: Engels gelijk aan Nederlands, openingsanimatie volgens intro.json, titels en beschrijvingen, canonical en taalregels,
 gestructureerde gegevens, dode links en ankers, beelden, alt-teksten, sitemap, versiecodes van
 stijl en script, locatie in foto's, en woorden die niet online horen.
 """
@@ -82,6 +82,18 @@ def main():
         paginas[url] = (f, f.read_text(encoding="utf-8"))
     P = {u: Pagina(t) for u, (_, t) in paginas.items()}
     versie = {n: hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:10] for n in ("stijl.css", "site.js", "assets/css/shared.css")}
+    # openingsanimatie: aan = op beide startpagina's, uit = nergens een spoor ervan
+    try:
+        intro = json.loads((ROOT / "intro.json").read_text(encoding="utf-8"))["aan"] is True
+    except (OSError, ValueError, KeyError, TypeError):
+        intro = False  # en.py meldt de fout hierboven al
+    delen = [f"/{n}?v=" + hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:10] for n in ("intro.js", "intro.css")] + ['class="opening"']
+    for u, (_, t) in paginas.items():
+        if intro and u in ("/", "/en/"):
+            if any(t.count(d) != 1 for d in delen):
+                fout(u, "openingsanimatie staat aan in intro.json maar niet goed op de pagina, draai python3 scripts/en.py")
+        elif re.search(r'/intro\.(js|css)|class="opening"', t):
+            fout(u, "openingsanimatie hoort hier niet te staan volgens intro.json, draai python3 scripts/en.py")
     titels, beschrijvingen = {}, {}
     for u, p in P.items():
         t = paginas[u][1]
