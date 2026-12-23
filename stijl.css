@@ -98,7 +98,7 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 .tegel .weggaan{opacity:0;transition-delay:.9s}.tegel .leeg{transition-delay:.9s}.js .kijk:not(.in) .weggaan{opacity:1}.js .kijk:not(.in) .leeg{opacity:0}.tegel .draad{opacity:.25;transition-delay:.9s}.js .kijk:not(.in) .draad{opacity:1}
 
 /* plaats maken */
-.plaats{text-align:center}.veld{display:grid;gap:12px;height:clamp(360px,44vw,592px);margin-top:var(--onder);grid-template:.55fr 4fr .55fr/1fr 1fr 5fr 1fr 1fr;transition:grid-template 1.9s .1s cubic-bezier(.7,0,.15,1)}
+.plaats{text-align:center}.veld{display:grid;gap:12px;height:clamp(360px,44vw,592px);margin-top:var(--onder);grid-template:.55fr 4fr .55fr/1fr 1fr 5fr 1fr 1fr;transition:grid-template 1.5s cubic-bezier(.6,0,.15,1)}
 .js .plaats:not(.in) .veld{grid-template:1fr 1fr 1fr/1fr 1fr 1fr 1fr 1fr}
 .js .plaats.los .veld{transition:none}
 .veld>*{--r:16px;min-width:0;min-height:0;overflow:hidden;display:grid;place-items:center;font-size:14px;line-height:20px;font-weight:500;background:var(--grijs)}
@@ -202,3 +202,12 @@ input,textarea{font:400 16px/24px Poppins,sans-serif;color:inherit;padding:15px 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.plak{position:relative;top:0}.baan{overflow-x:auto}.band ul[aria-hidden],.pauze{display:none}}
 /* juridische pagina's */
 .juridisch>*{max-width:720px;margin-left:auto;margin-right:auto}.juridisch h2{font-size:var(--h4);margin-top:48px}.juridisch h2:first-child{margin-top:0}.juridisch .tekst{margin-top:12px}
+/* menu op gsm */
+@media(max-width:900px){html:has(.menu[open]){overflow:hidden}.kop:has(.menu[open]){color:#fff;--knop:#fff;--knoptekst:var(--inkt)}.kop:has(.menu[open]) .glas{opacity:0}.kop .logo,.menu summary,.rechts>.knop{position:relative;z-index:1}
+.menu .paneel{position:fixed;inset:0;width:auto;height:100dvh;padding:164px 20px max(32px,env(safe-area-inset-bottom));border-radius:0;box-shadow:none;background:var(--groen);color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:4px;overflow-y:auto;overscroll-behavior:contain;animation:menu .3s var(--vloei)}@keyframes menu{from{opacity:0}}
+.menu .paneel a{padding:8px 0;border-radius:4px;font:italic 800 clamp(32px,10vw,48px)/1.25 Jakarta,sans-serif;letter-spacing:-.02em;color:#fff;animation:regel .45s var(--vloei) backwards}@keyframes regel{from{opacity:0;transform:translateY(16px)}}
+.menu .paneel a:nth-child(2){animation-delay:.04s}.menu .paneel a:nth-child(3){animation-delay:.08s}.menu .paneel a:nth-child(4){animation-delay:.12s}.menu .paneel a:nth-child(n+5){animation-delay:.16s}
+.menu .paneel a:hover{background:none}.menu .paneel a:is(:hover,[aria-current]):not(.smal){text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}.menu .paneel a:focus-visible{outline-color:#fff}
+.menu .paneel :is(.smal,[hreflang]){font:500 16px/24px Poppins,sans-serif;letter-spacing:0;text-decoration-thickness:1.5px!important;text-underline-offset:6px!important}.menu .paneel .smal{align-self:stretch;margin-top:auto;padding:16px 24px;border-radius:14px;background:#fff;color:var(--inkt);text-align:center}.menu .paneel .smal:hover{background:var(--blauw)}.menu .paneel [hreflang]{padding:12px 0;align-self:center}}
+@media(min-width:561px) and (max-width:900px){.menu .paneel{padding-inline:32px}.menu .paneel [hreflang]{margin-top:auto;align-self:flex-start}}
+@media(max-width:900px) and (max-height:500px){.menu .paneel{padding-top:124px}.menu .paneel a{font-size:24px;padding:4px 0}}

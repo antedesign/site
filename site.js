@@ -34,6 +34,8 @@ luister(stand,'scroll','resize');stand();
 const pops=$('.pop'),dicht=(op,terug)=>pops.forEach(d=>{if(d.open&&d!==op){d.open=false;if(terug)d.firstElementChild.focus()}});
 document.addEventListener('click',e=>dicht(e.target.closest('.paneel a')?null:e.target.closest('.pop')));
 addEventListener('keydown',e=>{if(e.key==='Escape')dicht(null,true)});
+// menu op gsm vult het scherm: de pagina erachter is dan niet bereikbaar, en op een breed scherm sluit het vanzelf
+const menu=een('.menu');if(menu){menu.addEventListener('toggle',()=>$('main,footer,.balk').forEach(e=>e.inert=menu.open));matchMedia('(max-width:900px)').addEventListener('change',()=>menu.open=false)}
 
 // beelden die iets uitleggen spelen 1 keer af zodra ze in beeld zijn
 const kijk=(sel,opt)=>{const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),opt);$(sel).forEach(e=>io.observe(e))};
@@ -75,12 +77,12 @@ const herken=een('.herken');if(herken){const tw=een('.tweeling'),koppen=[...tw.c
  const klaar=()=>{if(breed!==innerWidth){breed=innerWidth;splits()}lees();teken()};document.fonts.ready.then(klaar);luister(lees,'scroll');luister(klaar,'resize')}
 
 // 2 grote bewegingen: 1 keer, pas als de bezoeker er echt bij stilstaat (het beeld staat midden in het scherm). Daarna volgen ze heel licht de muis
-const speelAf=(vak,beeld,duur,doe)=>{if(rust){vak.classList.add('in');return}let wacht=0,los=false;
- const goed=()=>{const r=beeld.getBoundingClientRect(),m=(r.top+r.height/2)/innerHeight;return m>.18&&m<.66};
+const speelAf=(vak,beeld,duur,doe,tot=.66)=>{if(rust){vak.classList.add('in');return}let wacht=0,los=false;
+ const goed=()=>{const r=beeld.getBoundingClientRect(),m=(r.top+r.height/2)/innerHeight;return m>.18&&m<tot};
  const kijken=()=>{if(!goed()){clearTimeout(wacht);wacht=0}else if(!wacht)wacht=setTimeout(()=>{wacht=0;if(!goed())return;vak.classList.add('in');['scroll','resize'].forEach(n=>removeEventListener(n,kijken));setTimeout(()=>{los=true;vak.classList.add('los');plan()},duur)},120)};
  luister(kijken,'scroll','resize');kijken();volgMuis(beeld,130,220,doe,()=>los)};
-const veld=een('.veld');if(veld)speelAf(een('.plaats'),veld,2200,(x,y)=>{const f=v=>v.toFixed(4)+'fr',smal=innerWidth<=760,r=smal?.6:.55,k=smal?[1]:[1,1];
- veld.style.gridTemplate=x||y?`${f(r+.17*y)} 4fr ${f(r-.17*y)}/${k.map(v=>f(v+.16*x)).join(' ')} ${smal?6:5}fr ${k.map(v=>f(v-.16*x)).join(' ')}`:''});
+const veld=een('.veld');if(veld)speelAf(een('.plaats'),veld,1700,(x,y)=>{const f=v=>v.toFixed(4)+'fr',smal=innerWidth<=760,r=smal?.6:.55,k=smal?[1]:[1,1];
+ veld.style.gridTemplate=x||y?`${f(r+.17*y)} 4fr ${f(r-.17*y)}/${k.map(v=>f(v+.16*x)).join(' ')} ${smal?6:5}fr ${k.map(v=>f(v-.16*x)).join(' ')}`:''},.8);
 const venn=een('.venn');if(venn){const g=n=>[...venn.querySelectorAll(n)],zet=(l,x,y)=>l.forEach(e=>e.style.transform=x||y?`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`:''),L=g('.links'),R=g('.rechts'),S=g('.samen'),M=g('.merk');
  speelAf(een('.overlap'),venn,2400,(x,y)=>{zet(L,x*8,y*6);zet(R,x*22,y*16);zet(S,x*14,y*10);zet(M,x*15,y*11)})}
 
