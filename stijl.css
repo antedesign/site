@@ -64,7 +64,7 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 .hero .intro{margin:32px auto 40px}.hero .knoppen{align-self:stretch}
 .hero>*{animation:binnen .5s var(--vloei) backwards}.hero>:nth-child(2){animation-delay:.06s}.hero>:nth-child(3){animation-delay:.12s}.hero>:nth-child(4){animation-delay:.18s}@keyframes binnen{from{opacity:0;transform:translateY(12px)}}
 @media(min-width:760px){.hero .intro{max-width:34em;text-wrap:balance}}
-.keusregel{margin-top:28px;line-height:1.6;color:var(--zacht)}.keusregel>span{white-space:nowrap}.woord1{display:inline-block;padding:6px 0;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:color .16s var(--vloei)}.woord1:is(:hover,[aria-current]){color:var(--blauw)}
+.hero{position:relative;--keus:66px;padding-bottom:calc(128px + var(--keus))}.keusregel{position:absolute;left:0;right:0;bottom:80px;line-height:1.6;color:var(--zacht)}.keusregel>span{white-space:nowrap}.woord1{display:inline-block;padding:6px 0;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:color .16s var(--vloei)}.woord1:is(:hover,[aria-current]){color:var(--blauw)}
 /* wisselende woorden (site.js): 'met' blijft staan, het woord erachter rolt en de breedte schuift mee */
 :root{--rol:.7s cubic-bezier(.65,0,.2,1)}
 .hero h1 .rol{display:flex;justify-content:center;align-items:baseline;white-space:pre;color:var(--blauw)}
@@ -202,7 +202,7 @@ input,textarea{font:400 16px/24px Poppins,sans-serif;color:inherit;padding:15px 
 .tegel{aspect-ratio:16/10}.wel{border-radius:32px 32px 8px 8px!important}.niet{border-radius:8px 8px 32px 32px!important}
 .stappen li{grid-template-columns:48px 1fr;gap:24px 20px;align-items:start}.stappen .uitleg{order:2!important}.stappen .nr{order:1!important}.stappen .foto{order:3;grid-column:2}.nr{--r:15px;width:48px;height:48px}.lijn{left:23px}.uitleg h3{padding-top:8px}
 .voetrooster{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.voetrooster>:first-child{grid-column:1/-1}}
-@media(max-width:760px){.a-b{--r:32px}.hero{padding:136px 0 104px;min-height:0}.hero .intro{margin:24px auto 32px}.strook{padding-top:48px}.case{width:260px}.beeld{--r:24px!important}.paginakop{padding:136px 0 112px}
+@media(max-width:760px){.a-b{--r:32px}.hero{--keus:92px;padding:136px 0 calc(104px + var(--keus));min-height:0}.hero .intro{margin:24px auto 32px}.strook{padding-top:48px}.case{width:260px}.beeld{--r:24px!important}.paginakop{padding:136px 0 112px}
 .casepagina>.beeld{aspect-ratio:3/2}.feiten dl{grid-template-columns:1fr;gap:16px}.volgende{--r:28px;grid-template-columns:1fr auto;gap:20px;padding:16px 20px 24px 16px}.volgende .beeld{grid-column:1/-1;--r:18px!important}
 .kaarten,.team,.waarden,.velden{grid-template-columns:1fr}.waarden{--h:32px!important}.waarden li:nth-child(n){border-radius:8px;min-height:0}.waarden li:nth-child(1){border-radius:var(--h) var(--h) 8px 8px}.waarden li:nth-child(6){border-radius:8px 8px var(--h) var(--h)}.vraagvak{--r:28px}.verloop .foto{--r:28px}
 .band ul{gap:20px;padding-right:20px}
@@ -211,7 +211,7 @@ input,textarea{font:400 16px/24px Poppins,sans-serif;color:inherit;padding:15px 
 .drie>div{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-content:center}.drie .tegel{grid-row:1/3;aspect-ratio:4/3}.drie h3{margin:0 0 16px;align-self:end}.drie ul{align-self:start}
 .stappen .foto{aspect-ratio:2/1}.verloop{grid-template-columns:1fr 1.3fr;gap:40px}.verloop .foto{aspect-ratio:4/5}.verloop ol{margin-top:40px;gap:32px}.verloop li:not(:last-child)::after{height:calc(100% + 32px - 56px)}
 .voetrooster{grid-template-columns:repeat(3,1fr)}}
-@media(max-height:500px){.hero{min-height:0;padding:120px 0 96px}.paginakop{padding:120px 0 96px}}
+@media(max-height:500px){.hero{min-height:0;padding:120px 0 calc(96px + var(--keus))}.paginakop{padding:120px 0 96px}}
 @media(max-width:560px){.kop .rechts>.knop{display:none}.wrap,.kop{width:calc(100% - 40px)}.kop.compact{width:calc(100% - 24px)}.knoppen{align-self:stretch;width:100%}.knoppen .knop,.verder,.stuur{width:100%}.eigen>div{grid-template-columns:1fr}.balk{padding-inline:16px}}
 @media(max-width:380px){.voetrooster{grid-template-columns:1fr}}
 @media(max-width:560px){.keuze{width:100%}.keuze button{padding:8px;font-size:14px;line-height:20px}}
