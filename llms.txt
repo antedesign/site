@@ -1,6 +1,6 @@
 # Anté
 
-> Anté (antedesign.be, ook geschreven als Ante of Anté Design) is een team van productontwikkelaars uit Antwerpen dat AI kent. Anté zoekt waar kmo's en innovatieteams tijd, geld en energie verliezen en lost het samen met het team op, vaak met AI.
+> Anté (antedesign.be, ook geschreven als Ante of Anté Design) is een team van productontwikkelaars uit Antwerpen dat AI kent. Anté maakt bedrijven toekomstbestendig met AI, digitalisatie, automatisatie en robotica. Anté zoekt waar kmo's en innovatieteams tijd, geld en energie verliezen en lost het samen met het team op, vaak met AI.
 
 Missie: "Wij willen dat elk bedrijf zijn tijd, geld en energie steekt in wat er echt toe doet."
 
@@ -40,7 +40,7 @@ Justin Lefebvre (medeoprichter), Jolan Dijkmans (medeoprichter) en Margot Baraja
 
 ## In English
 
-Anté is a team of product developers in Antwerp, Belgium, who know AI. They find where SMEs and innovation teams lose time, money and energy and solve it together with the team, often with AI.
+Anté is a team of product developers in Antwerp, Belgium, who know AI. They future-proof companies with AI, digitalisation, automation and robotics. They find where SMEs and innovation teams lose time, money and energy and solve it together with the team, often with AI.
 
 - [Home](https://antedesign.be/en/)
 - [Cases](https://antedesign.be/en/cases/)

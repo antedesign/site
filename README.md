@@ -47,6 +47,11 @@ eerste 10 tekens van `shasum <bestand>`. De controle zegt welke code het moet zi
 
 **Titel van de startpagina aangepast?** Pas ook het deelbeeld aan (`scripts/delen.html`) en `llms.txt`.
 
+**Tekst gewijzigd? Hou de pagina vindbaar in dezelfde aanpassing:**
+- titel en beschrijving (tot 155 tekens) zeggen nog wat er op de pagina staat, ook in `og:` en in de gestructureerde gegevens
+- `llms.txt` zegt nog hetzelfde als de site
+- `<lastmod>` in `sitemap.xml` op vandaag, enkel voor pagina's waarvan de tekst wijzigde (Nederlands en Engels)
+
 ## Nieuwe pagina
 
 Geef ze een eigen titel, beschrijving, canonical, deelbeeld, de 3 taalregels (`nl`, `en`, `x-default`) en
