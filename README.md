@@ -34,7 +34,13 @@ De repo is publiek. Zet er geen interne notities, klantgegevens of sleutels in.
 De maand na "case in" springt vanzelf mee: er staat altijd de volgende maand, dus op de 1e verspringt hij (`site.js`).
 
 **De openingsanimatie:** zet in `intro.json` `{"aan": true}` of `{"aan": false}` en draai stap 3 en 4. Bij `false` laadt de startpagina er niets van.
+Ze staat nu uit en steunt op het blok `.veld`, dat niet meer op de startpagina staat. Zet ze dus niet zomaar weer aan.
 Ze speelt enkel als je van buiten de site komt of herlaadt. Na een overname van `index.html` zet stap 3 ze vanzelf terug.
+
+**Kmo of innovatieteam:** op de startpagina staan beide teksten in de HTML, met `data-voor="k"` (kmo) en `data-voor="i"`
+(innovatieteam). De stijl toont er 1. De keuze staat in de browser van de bezoeker (`ante-groep`), zonder keuze is het kmo.
+
+**De wisselende woorden** staan in de HTML bij `data-wissel`, de tijd per beurt in `site.js`.
 
 **Stijl of script aangepast?** De versiecode achter `stijl.css?v=`, `site.js?v=` en `shared.css?v=` zijn de
 eerste 10 tekens van `shasum <bestand>`. De controle zegt welke code het moet zijn.

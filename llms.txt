@@ -1,18 +1,23 @@
 # Anté
 
-> Anté (antedesign.be, ook geschreven als Ante of Anté Design) is een team van productontwikkelaars uit Antwerpen dat AI kent. Anté kijkt waar een kmo tijd verliest en lost het samen met het team op, vaak met AI.
+> Anté (antedesign.be, ook geschreven als Ante of Anté Design) is een team van productontwikkelaars uit Antwerpen dat AI kent. Anté zoekt waar kmo's en innovatieteams tijd, geld en energie verliezen en lost het samen met het team op, vaak met AI.
 
 Missie: "Wij willen dat elk bedrijf zijn tijd, geld en energie steekt in wat er echt toe doet."
 
 ## Voor wie
 
-Kmo's die zelf een product ontwikkelen, fysiek of digitaal, en te weinig tijd hebben voor dat product. Niet voor wie enkel een chatbot of een Copilot-opleiding zoekt, of iemand zoekt om een gekozen tool te installeren.
+Kmo's en innovatieteams die zelf een product ontwikkelen, fysiek of digitaal.
+
+- Kmo's: meer doen met het team dat ze hebben.
+- Innovatieteams: blijven vernieuwen, ook als de technologie verandert.
+
+Niet voor wie enkel een chatbot of een Copilot-opleiding zoekt, of iemand zoekt om een gekozen tool te installeren.
 
 ## Hoe het werkt
 
 1. Gesprek: 30 minuten, gratis, zonder voorbereiding.
-2. Scan: een halve dag bij het bedrijf, met de mensen die het werk doen. Daarna is duidelijk waar het bedrijf het meeste wint, wat eerst komt en wat kan wachten.
-3. Sprint: samen met een paar mensen uit het team 1 oplossing maken, testen en meten wat ze oplevert.
+2. Scan: een halve dag bij het bedrijf, in gesprek met het team. Daarna is er een lijst met opportuniteiten, op volgorde: wat eerst komt en wat kan wachten.
+3. Sprint: samen met een paar mensen uit het team 1 oplossing of eerste versie maken en testen.
 
 Voor de scan en de sprint is er vooraf een vaste prijs. Anté verkoopt geen eigen tool. Wat Anté bouwt, is van de klant.
 
@@ -35,7 +40,7 @@ Justin Lefebvre (medeoprichter), Jolan Dijkmans (medeoprichter) en Margot Baraja
 
 ## In English
 
-Anté is a team of product developers in Antwerp, Belgium, who know AI. They look at where an SME loses time and solve it together with the team, often with AI.
+Anté is a team of product developers in Antwerp, Belgium, who know AI. They find where SMEs and innovation teams lose time, money and energy and solve it together with the team, often with AI.
 
 - [Home](https://antedesign.be/en/)
 - [Cases](https://antedesign.be/en/cases/)
