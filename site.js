@@ -37,6 +37,19 @@ addEventListener('keydown',e=>{if(e.key==='Escape')dicht(null,true)});
 // menu op gsm vult het scherm: de pagina erachter is dan niet bereikbaar, en op een breed scherm sluit het vanzelf
 const menu=een('.menu');if(menu){menu.addEventListener('toggle',()=>$('main,footer,.balk').forEach(e=>e.inert=menu.open));matchMedia('(max-width:900px)').addEventListener('change',()=>menu.open=false)}
 
+// wisselende woorden: blijven wisselen zolang ze in beeld zijn. Tijd per beurt in ms, de beweging van 700 ms zit erin
+$('[data-wissel]').forEach(w=>{const l=[...w.children],hero=w.classList.contains('rolvak');let n=0,klok=0;
+ const breed=()=>{if(hero)w.style.width=l[n].offsetWidth+'px'};document.fonts.ready.then(breed);luister(breed,'resize');if(rust)return;
+ const volgende=()=>{if(document.hidden)return;const oud=l[n],b=l[n=(n+1)%l.length];l.forEach(x=>{if(x!==oud&&x.classList.contains('weg1')){x.style.transition='none';x.classList.remove('weg1');x.offsetWidth;x.style.transition=''}});oud.classList.replace('aan','weg1');b.classList.add('aan');breed()};
+ new IntersectionObserver(e=>{clearInterval(klok);if(e.at(-1).isIntersecting)klok=setInterval(volgende,hero?2500:3500)},{threshold:.4}).observe(w)});
+
+// kmo of innovatieteam: 1 keuze voor de hele pagina, ze blijft bewaard in de browser. Nog niets gekozen: kmo
+const SL='ante-groep',wortel=document.documentElement;let gekozen=null;try{gekozen=localStorage.getItem(SL)}catch{}
+const toonKeuze=()=>{$('[data-groep]:not(html)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.groep===(wortel.dataset.groep||'k')));$('[data-naar]').forEach(a=>a.dataset.naar===gekozen?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const kies=k=>{const anders=k!==(wortel.dataset.groep||'k');gekozen=k;try{localStorage.setItem(SL,k)}catch{}wortel.dataset.groep=k;toonKeuze();
+ if(anders){dispatchEvent(new Event('resize'));if(!rust)$(`[data-voor=${k}]:not(.drie)`).forEach(e=>e.animate({opacity:[0,1],transform:['translateY(10px)','none']},{duration:420,easing:'cubic-bezier(.22,1,.36,1)'}))}};
+$('[data-groep]:not(html)').forEach(b=>b.addEventListener('click',()=>kies(b.dataset.groep)));$('[data-naar]').forEach(a=>a.addEventListener('click',()=>kies(a.dataset.naar)));toonKeuze();
+
 // beelden die iets uitleggen spelen 1 keer af zodra ze in beeld zijn
 const kijk=(sel,opt)=>{const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),opt);$(sel).forEach(e=>io.observe(e))};
 kijk('.kijk:not(.plaats,.overlap)',{threshold:.35});
@@ -45,8 +58,12 @@ kijk('.kijk:not(.plaats,.overlap)',{threshold:.35});
 const plak=()=>$('.plak').forEach(e=>e.style.setProperty('--plak',innerHeight-e.offsetHeight+'px'));luister(plak,'resize');plak();document.fonts.ready.then(plak);
 
 // missie: 1 harde lijn over de tekst, regel na regel
-const zin=een('.zin');if(zin){const tekst=zin.textContent.trim();let regels=[],breed=innerWidth;
- const splits=()=>{zin.innerHTML=tekst.split(/\s+/).map(w=>`<i>${w}</i>`).join(' ');const r=[];let y=null;[...zin.children].forEach(w=>{if(w.offsetTop!==y){y=w.offsetTop;r.push([])}r.at(-1).push(w.textContent)});zin.innerHTML=r.map(w=>`<span class="regel">${w.join(' ')}</span>`).join(' ');regels=[...zin.children]};
+const zin=een('.zin');if(zin){let regels=[],breed=innerWidth;
+ const woorden=[...zin.childNodes].flatMap(n=>n.textContent.trim().split(/\s+/).filter(Boolean).map(w=>[w,n.nodeName==='B']));
+ const splits=()=>{zin.innerHTML=woorden.map(([w])=>`<i>${w}</i>`).join(' ');const r=[];let y=null;[...zin.children].forEach((w,n)=>{if(w.offsetTop!==y){y=w.offsetTop;r.push([])}r.at(-1).push(woorden[n])});
+  zin.innerHTML=r.map(l=>`<span class="regel">${l.map(([w,s])=>s?`<b>${w}</b>`:w).join(' ')}</span>`).join(' ');regels=[...zin.children];
+  // waar de streep onder deze regel begint en stopt
+  regels.forEach(e=>{const s=e.querySelectorAll('b'),v=e.getBoundingClientRect(),d=x=>(x-v.left)/v.width*100+'%';if(s.length){e.style.setProperty('--ga',d(s[0].getBoundingClientRect().left));e.style.setProperty('--gb',d(s[s.length-1].getBoundingClientRect().right))}})};
  // de lijn start als de zin goed in beeld komt en is klaar terwijl ze nog volledig zichtbaar is. Alles hangt af van de hoogte van het scherm en van de zin zelf
  const lijn=veer(90,p=>{let op=p*regels.reduce((s,e)=>s+e.offsetWidth,0);regels.forEach(e=>{e.style.setProperty('--p1',Math.min(100,Math.max(0,op/e.offsetWidth*100))+'%');op-=e.offsetWidth})});
  const waar=()=>{const r=zin.getBoundingClientRect(),van=innerHeight*.8,tot=Math.max(104,innerHeight*.62-r.height);return rust?1:Math.min(1,Math.max(0,(van-r.top)/(van-tot)))},lees=()=>lijn.naar(waar());

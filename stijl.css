@@ -63,6 +63,21 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 .hero{min-height:clamp(560px,calc(100svh - 184px),800px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:160px 0 128px}
 .hero .intro{margin:32px auto 40px}.hero .knoppen{align-self:stretch}
 .hero>*{animation:binnen .5s var(--vloei) backwards}.hero>:nth-child(2){animation-delay:.06s}.hero>:nth-child(3){animation-delay:.12s}.hero>:nth-child(4){animation-delay:.18s}@keyframes binnen{from{opacity:0;transform:translateY(12px)}}
+@media(min-width:760px){.hero .intro{max-width:34em;text-wrap:balance}}
+.keusregel{margin-top:28px;line-height:1.6;color:var(--zacht)}.keusregel>span{white-space:nowrap}.woord1{display:inline-block;padding:6px 0;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:color .16s var(--vloei)}.woord1:is(:hover,[aria-current]){color:var(--blauw)}
+/* wisselende woorden (site.js): 'met' blijft staan, het woord erachter rolt en de breedte schuift mee */
+:root{--rol:.7s cubic-bezier(.65,0,.2,1)}
+.hero h1 .rol{display:flex;justify-content:center;align-items:baseline;white-space:pre;color:var(--blauw)}
+.rolvak{position:relative;display:inline-grid;overflow:hidden;box-sizing:content-box;padding:.16em .1em .36em .03em;margin:-.16em -.1em -.36em -.03em;-webkit-mask:linear-gradient(#0000 2%,#000 14%,#000 83%,#0000 98%);mask:linear-gradient(#0000 2%,#000 14%,#000 83%,#0000 98%);transition:width var(--rol)}
+.rolvak>b{position:absolute;left:.03em;top:.16em;width:max-content}.rolvak>.aan{position:static}
+.w{display:grid;overflow:hidden;justify-items:center;padding:.14em .08em .36em;margin:-.14em 0 -.36em;-webkit-mask:linear-gradient(#0000,#000 .14em,#000 calc(100% - .28em),#0000);mask:linear-gradient(#0000,#000 .14em,#000 calc(100% - .28em),#0000)}.w>b{grid-area:1/1;white-space:nowrap}
+[data-wissel]>b{font:inherit;transform:translateY(140%);opacity:0;transition:transform var(--rol),opacity .4s .1s}[data-wissel]>.aan{transform:none;opacity:1}[data-wissel]>.weg1{transform:translateY(-125%);transition-delay:0s}
+/* kmo of innovatieteam: beide teksten staan in de pagina, de keuze staat op <html> (site.js) */
+.js:not([data-groep=i]) [data-voor=i],.js[data-groep=i] [data-voor=k]{display:none}
+.schakel{display:flex;gap:4px;width:max-content;padding:5px;border-radius:18px;background:var(--grijs)}.schakel button{border:0;background:none;color:inherit;cursor:pointer;min-height:48px;padding:0 24px;border-radius:14px;font:500 17px/24px Poppins,sans-serif;transition:background-color .25s,color .25s}.schakel [aria-pressed=true]{background:var(--blauw);color:var(--inkt)}
+.kopknop{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}.kopknop h2{max-width:13em}
+.blok7 .schakel{margin:32px auto 0;background:#ffffff1f}.zin1{margin:20px auto 0}
+.krijg{margin-top:20px;padding:20px 24px;border-radius:18px;background:#ffffff1a;font-weight:500}.krijg b{display:block;margin-bottom:4px;font-weight:400;font-size:14px;line-height:20px;color:var(--zacht)}
 .vel{position:relative;z-index:1;margin-top:-48px;background:#fff;padding-bottom:calc(var(--lucht) + 48px)}
 
 /* cases */
@@ -80,6 +95,8 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 .regel{display:block;width:fit-content;margin:0 auto -.14em;padding:0 .1em .14em;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,var(--inkt) var(--p1,0%),#CDCFD0 var(--p1,0%))}
 
 .regel:last-child{margin-bottom:0}
+/* tijd, geld en energie krijgen een streep, die mee loopt met de lijn over de tekst */
+.zin{position:relative;isolation:isolate}.zin b{font:inherit}.regel{position:relative}.regel::before{content:"";position:absolute;z-index:-1;left:var(--ga,0%);bottom:.15em;height:.13em;background:var(--blauw);width:max(0px,min(var(--gb,0%),var(--p1,0%)) - var(--ga,0%))}
 
 /* herkenning: de titel blijft staan. Komt het laatste punt op gelijke hoogte, dan wisselt hij woord per woord terwijl je scrolt */
 .herken{display:grid;grid-template-columns:1.1fr 1fr;gap:48px 96px;--boven:min(34vh,340px);--reis:clamp(320px,56vh,520px)}.herken h4{margin-bottom:12px}
@@ -132,6 +149,7 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 
 /* slot */
 .slot{margin-top:-48px;z-index:4;text-align:center;padding:var(--lucht) 0 calc(var(--lucht) + 48px)}.slot .intro{margin:24px auto 40px;max-width:32em}
+.slot h2.groot{max-width:none;font-size:clamp(46px,5vw,84px);line-height:1.05;letter-spacing:-.03em}@media(min-width:761px){.slot .w br{display:none}}@media(max-width:760px){.slot h2.groot{font-size:min(9.6vw,46px)}.kopknop{display:grid;gap:24px}.blok7 .schakel button{padding:0 20px}}
 
 /* voettekst */
 .voet{--zacht:#B9BCBE;position:relative;z-index:5;margin-top:-48px;background:var(--inkt);color:#fff;padding:96px 0 32px}
