@@ -17,17 +17,45 @@
   </url>
   <url>
     <loc>https://antedesign.be/cases/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cases/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cases/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cases/"/>
   </url>
   <url>
     <loc>https://antedesign.be/en/cases/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cases/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cases/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cases/"/>
+  </url>
+  <url>
+    <loc>https://antedesign.be/cases/dashboard/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cases/dashboard/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cases/dashboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cases/dashboard/"/>
+  </url>
+  <url>
+    <loc>https://antedesign.be/en/cases/dashboard/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cases/dashboard/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cases/dashboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cases/dashboard/"/>
+  </url>
+  <url>
+    <loc>https://antedesign.be/cases/second-brain/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cases/second-brain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cases/second-brain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cases/second-brain/"/>
+  </url>
+  <url>
+    <loc>https://antedesign.be/en/cases/second-brain/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://antedesign.be/cases/second-brain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antedesign.be/en/cases/second-brain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antedesign.be/cases/second-brain/"/>
   </url>
   <url>
     <loc>https://antedesign.be/over-ons/</loc>
