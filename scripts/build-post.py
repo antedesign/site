@@ -356,9 +356,9 @@ def page_html(root, d, minutes, number):
 
   </article>
 <section class="slot groenvlak a-b" data-vlak="donker"><i class="mat rand"></i><i class="mat volg"></i><div class="wrap">
-<h2>{esc(d.get('cta_heading') or 'Which decision are you about to make?')}</h2>
-<p class="intro">In 30 minutes we look at your idea, where you stand and where it makes sense to start.</p>
-<div class="knoppen"><a class="knop a" href="/en/contact/"><span>Book a 30-minute call</span></a></div>
+<h2 class="groot" lang="en" aria-label="Where does your team get stuck?"><span class="w" data-wissel aria-hidden="true"><b class="aan">Where does your <br>team get stuck?</b><b>Something with AI, <br>but what?</b><b>Which idea do <br>you tackle first?</b><b>Is your competitor <br>already using AI?</b><b>Is your company <br>future-proof yet?</b></span></h2><h2 class="groot" lang="nl" aria-label="Waar loopt je team vast?"><span class="w" data-wissel aria-hidden="true"><b class="aan">Waar loopt <br>je team vast?</b><b>Iets met AI, <br>maar wat?</b><b>Welk idee pak <br>je eerst aan?</b><b>Is je concurrent <br>al mee met AI?</b><b>Is je bedrijf al <br>toekomstbestendig?</b></span></h2>
+<p class="intro" lang="en">30 minutes, free. Then you know whether we can help and what your first step is.</p><p class="intro" lang="nl">30 minuten, gratis. Daarna weet je of we kunnen helpen en wat je eerste stap is.</p>
+<div class="knoppen"><a class="knop a" lang="en" href="/en/contact/"><span>Book a call</span></a><a class="knop a" lang="nl" href="/contact/"><span>Plan een gesprek</span></a></div>
 </div></section>
 </main>
 {foot}<script src="/site.js?v={ver(root, 'site.js')}"></script>

@@ -91,7 +91,7 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 .tekening{background:var(--grijs)}.tekening .mat{--l:40,41,43;--f:.04;--d:.09}.tekening.b{background:var(--blauw)}.tekening.g{background:var(--groen)}.tekening.i{background:var(--inkt)}.tekening.g .mat,.tekening.i .mat{--l:255,255,255;--f:.05;--d:.12}
 .case h3{font-size:var(--h4);line-height:1.2;margin:24px 0 8px}.case:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.case:focus-visible{outline-offset:-3px}.naband{margin-top:32px}
 
-::selection{background:#9CE3F8;color:#28292B}
+::selection{background:#9CE3F8fe;color:#28292B}
 /* missie */
 .zin{font-size:var(--h1);line-height:1.12;text-align:center;max-width:16em;margin-inline:auto}
 .regel{display:block;width:fit-content;margin:0 auto -.14em;padding:0 .1em .14em;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,var(--inkt) var(--p1,0%),#CDCFD0 var(--p1,0%))}
