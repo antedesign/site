@@ -181,6 +181,11 @@ python3 .claude/skills/insights-post/make-cover-png.py <slug>
 
 - [ ] Add the post to `insights/index.html`: it becomes the new featured post,
       as the first `.kaart` in the list
+- [ ] Keep the card short: a title of a few words and 1 or 2 short sentences,
+      about as long as on `/cases/`. The card image is a mock-up like the ones
+      there (`beeld/mockup-<slug>-nl.webp` and `-en.webp`, 3:2, never a green
+      ground), not the green cover
+- [ ] The call to action at the bottom stays identical to the landing page
 - [ ] Add it to the `blogPost` array in the Blog JSON-LD on that page
 - [ ] Add a `<url>` block to `sitemap.xml`, and bump `<lastmod>` on
       `https://antedesign.be/insights/`

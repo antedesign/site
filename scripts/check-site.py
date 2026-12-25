@@ -95,6 +95,20 @@ def main():
                 fout(u, "openingsanimatie staat aan in intro.json maar niet goed op de pagina, draai python3 scripts/en.py")
         elif re.search(r'/intro\.(js|css)|class="opening"', t):
             fout(u, "openingsanimatie hoort hier niet te staan volgens intro.json, draai python3 scripts/en.py")
+    # call to action onderaan: overal dezelfde tekst en knop als op de landingspagina
+    slot = lambda t: re.search(r'<section class="slot .*?</section>', t, re.S)
+    plat = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
+    cta = {l: plat(slot(paginas[u][1])[0]) for l, u in (("nl", "/"), ("en", "/en/"))}
+    for u, (_, t) in paginas.items():
+        m = slot(t)
+        if not m:
+            continue
+        if u.startswith("/insights/"):  # 2 talen in 1 bestand
+            ok = all(plat("".join(x[0] for x in re.finditer(rf'<(h2|p|a)\b[^>]*lang="{l}".*?</\1>', m[0], re.S))) == cta[l] for l in cta)
+        else:
+            ok = plat(m[0]) == cta["en" if u.startswith("/en/") else "nl"]
+        if not ok:
+            fout(u, "call to action onderaan is niet gelijk aan die van de landingspagina")
     titels, beschrijvingen = {}, {}
     for u, p in P.items():
         t = paginas[u][1]

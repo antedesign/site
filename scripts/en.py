@@ -21,7 +21,7 @@ T = json.loads((ROOT / "scripts/en.json").read_text(encoding="utf-8"))
 BALK = json.loads((ROOT / "balk.json").read_text(encoding="utf-8"))   # de witte balk bovenaan, leeg = geen balk
 T[BALK["nl"]] = BALK["en"]
 T[BALK["blog_nl"]] = BALK["blog_en"]   # 2e bericht in de balk, leeg = de balk wisselt niet
-T["Lees mee"] = "Start reading"
+T["Lees meer"] = "Read more"
 INTRO_FOUT = 'intro.json moet {"aan": true} of {"aan": false} zijn'
 missing = {}
 
@@ -123,7 +123,7 @@ def balk(check):
             klas = "aan" if blog else "balk"
             new = f'<p class="{klas}">{tekst}</p>' if f.parent.name == "contact" else f'<a class="{klas}" href="/contact/">{tekst} <b>Plan een gesprek {pijl}</b></a>'
             if blog:
-                new = f'<div class="balk wissel">{new}<a href="/insights/">{blog} <b>Lees mee {pijl}</b></a></div>'
+                new = f'<div class="balk wissel">{new}<a href="/insights/">{blog} <b>Lees meer {pijl}</b></a></div>'
         out = re.sub(r"<!--balk-->.*?<!--/balk-->", lambda m: f"<!--balk-->{new}<!--/balk-->", s, flags=re.S)
         if "<!--balk-->" not in s:
             bad.append(f"{f.relative_to(ROOT)}: plaats voor de balk ontbreekt")
