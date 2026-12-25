@@ -66,8 +66,8 @@ urgency, superlatives about Anté, politics, religion or hype.
 ## D. Technical and safety
 
 **R13. Stay inside your own files.** A post may create or change only: `posts-src/<slug>.*`,
-`insights/<slug>/`, `assets/images/insights/<slug>.*`, and the generated lines in
-`insights/index.html`, `sitemap.xml`, `.claude/skills/insights-post/QUEUE.md` and `TOPICS.md`.
+`insights/<slug>/`, `en/insights/<slug>/`, `beeld/mockup-<slug>-*`, `assets/images/insights/<slug>.*`, and the generated lines in
+`insights/index.html`, `sitemap.xml`, `llms.txt`, `.claude/skills/insights-post/QUEUE.md` and `TOPICS.md`.
 Nothing else, ever. No deletions. No pushes to `main`.
 
 **R14. No external resources and no secrets.** No third-party scripts, trackers, iframes, embeds,

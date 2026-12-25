@@ -135,6 +135,9 @@
   var promptEl = document.getElementById('prompt-text');
   var note = document.querySelector('.prompt-note');
   var noteTimer;
+  var nlPagina = root.hasAttribute('data-vast') && root.lang === 'nl';
+  var GEKOPIEERD = nlPagina ? 'Gekopieerd. Plak hem in ChatGPT, Claude of Gemini.' : 'Copied. Paste it into ChatGPT, Claude or Gemini.';
+  var MISLUKT = nlPagina ? 'Kopiëren lukte niet. Selecteer de tekst hierboven.' : 'Copy did not work. Select the text above instead.';
 
   function flashNote(message) {
     if (!note) return;
@@ -163,17 +166,17 @@
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(
-          function () { flashNote('Copied. Paste it into ChatGPT, Claude or Gemini.'); },
+          function () { flashNote(GEKOPIEERD); },
           function () {
             flashNote(legacyCopy(text)
-              ? 'Copied. Paste it into ChatGPT, Claude or Gemini.'
-              : 'Copy did not work. Select the text above instead.');
+              ? GEKOPIEERD
+              : MISLUKT);
           }
         );
       } else {
         flashNote(legacyCopy(text)
-          ? 'Copied. Paste it into ChatGPT, Claude or Gemini.'
-          : 'Copy did not work. Select the text above instead.');
+          ? GEKOPIEERD
+          : MISLUKT);
       }
     });
   }

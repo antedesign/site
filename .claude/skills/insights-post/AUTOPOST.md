@@ -1,4 +1,12 @@
-# AUTOPOST: one Insights post per month, after a green light on the idea
+# AUTOPOST: one Insights post per month, online on the 15th, after two green lights
+
+**Rhythm.** 13th: three ideas, one is chosen (Step 0b), the post is written in Dutch and English and
+checked (Steps 1 to 4), the person reads it and gives feedback (Step 4b). Second green light: the pull
+request is opened (Step 5). 15th, 9:00: it is merged and online. No second green light means not online.
+
+**Purpose.** The posts show what Anté knows, and they must be a source that AI assistants and search
+engines quote. Every choice below serves that: one clear question per post, an answer that stands on
+its own, facts with a source, one address per language, and Anté and its people named the same way everywhere.
 
 This is the whole procedure for the monthly routine. Read only this file,
 then work. Do not read SKILL.md, the CSS, existing post HTML or the queue itself:
@@ -19,7 +27,7 @@ It is the law for every post. The ones that decide everything:
    from the research table (at most 25 words, at most 3 per post), no reproduced figures,
    tables, images, code or data, every claim linked to a page you opened this run.
 3. **Approved topics only.** `python3 scripts/next-topic.py` decides. Never invent, reorder or
-   approve topics yourself. In the monthly run a person picks this month's idea first (Step 0b).
+   approve topics yourself. A person picks this month's idea (Step 0b) and approves the text (Step 4b).
 4. **Verified claims only (R8).** Every fact, name, date and number must be in the research
    table you built this run. Not in the table, not in the post.
 5. **Hard go/no-go (Step 4).** Three independent agents and the scripted gates must all pass.
@@ -27,7 +35,8 @@ It is the law for every post. The ones that decide everything:
    nothing, a wrong post costs the brand.
 6. **Stay inside your files (R13).** Only the post's own files and the generated lines in the
    index, sitemap and queue. Never touch scripts, CSS, other pages or this procedure.
-7. **One post per run.** English. Calm, specific, structured.
+7. **One post per run, in Dutch and English.** Calm, specific, structured.
+8. **Two green lights.** One on the idea, one on the text. Neither follows from the other.
 
 ## Step 0. Preflight (one command, then decide)
 
@@ -50,14 +59,15 @@ one GitHub issue titled "Approve topics for the Insights routine" in the repo, b
 many are waiting, link to `.claude/skills/insights-post/QUEUE.md`); or a post was already
 published less than `min_gap_days` days ago.
 
-## Step 0b. Green light on the idea (monthly run)
+## Step 0b. First green light: the idea (13th of the month)
 
 A tick in the queue means the topic may be proposed, not that it may be published. Show three
 ideas, best one first: the first two ticked topics and one unticked topic. For each: a short Dutch
-title, one sentence on what the reader gets out of it. Ask which one it becomes and wait. No answer
-means no post. An idea the person brings is fine too: add it as a new line in the queue. Tick
-the chosen line and move it above the other ticked lines, so `next-topic.py` returns it. That
-answer is the approval for writing and publishing this one post, nothing else.
+title, the question it answers (as someone would type it into ChatGPT or Google) and one sentence
+on what the reader gets out of it. Ask which one it becomes and wait. No answer means no post. An
+idea the person brings is fine too: add it as a new line in the queue. Tick the chosen line
+and move it above the other ticked lines, so `next-topic.py` returns it. This answer is the
+approval for writing the post, **not** for publishing it.
 
 Test the network once: fetch `https://arxiv.org/abs/2603.16021`. If it cannot be opened,
 the environment blocks research. Stop and report which host was denied.
@@ -85,7 +95,12 @@ topic once. If that also fails, stop.
 
 ## Step 2. Write the JSON (never write HTML)
 
-Write `posts-src/<slug>.json`, 1,500 to 2,000 words of prose. Build the argument from the
+Write `posts-src/<slug>.json`, 1,500 to 2,000 words of prose per language. **Dutch is the main text and
+stands at the top level. English stands under `"en"`** with the same keys: `title`, `lede`, `description`,
+`keywords`, `short`, `sections`, `faq`, `prompt` (and optional `title_html`, `crumb`, `og_description`). Same sections, same order, same `id`s.
+Write each language as if it were the only one: no word-for-word translation, plain Flemish Dutch with "je". In
+the Dutch text a quotation stays in its original language or is paraphrased, never translated between quotation marks.
+Internal links in the English text go to `/en/...` where that page exists. The slug is shared and English. Build the argument from the
 research table and your own reasoning. Schema:
 
 ```json
@@ -111,9 +126,23 @@ research table and your own reasoning. Schema:
   "faq": [{"q": "Question", "a": "Answer. Separate paragraphs with a blank line."}],
   "prompt": {"eyebrow": "Apply it to your own project", "heading": "Use AI as a sparring partner, not an oracle",
              "intro": "Two or three sentences.", "text": "The prompt, plain text.", "howto": "Two notes on using it."},
+  "short": {"question": "The question this post answers?", "answer": "35 to 75 words. Complete without the rest of the page.",
+            "points": ["3 to 5 facts or steps, one sentence each"]},
+  "en": {"title": "...", "lede": "...", "description": "...", "keywords": ["..."], "short": {}, "sections": [], "faq": [], "prompt": {}},
   "sources": [{"text": "Author, <em>Title</em>, venue, year.", "url": "https://...", "verified_via": "webfetch"}]
 }
 ```
+
+**Written to be quoted by AI assistants** (partly checked by script):
+
+- `short` opens the page: the question people really ask and a direct answer. Name the subject in full, no "this" or "it"
+  that needs the rest of the page. The answer also goes into `llms.txt` and the structured data.
+- At least one section heading is a question. The first sentence under every heading answers it, explanation comes after.
+- Define each term once, in one sentence of the form "X is ...". Use the same term throughout.
+- Concrete over general: years, figures, steps and conditions, each with its source. Tables and numbered steps for anything comparable.
+- FAQ: questions as people type them, each answer readable on its own.
+- Show expertise where it is public: link to a fitting case on `/cases/` or to `/over-ons/`, saying no more than that page says (R3).
+- No keyword repetition, no text for machines only, nothing hidden. What an AI reads is what a person reads.
 
 Section plan (6 to 10 sections): where it comes from (verified history, with the
 primary-source correction if there is one) · what it actually says (short, neutral) ·
@@ -185,7 +214,7 @@ only what its prompt says. Never give them your reasoning or the other agents' a
 ends with exactly `VERDICT: PASS`, `VERDICT: FAIL` or `VERDICT: UNSURE`, at most 10 bullets,
 each bullet citing a rule number and quoting the passage.
 
-**Agent A, confidentiality and privacy.** Input: the post text (title, lede, sections, FAQ,
+**Agent A, confidentiality and privacy.** Input: the Dutch and English post text (title, lede, sections, FAQ,
 prompt, sources from the JSON), the research file, and GUARDRAILS.md sections A and C.
 > You are a paranoid confidentiality reviewer for the public website of Anté, an innovation
 > agency that helps companies put their time, money and energy into what really matters. The post may contain nothing from non-public sources. It must
@@ -198,7 +227,7 @@ prompt, sources from the JSON), the research file, and GUARDRAILS.md sections A 
 > such as "recently", "a team we know", "in our sessions"; (6) any promise, guarantee,
 > client name or hype (R12). If unsure, say UNSURE. Never explain away a suspicion.
 
-**Agent B, sources, copyright and accuracy.** Input: the post text, the research file, the
+**Agent B, sources, copyright and accuracy.** Input: the Dutch and English post text, the research file, the
 sources list, and GUARDRAILS.md section B plus R10 and R11. It may open web pages.
 > You review a blog post for source fidelity and copyright. Open the three sources that carry
 > the post's most important claims and compare. Report: (1) any claim, number, name or date
@@ -212,13 +241,14 @@ sources list, and GUARDRAILS.md section B plus R10 and R11. It may open web page
 > not neutral, sourced facts, any ranking or endorsement of vendors (R10); (8) legal, medical,
 > financial or security advice (R11). If you cannot verify something, say UNSURE.
 
-**Agent C, editorial quality.** Input: the post text and the research file.
+**Agent C, editorial quality.** Input: the Dutch and English post text and the research file.
 > You review a blog post for Anté. The reader is a decision-maker about to commit budget.
 > Report: (1) claims not in the research table; (2) statements that overreach their source;
 > (3) generic failure modes that fit any topic; (4) sentences that sound generated or
 > promotional; (5) whether the headline is a claim someone could disagree with; (6) whether
 > the closing prompt works in an AI that has never heard of the topic and tells the reader not
-> to paste confidential or personal data. Be strict.
+> to paste confidential or personal data; (7) differences in meaning between Dutch and English, and Dutch that reads as
+> translated; (8) whether the short answer is correct and complete when read alone. Be strict.
 
 Write the three answers into `posts-src/<slug>.compliance.md`, each under its own heading, and
 after each answer a line by itself: `AGENT A VERDICT: PASS` (or `FAIL`, `UNSURE`), and the same
@@ -230,7 +260,18 @@ passage (never argue with a confidentiality finding, delete the passage), rebuil
 with any non-PASS: stop, leave the pull request open as a draft, and report the findings.
 Then run `python3 scripts/check-post.py <slug> --diff origin/main --final`; it must print PASS.
 
+## Step 4b. Second green light: the text
+
+Nothing has been pushed yet. Show the built page to the person in both languages (local server), and give the
+Dutch text in a readable form with the English next to it. Ask for feedback in plain words and wait. Work the feedback into
+the JSON, in both languages, rebuild and rerun `check-post.py`. If a claim, source or name changed, rerun the three
+agents too. Show it again. Repeat until the person clearly says it can go online.
+Silence, "looks good so far" or approval of the idea is not that green light.
+
 ## Step 5. Publish
+
+Only after the second green light. `published` in the JSON is the day it goes online: the 15th, or today if the
+15th has passed. Rebuild after changing it.
 
 ```bash
 git checkout -b claude/insights-<slug>
@@ -246,12 +287,13 @@ and stop. Never push to `main`.
 
 Merge it (merge commit) **only if** `autopublish` is true in `posts-src/config.json`,
 `check-post.py <slug> --diff origin/main --final` printed PASS (which includes all three agents),
-and this is not a dry run. Otherwise
+the person approved exactly this text, it is the 15th at 9:00 or later, and this is not a dry run. Before the 15th: leave the
+pull request open, a second scheduled task merges it on the 15th. Otherwise
 leave the PR open and say why. Never push to `main` directly.
 
 ## Step 6. Report (at most 8 lines)
 
-Topic id and title, URL, word count, gate result, the three agent verdicts, merged or left open,
+Topic id and title, both URLs, word count per language, gate result, the three agent verdicts, merged or left open,
 approved topics still waiting (`python3 scripts/next-topic.py --stats`).
 
 ## Token budget

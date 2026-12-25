@@ -136,9 +136,13 @@ def balk(check):
     pijl = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
     beide = "".join(f'<a class="balk" href="{u}" lang="{t}">{html.escape(BALK[t], quote=False)} <b>{k} {pijl}</b></a>'
                     for t, u, k in (("en", "/en/contact/", "Book a call"), ("nl", "/contact/", "Plan een gesprek"))) if BALK["nl"] else ""
-    for f in sorted((ROOT / "insights").rglob("*.html")):
+    for f in sorted([*(ROOT / "insights").rglob("*.html"), *(ROOT / "en/insights").glob("*/*.html")]):
         s = f.read_text(encoding="utf-8")
-        out = re.sub(r"<!--balk-->.*?<!--/balk-->", lambda m: f"<!--balk-->{beide}<!--/balk-->", s, flags=re.S)
+        eigen = beide
+        if "data-vast" in s[:200]:  # blog met een eigen adres per taal: enkel de balk in die taal
+            t = re.search(r'<html lang="(\w+)"', s)[1]
+            eigen = "".join(re.findall(rf'<a class="balk"[^>]*lang="{t}">.*?</a>', beide))
+        out = re.sub(r"<!--balk-->.*?<!--/balk-->", lambda m: f"<!--balk-->{eigen}<!--/balk-->", s, flags=re.S)
         if "<!--balk-->" not in s:
             bad.append(f"{f.relative_to(ROOT)}: plaats voor de balk ontbreekt")
         elif out != s:
@@ -193,7 +197,7 @@ def main():
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(s, encoding="utf-8")
     bad += [f"{f.relative_to(ROOT)} heeft geen Nederlandse pagina" for f in (ROOT / "en").rglob("*.html")
-            if f not in want and "http-equiv" not in f.read_text(encoding="utf-8")]
+            if f not in want and not (f.parent.parent == ROOT / "en/insights" and (ROOT / "insights" / f.parent.name / "index.html").exists()) and "http-equiv" not in f.read_text(encoding="utf-8")]
     print("\n".join("FOUT " + b for b in bad) if bad else f"{len(pages)} Engelse pagina's in orde")
     sys.exit(1 if bad else 0)
 

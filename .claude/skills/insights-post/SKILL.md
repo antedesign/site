@@ -10,6 +10,9 @@ description: Research and publish one Anté Insights post on antedesign.be. Take
 > gates, independent review). Use this file when you write a post by hand. Topics for the
 > routine come from `QUEUE.md`, which you approve by ticking boxes.
 
+> **Dutch and English, both required.** `posts-src/<slug>.json` holds Dutch at the top level and English under `en`,
+> plus the short answer (`short`). Schema and the rules for being quoted by AI: `AUTOPOST.md`, Step 2.
+
 One post. Research, write, build, verify. Roughly 1,500 to 2,000 words of real
 content, published as a static page under `/insights/<slug>/`.
 
