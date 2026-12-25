@@ -78,8 +78,8 @@ letters met streepjes.
 ## Insights (the blog)
 
 One post per folder: `insights/<slug>/index.html`. No build step, no CMS. Each
-post is a self-contained HTML file using `stijl.css` plus `insights.css`. The posts are not in the top menu:
-visitors get there from the footer and the white bar.
+post is a self-contained HTML file using `stijl.css` plus `insights.css`. Visitors get there from the
+top menu, the footer and the white bar.
 
 **To write a new post, run `/insights-post` in Claude Code.** The skill lives in
 `.claude/skills/insights-post/` and contains:
@@ -124,9 +124,10 @@ change either file, or `insights.css`, `insights.js` or `gate.js`, also change i
 `sha1sum assets/css/starter-kit.css` (or of `starter-kit.js`).
 
 
-### The every-other-night routine
+### The monthly routine
 
-A scheduled Claude Code routine publishes one post every other night, from topics you approve.
+A scheduled Claude Code task proposes three ideas once a month. After a green light on one of them it
+writes, checks and publishes that post. No answer means no post.
 
 | Piece | Where | What it does |
 |---|---|---|
@@ -137,7 +138,7 @@ A scheduled Claude Code routine publishes one post every other night, from topic
 | Gates | `scripts/check-post.py` | Voice rules, length, structure, firewall terms, numbers traceable to research, JSON-LD, links return 200. |
 | Guardrails | `.claude/skills/insights-post/GUARDRAILS.md` | 16 numbered rules: confidentiality (nothing internal, and nothing on the private term list), copyright and attribution, people and companies, scope and safety. |
 | Private term list | `~/.config/ante-site/firewall-terms.txt`, **not in this repository** | Terms that fail a post in any file it touches. A missing, empty or incomplete list stops the check with exit code 2. See "The private term list" below. |
-| Settings | `posts-src/config.json` | `"autopublish": false` makes the routine open a pull request and stop, for review before anything goes live. |
+| Settings | `posts-src/config.json` | `"autopublish": true` lets it merge once every check passes. `false` makes it stop at an open pull request. |
 
 **The private term list.** This repository is public and GitHub Pages publishes its files, so the
 list never goes in here (`.gitignore` blocks the file name). `check-post.py` reads it from
@@ -152,8 +153,8 @@ Nothing is published unless a topic is approved, the scripted gates pass (includ
 that fails if any file outside the post's own set changed) and three independent agents all say PASS:
 one for confidentiality and privacy, one for sources and copyright (it opens the key sources), one for
 editorial quality. Anything else leaves an open pull request with the reason. To unpublish a post,
-revert its pull request. New posts appear as the first card on the Insights page. The card is in English only:
-add the Dutch text by hand with `lang="nl"` next to it.
+revert its pull request. New posts appear as the first card on the Insights page. The card text comes from
+`card` in the JSON, in Dutch and English. The posts themselves are in English.
 
 Site-wide nav or footer changes: also update `scripts/shell/nav.html` and `scripts/shell/footer.html`.
 
@@ -166,17 +167,6 @@ Site-wide nav or footer changes: also update `scripts/shell/nav.html` and `scrip
 2. **Every factual claim needs a source that was actually opened**, and every
    URL in a Sources list must return 200 before the post ships.
 3. **Every post ends with a prompt** the reader can paste into their own AI.
-
-### Doing it every week
-
-Set up a Routine in Claude Code on the web pointing at this repository, with a
-prompt along the lines of:
-
-> Run /insights-post. Take the next topic from TOPICS.md, verify it against
-> primary sources, and open a PR. Do not read from any other repository.
-
-Review the PR before merging. The research and the markup can be automated. The
-judgement about whether the claim is true and worth making cannot.
 
 ### After publishing
 

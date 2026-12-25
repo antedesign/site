@@ -346,7 +346,7 @@ def scope_guard(root, slug, base, terms):
     except Exception as ex:
         return [f"R13 cannot compute the diff against {base}: {ex}"]
     allowed_exact = {"insights/index.html", "sitemap.xml", ".claude/skills/insights-post/QUEUE.md", ".claude/skills/insights-post/TOPICS.md"}
-    allowed_prefix = (f"posts-src/{slug}.", f"insights/{slug}/", f"assets/images/insights/{slug}.")
+    allowed_prefix = (f"posts-src/{slug}.", f"insights/{slug}/", f"assets/images/insights/{slug}.", f"beeld/mockup-{slug}-")
     for ln in names:
         parts = ln.split("\t")
         status, path = parts[0], parts[-1]
@@ -359,8 +359,11 @@ def scope_guard(root, slug, base, terms):
         f = root / path
         if f.exists() and f.suffix in (".json", ".md", ".html", ".svg", ".xml", ".txt"):
             t = f.read_text(encoding="utf-8", errors="ignore")
-            for h in scan_terms(t, terms):
-                # generated lines in shared files are scanned as a whole; the shared files must stay clean too
+            nieuw = t
+            if path in allowed_exact:  # shared file: scan every line the post adds or changes, not text a person already published
+                al_online = set(git("show", f"{base}:{path}"))
+                nieuw = "\n".join(x for x in t.splitlines() if x not in al_online)
+            for h in scan_terms(nieuw, terms):
                 errs.append(f"R1/R2 private term (line {h} of the list) in changed file {path}")
             for issue in scan_privacy(t) if path not in allowed_exact else [i for i in scan_privacy(t) if "secret" in i]:
                 errs.append(f"R9/R14 {issue} in {path}")

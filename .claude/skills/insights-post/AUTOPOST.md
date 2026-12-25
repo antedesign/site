@@ -1,6 +1,6 @@
-# AUTOPOST: one Insights post per run, unattended
+# AUTOPOST: one Insights post per month, after a green light on the idea
 
-This is the whole procedure for the every-other-night routine. Read only this file,
+This is the whole procedure for the monthly routine. Read only this file,
 then work. Do not read SKILL.md, the CSS, existing post HTML or the queue itself:
 scripts do that work for you and cost almost no tokens.
 
@@ -19,7 +19,7 @@ It is the law for every post. The ones that decide everything:
    from the research table (at most 25 words, at most 3 per post), no reproduced figures,
    tables, images, code or data, every claim linked to a page you opened this run.
 3. **Approved topics only.** `python3 scripts/next-topic.py` decides. Never invent, reorder or
-   approve topics yourself.
+   approve topics yourself. In the monthly run a person picks this month's idea first (Step 0b).
 4. **Verified claims only (R8).** Every fact, name, date and number must be in the research
    table you built this run. Not in the table, not in the post.
 5. **Hard go/no-go (Step 4).** Three independent agents and the scripted gates must all pass.
@@ -48,7 +48,16 @@ A dry run never stops early for lack of approval and never merges.
 Otherwise stop and report in one line if: `next-topic` prints `"none": true` (then open or update
 one GitHub issue titled "Approve topics for the Insights routine" in the repo, body: how
 many are waiting, link to `.claude/skills/insights-post/QUEUE.md`); or a post was already
-published today (min_gap_days).
+published less than `min_gap_days` days ago.
+
+## Step 0b. Green light on the idea (monthly run)
+
+A tick in the queue means the topic may be proposed, not that it may be published. Show three
+ideas, best one first: the first two ticked topics and one unticked topic. For each: a short Dutch
+title, one sentence on what the reader gets out of it. Ask which one it becomes and wait. No answer
+means no post. An idea the person brings is fine too: add it as a new line in the queue. Tick
+the chosen line and move it above the other ticked lines, so `next-topic.py` returns it. That
+answer is the approval for writing and publishing this one post, nothing else.
 
 Test the network once: fetch `https://arxiv.org/abs/2603.16021`. If it cannot be opened,
 the environment blocks research. Stop and report which host was denied.
@@ -89,6 +98,7 @@ research table and your own reasoning. Schema:
   "description": "90 to 175 characters for search results.",
   "og_description": "optional social text",
   "keywords": ["3 to 6 phrases"],
+  "card": {"title_en": "3 to 6 words", "title_nl": "3 tot 6 woorden", "text_en": "1 or 2 short sentences, at most 100 characters", "text_nl": "hetzelfde in het Nederlands"},
   "cover": {"motif": "funnel|nodes|bars|scale|diamonds|layers", "alt": "what the drawing shows"},
   "sections": [
     {"id": "origin", "heading": "Where it comes from", "toc": "optional short label", "blocks": [
@@ -158,6 +168,15 @@ images, scripts or embeds (R6, R14), every number in the research table (R8), no
 addresses, phone numbers or secrets (R9, R14), a safe closing prompt (R15), a scope guard
 that fails if any file outside the post's own set changed (R13), voice rules, length,
 structure, JSON-LD and FAQ parity, wiring, and that each source URL returns 200.
+
+**Card image.** Make a mock-up in the style of the ones on `/cases/`: light, never a green or dark
+ground, Dutch and English version, 3:2. Save as `beeld/mockup-<slug>-nl.webp` and `-en.webp`
+(2000 x 1334) plus `-nl-800.webp` and `-en-800.webp` (800 x 534), then build again: the card picks
+them up. Show only what the post itself explains, no invented numbers or names. If it cannot be made,
+the card shows the cover.
+
+Look at `/insights/` and the post on a desktop and a phone width, and run
+`python3 scripts/check-site.py`: zero errors.
 
 ## Step 4. Hard go/no-go: three independent agents, in parallel
 

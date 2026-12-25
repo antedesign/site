@@ -213,6 +213,15 @@ def make_cover(root, slug, motif, wordmark):
         return "cairosvg"
     except Exception:
         pass
+    # Mac: de browser zonder venster van Playwright tekent het beeld meteen op maat
+    kaal = sorted((Path.home() / "Library/Caches/ms-playwright").glob("chromium_headless_shell-*/*/chrome-headless-shell"))
+    if kaal:
+        tmp = out / f"_{slug}.html"
+        tmp.write_text(f'<html><body style="margin:0"><img src="{slug}.svg" width="1200" height="630" style="display:block"></body></html>')
+        subprocess.run([str(kaal[-1]), "--hide-scrollbars", "--allow-file-access-from-files", "--window-size=1200,630", f"--screenshot={png}", f"file://{tmp}"], capture_output=True, timeout=60)
+        tmp.unlink(missing_ok=True)
+        if png.exists():
+            return "chromium"
     chrome = next((str(c) for pat in ("/opt/pw-browsers/chromium-*/chrome-linux/chrome", "/opt/pw-browsers/chromium/chrome-linux/chrome")
                    for c in sorted(Path("/").glob(pat.lstrip("/")))), None) or shutil.which("chromium") or shutil.which("google-chrome")
     if chrome and shutil.which("convert"):
@@ -264,6 +273,7 @@ def page_html(root, d, minutes, number):
     ander = f'<span lang="en">{nl}</span><span lang="nl">{en}</span>'
     nav, foot = ((root / f"scripts/shell/{n}.html").read_text(encoding="utf-8").replace("{{nl-link}}", nl).replace("{{en-link}}", en)
                  .replace("{{ander-link}}", ander) for n in ("nav", "footer"))
+    nav = nav.replace('<a href="/insights/">', '<a href="/insights/" aria-current="true">')
     # de keuze van de taal van het menu is dezelfde als op het overzicht
     taal = re.search(r"<script>\(function\(d\)\{var l,r;.*?</script>", (root / "insights/index.html").read_text(encoding="utf-8"))[0]
     label = f'{d["tag"]} · {number:02d}'
@@ -369,25 +379,30 @@ def page_html(root, d, minutes, number):
 
 
 # ------------------------------------------------------------------ site wiring
-def card_html(d, number):
-    slug = d["slug"]
-    y, m, dd = d["published"].split("-")
-    mon = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(m) - 1]
-    title, text = esc(strip_tags(d["title"])).rstrip("."), esc(d["description"])
-    meta = f"{esc(d['tag'])}, {int(dd)} {mon} {y}, {d['_minutes']} min read"
-    return f"""<li><a class="kaart" href="/insights/{slug}/"><span class="beeld a"><img src="/assets/images/insights/{slug}.svg" alt="" width="1200" height="630" loading="lazy"></span><h2 class="h4">{title} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2><p class="tekst">{text}</p><p class="klein">{meta}</p></a></li>
+def card_html(root, d):
+    """Korte kaart in 2 talen, zoals op de casespagina. Beeld: de mock-up als die er is, anders de cover."""
+    slug, c = d["slug"], d.get("card") or {}
+    te, tn = (esc(c.get(k) or strip_tags(d["title"]).rstrip(".")) for k in ("title_en", "title_nl"))
+    xe, xn = (esc(c.get(k) or d["description"]) for k in ("text_en", "text_nl"))
+    if all((root / f"beeld/mockup-{slug}-{l}{m}.webp").exists() for l in ("en", "nl") for m in ("", "-800")):
+        beeld = "".join(f'<img src="/beeld/mockup-{slug}-{l}.webp" srcset="/beeld/mockup-{slug}-{l}-800.webp 800w, /beeld/mockup-{slug}-{l}.webp 2000w" sizes="(min-width:900px) 584px, calc(100vw - 40px)" alt="" width="2000" height="1334" loading="lazy" lang="{l}">' for l in ("en", "nl"))
+    else:
+        beeld = f'<img src="/assets/images/insights/{slug}.svg" alt="" width="1200" height="630" loading="lazy">'
+    return f"""<li><a class="kaart" href="/insights/{slug}/"><span class="beeld a">{beeld}</span><h2 class="h4"><span lang="en">{te}</span><span lang="nl">{tn}</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2><p class="tekst" lang="en">{xe}</p><p class="tekst" lang="nl">{xn}</p><p class="klein"><span lang="en">{d['_minutes']} min read</span><span lang="nl">{d['_minutes']} min lezen, in het Engels</span></p></a></li>
 """
 
 
 def wire_index(root, d, number):
     p = root / "insights/index.html"
     s = p.read_text(encoding="utf-8")
-    if f'href="/insights/{d["slug"]}/"' in s and "AUTOPOST:CARD:" + d["slug"] in s:
-        return "index already wired"
+    if "AUTOPOST:CARD:" + d["slug"] + " -->" in s:
+        out = re.sub(rf"(<!-- AUTOPOST:CARD:{d['slug']} -->\n)<li>.*?</li>\n", lambda m: m[1] + card_html(root, d), s, count=1, flags=re.S)
+        p.write_text(out, encoding="utf-8")
+        return "index card refreshed"
     marker = "<!-- AUTOPOST:GRID -->"
     if marker not in s:
         fail("insights/index.html has no AUTOPOST:GRID marker")
-    s = s.replace(marker, marker + f"\n        <!-- AUTOPOST:CARD:{d['slug']} -->\n" + card_html(d, number), 1)
+    s = s.replace(marker, marker + f"\n        <!-- AUTOPOST:CARD:{d['slug']} -->\n" + card_html(root, d), 1)
     entry = {"@type": "BlogPosting", "headline": strip_tags(d["title"]), "url": f"{SITE}/insights/{d['slug']}/",
              "datePublished": d["published"], "image": f"{SITE}/assets/images/insights/{d['slug']}.png",
              "author": {"@type": "Organization", "name": "Anté"}}
@@ -454,6 +469,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page_html(root, d, minutes, number), encoding="utf-8")
     notes = [wire_index(root, d, number), wire_sitemap(root, d), wire_queue(root, d)]
+    # witte balk volgens balk.json
+    subprocess.run([sys.executable, str(root / "scripts/en.py")], capture_output=True, check=True)
     print(f"built {a.slug}: {words} words, {minutes} min, cover via {how}; " + "; ".join(notes))
 
 
