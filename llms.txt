@@ -23,11 +23,12 @@ Voor de scan en de sprint is er vooraf een vaste prijs. Anté verkoopt geen eige
 
 ## Cases
 
-- KU Leuven: hun AI herkent plagen. Anté maakte het productplan voor telers.
+- [KU Leuven](https://antedesign.be/cases/ku-leuven/): hun AI herkent plagen. Anté maakte het productplan voor telers.
 - Novare: een AI-tool om meer toe te passen van wat je leert, en hulp van AI bij het maken van sociale media.
-- VHSI Brugge: schoolkennis samengebracht op 1 plek.
+- [VHSI](https://antedesign.be/cases/vhsi/): 1 schoolbrein voor het beleid, zodat AI sneller bruikbare teksten geeft.
 - [Eigen dashboard](https://antedesign.be/cases/dashboard/): tijd registreren in 2 klikken, met taken, tijd en sales op 1 plek.
 - [Eigen second brain](https://antedesign.be/cases/second-brain/): alle kennis op 1 plek, voor het team en voor de AI.
+- [Eigen sparpartner](https://antedesign.be/cases/sparpartner/): onderweg hardop de dag plannen met AI.
 
 ## Team en gegevens
 
