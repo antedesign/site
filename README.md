@@ -14,7 +14,8 @@ stijl.css, hoeken.css, site.js, fonts/      stijl en gedrag van de pagina's hier
 beeld/                                      foto's en het deelbeeld (delen.jpg, delen-en.jpg)
 balk.json                                   tekst van de witte balk bovenaan
 intro.json, intro.css, intro.js             openingsanimatie van de startpagina, aan of uit
-insights/, tools/, assets/, posts-src/      blog en gratis tools, in het Engels, met een eigen stijl (assets/css/shared.css)
+insights/, assets/, posts-src/              blog, in de stijl van de site (stijl.css + assets/css/insights.css). Overzicht en starter kit staan in 2 talen in 1 bestand
+tools/                                      gratis tools, in het Engels, nog in hun eigen oude stijl
 nl/, about/, approach/, check/, example/, scorecard/   enkel doorverwijzingen van oude adressen, laten staan
 scripts/                                    hulpscripts, komen niet online (_config.yml)
 sitemap.xml, robots.txt, llms.txt           voor zoekmachines en AI
@@ -31,6 +32,7 @@ De repo is publiek. Zet er geen interne notities, klantgegevens of sleutels in.
 4. Draai `python3 scripts/check-site.py`. Nul fouten is de norm. Dezelfde controle draait op GitHub.
 
 **De witte balk bovenaan:** pas `balk.json` aan en draai stap 3 en 4. Een lege tekst bij `nl` haalt de balk weg.
+De balk wisselt elke 8 seconden rustig met een link naar Insights (`blog_nl` en `blog_en`). Zijn die leeg, dan wisselt hij niet.
 De maand na "case in" springt vanzelf mee: er staat altijd de volgende maand, dus op de 1e verspringt hij (`site.js`).
 
 **De openingsanimatie:** zet in `intro.json` `{"aan": true}` of `{"aan": false}` en draai stap 3 en 4. Bij `false` laadt de startpagina er niets van.
@@ -76,7 +78,8 @@ letters met streepjes.
 ## Insights (the blog)
 
 One post per folder: `insights/<slug>/index.html`. No build step, no CMS. Each
-post is a self-contained HTML file using `shared.css` plus `insights.css`.
+post is a self-contained HTML file using `stijl.css` plus `insights.css`. The posts are not in the top menu:
+visitors get there from the footer and the white bar.
 
 **To write a new post, run `/insights-post` in Claude Code.** The skill lives in
 `.claude/skills/insights-post/` and contains:
@@ -92,10 +95,10 @@ implementation. Copy it to start a new post rather than writing markup fresh.
 
 ### Bilingual posts (EN / NL)
 
-`/insights/icm-starter-kit/` is the one post with a language switch. Every
-translatable element carries `lang="en"` or `lang="nl"`, and `starter-kit.css`
+`/insights/` and `/insights/icm-starter-kit/` have a language switch (`insights.js`). Every
+translatable element carries `lang="en"` or `lang="nl"`, and `insights.css`
 hides the one that is not active. The choice is remembered in `localStorage`
-and can be forced with `?lang=nl`. Search engines see the English text first,
+and can be forced with `?lang=nl`. Coming from a Dutch page of the site gives Dutch, from outside gives English. Search engines see the English text first,
 and the schema is English only. A post that needs to rank in Dutch should get
 its own URL instead.
 
@@ -116,7 +119,7 @@ The page loads its stylesheet and script as `starter-kit.css?v=<hash>` and
 `starter-kit.js?v=<hash>`. GitHub Pages lets browsers keep every file for ten
 minutes (`Cache-Control: max-age=600`), so right after a deploy a browser can
 pair the new HTML with an old stylesheet and show the page unstyled. When you
-change either file, also change its `v` value in
+change either file, or `insights.css`, `insights.js` or `gate.js`, also change its `v` value in
 `insights/icm-starter-kit/index.html`: use the first ten characters of
 `sha1sum assets/css/starter-kit.css` (or of `starter-kit.js`).
 
@@ -149,8 +152,8 @@ Nothing is published unless a topic is approved, the scripted gates pass (includ
 that fails if any file outside the post's own set changed) and three independent agents all say PASS:
 one for confidentiality and privacy, one for sources and copyright (it opens the key sources), one for
 editorial quality. Anything else leaves an open pull request with the reason. To unpublish a post,
-revert its pull request. The featured post at the top of the Insights page is edited by hand and
-is never touched by the routine; new posts appear under "Already published".
+revert its pull request. New posts appear as the first card on the Insights page. The card is in English only:
+add the Dutch text by hand with `lang="nl"` next to it.
 
 Site-wide nav or footer changes: also update `scripts/shell/nav.html` and `scripts/shell/footer.html`.
 

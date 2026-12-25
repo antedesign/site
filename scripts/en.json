@@ -232,7 +232,7 @@
  "Metingen": "Measurement",
  "Op de pagina's van Insights en de tools telt Metricool welke pagina's gelezen worden. Volgens Metricool gebeurt dat zonder cookies, zonder iets op je toestel te bewaren en zonder je IP-adres bij te houden. We steunen daarvoor op hun uitleg.": "On the Insights and tool pages Metricool counts which pages are read. According to Metricool, this happens without cookies, without storing anything on your device and without keeping your IP address. We rely on their explanation for this.",
  "Lettertypes": "Fonts",
- "De pagina's van Insights en de tools laden lettertypes van Google. Google krijgt dan je IP-adres. De andere pagina's gebruiken lettertypes van onze eigen site.": "The Insights and tool pages load fonts from Google. Google then receives your IP address. The other pages use fonts from our own site.",
+ "De pagina's van de tools laden lettertypes van Google. Google krijgt dan je IP-adres. De andere pagina's gebruiken lettertypes van onze eigen site.": "The tool pages load fonts from Google. Google then receives your IP address. The other pages use fonts from our own site.",
  "Vragen": "Questions",
  "Mail naar": "Email",
  "Onze diensten": "Our services",

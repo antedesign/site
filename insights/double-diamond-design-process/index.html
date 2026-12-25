@@ -26,13 +26,12 @@
   <meta name="twitter:description" content="Four phases are the part of the model that is easy to draw. The two points where the diamonds narrow are where the money is committed.">
   <meta name="twitter:image" content="https://antedesign.be/assets/images/insights/double-diamond-design-process.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:ital,wght@1,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="icon" href="/assets/images/favicon.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/beeld/favicon.png">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/shared.css?v=b12c16a94a">
-  <link rel="stylesheet" href="/assets/css/insights.css">
+  <link rel="preload" href="/fonts/PlusJakartaSans-ExtraBoldItalic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/stijl.css?v=a37bd83607">
+  <link rel="stylesheet" href="/assets/css/insights.css?v=b092e37cd8">
 
   <!-- Structured data: article, breadcrumb, FAQ -->
   <script type="application/ld+json">
@@ -119,64 +118,30 @@
   }
   </script>
   <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"68ea92b283d5d6d8bad1366116d1438b"})});</script>
+  <script>(function(d){var l,r;try{l=new URLSearchParams(location.search).get("lang");if(!l&&document.referrer){r=new URL(document.referrer);if(r.origin===location.origin&&!/^\/(insights|tools)\//.test(r.pathname))l=/^\/en\//.test(r.pathname)?"en":"nl"}l=l||localStorage.getItem("ante-lang")}catch(e){}if(l==="nl"){d.setAttribute("data-lang","nl");if(d.hasAttribute("data-nl-title"))d.lang="nl"}d.classList.add("js")})(document.documentElement)</script>
 </head>
-<body>
-
-  <div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
-
-  <!-- ── Navigation ───────────────────────────────────────── -->
-  <nav class="nav">
-    <a href="/en/" class="nav-logo"><img src="/assets/images/ante-logo.svg" alt="anté"></a>
-    <ul class="nav-links">
-      <li><a href="/en/#hoe-het-werkt" class="nav-link">How it works</a></li>
-      <li><a href="/en/cases/" class="nav-link">Cases</a></li>
-      <li><a href="/insights/" class="nav-link active">Insights</a></li>
-      <li><a href="/en/about/" class="nav-link">About us</a></li>
-      <li><a href="/en/contact/" class="nav-link">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <a href="/en/contact/" class="btn-primary nav-cta">Book a call</a>
-      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <a href="/insights/double-diamond-design-process/" class="is-active" aria-current="page" hreflang="en" lang="en" title="English">EN</a>
-      <a href="/" hreflang="nl" lang="nl" title="Nederlands">NL</a>
-    </div>
-  </nav>
-
-  <!-- ── Mobile menu ──────────────────────────────────────── -->
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <div class="mobile-menu-header">
-      <a href="/en/" class="nav-logo"><img src="/assets/images/ante-logo.svg" alt="anté"></a>
-      <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <ul class="mobile-menu-links">
-      <li><a href="/en/#hoe-het-werkt">How it works</a></li>
-      <li><a href="/en/cases/">Cases</a></li>
-      <li><a href="/insights/">Insights</a></li>
-      <li><a href="/en/about/">About us</a></li>
-      <li><a href="/en/contact/">Contact</a></li>
-      <li class="mobile-menu-lang"><a href="/" hreflang="nl" lang="nl">Nederlands</a></li>
-    </ul>
-    <a href="/en/contact/" class="btn-primary mobile-menu-cta">Book a call</a>
-  </div>
-
-  <article>
-
-    <!-- ── Article header ─────────────────────────────────── -->
-    <header class="hero">
-      <div class="container">
-        <nav class="crumb reveal" aria-label="Breadcrumb">
-          <a href="/en/">Home</a> <span>/</span> <a href="/insights/">Insights</a> <span>/</span> <span>Double Diamond</span>
+<body class="insights">
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="woordmerk" viewBox="0 0 228.7 72.3"><path d="M53.24,22.21C51.23,18.97 48.33,16.42 44.56,14.59C40.8,12.76 36.47,11.84 31.63,11.84C27.67,11.84 23.93,12.46 20.42,13.69C16.89,14.92 13.79,16.67 11.1,18.93C8.43,21.19 6.36,23.94 4.88,27.18L17.14,33.83C18.33,31.3 20.14,29.21 22.54,27.55C24.92,25.89 27.63,25.07 30.67,25.07C32.37,25.07 33.91,25.38 35.33,26.01C36.73,26.65 37.83,27.53 38.59,28.66C39.37,29.79 39.66,31.16 39.45,32.79L38.96,36.3C38.96,36.3 26.83,36.21 22.21,36.92C17.98,37.56 14.2,38.69 10.86,40.31C7.49,41.93 4.86,44.05 2.91,46.7C0.98,49.35 0.02,52.57 0.02,56.37C0.02,59.76 0.8,62.63 2.38,64.99C3.98,67.35 6.22,69.14 9.09,70.33C11.98,71.54 15.41,72.64 19.25,72.14C25.17,71.36 30.6,67.65 35.32,63.57L34.34,70.87L50.13,70.87L55.3,33.54C55.94,29.23 55.26,25.47 53.25,22.23L53.24,22.21ZM36.6,54.17C33.78,57.34 28.59,60.27 24.22,60.59C20.03,61.19 15.62,58.55 16.42,53.94C17.87,46.6 25.62,44.83 32.16,43.85C35.45,43.36 38.11,43.08 38.11,43.08"/><path d="M119.57,35.21L114.6,70.85L98.75,70.85L103.41,37.12C103.88,33.81 103.29,31.15 101.6,29.13C99.9,27.12 97.51,26.11 94.41,26.11C92.36,26.11 90.47,26.58 88.74,27.49C87.02,28.41 85.58,29.69 84.47,31.31C83.34,32.93 82.6,34.86 82.23,37.12L77.59,70.85L61.72,70.85L69.77,13.12L84.57,13.12L83.75,19.46C85.37,17.1 87.4,15.31 89.81,14.12C92.87,12.6 96.34,11.84 100.22,11.84C104.65,11.84 108.43,12.89 111.53,14.96C114.63,17.03 116.91,19.85 118.35,23.36C119.81,26.89 120.2,30.83 119.56,35.21L119.57,35.21Z"/><path d="M153.53,71.49C146.41,71.49 141.12,69.54 137.67,65.62C134.22,61.71 132.95,56.37 133.86,49.6L137.03,26.87L127.3,26.87L129.2,13.12L129.41,13.12C132.37,13.12 134.82,12.31 136.76,10.69C138.7,9.07 139.88,6.78 140.3,3.82L140.84,0L156.91,0L155.01,13.11L168.33,13.11L166.43,26.86L153.11,26.86L149.94,49.38C149.66,51.35 149.73,52.96 150.15,54.19C150.57,55.42 151.4,56.32 152.63,56.89C153.86,57.45 155.54,57.73 157.65,57.73C158.28,57.73 158.9,57.71 159.5,57.68C160.1,57.65 160.86,57.56 161.77,57.42L160.61,70.85C159.55,71.13 158.37,71.31 157.07,71.38C155.76,71.45 154.59,71.48 153.53,71.48L153.53,71.49Z"/><path d="M225.6,24.64C223.51,20.7 220.47,17.58 216.44,15.28C215.02,14.48 213.52,13.82 211.88,13.31L221.49,0.01L201.08,0.01L195.25,12.51C193.26,12.9 191.33,13.52 189.48,14.34C185.74,16 182.46,18.3 179.65,21.26C176.82,24.24 174.64,27.62 173.08,31.46C171.54,35.32 170.76,39.45 170.76,43.9C170.76,49.12 171.91,53.86 174.21,58.17C176.49,62.46 179.79,65.87 184.09,68.37C188.38,70.87 193.47,72.13 199.32,72.13C203.2,72.13 206.81,71.56 210.16,70.43C213.51,69.3 216.44,67.7 218.99,65.63C221.52,63.56 223.47,61.09 224.8,58.28L212.32,51.83C211.13,53.8 209.43,55.38 207.25,56.59C205.07,57.78 202.53,58.38 199.63,58.38C196.96,58.38 194.66,57.85 192.75,56.8C190.86,55.73 189.4,54.17 188.42,52.1C187.64,50.46 187.18,48.05 187.01,45.92L227.55,46.44C227.9,44.9 228.19,43.44 228.39,42.11C228.6,40.78 228.72,39.44 228.72,38.09C228.72,33.1 227.67,28.63 225.6,24.66L225.6,24.64ZM188.37,34.57C189.31,31.55 190.85,29.11 192.97,27.28C195.08,25.45 197.94,24.53 201.53,24.53C204.28,24.53 206.56,25.23 208.35,26.6C210.16,27.98 211.33,29.82 211.9,32.14C212.11,32.98 212.21,33.84 212.21,34.79L188.06,35.73C188.08,35.65 188.36,34.64 188.38,34.56L188.37,34.57Z"/></symbol></svg>
+<!--balk--><a class="balk" href="/en/contact/" lang="en">Room for 1 more case in January <b>Book a call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></a><a class="balk" href="/contact/" lang="nl">Nog plaats voor 1 case in januari <b>Plan een gesprek <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></a><!--/balk-->
+<header class="kop"><span class="glas"></span>
+<a class="logo" href="/en/" lang="en"><svg role="img" aria-label="Anté" viewBox="0 0 228.7 72.3" fill="currentColor"><use href="#woordmerk"/></svg></a><a class="logo" href="/" lang="nl"><svg role="img" aria-label="Anté" viewBox="0 0 228.7 72.3" fill="currentColor"><use href="#woordmerk"/></svg></a>
+<ul><li lang="en"><a href="/en/#hoe-het-werkt">How it works</a></li><li lang="nl"><a href="/#hoe-het-werkt">Hoe het werkt</a></li><li lang="en"><a href="/en/cases/">Cases</a></li><li lang="nl"><a href="/cases/">Cases</a></li><li lang="en"><a href="/en/about/">About us</a></li><li lang="nl"><a href="/over-ons/">Over ons</a></li><li lang="en"><a href="/en/contact/">Contact</a></li><li lang="nl"><a href="/contact/">Contact</a></li></ul>
+<div class="rechts">
+<details class="taal pop"><summary class="a" aria-label="Language / Taal"><span lang="en">EN</span><span lang="nl">NL</span> <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class="paneel"><a href="/insights/?lang=nl" hreflang="nl">Nederlands</a><a href="?lang=en" hreflang="en" data-set-lang="en">English</a></div></details>
+<a class="knop a kort" href="/en/contact/" lang="en"><span>Book a call</span></a><a class="knop a kort" href="/contact/" lang="nl"><span>Plan een gesprek</span></a>
+<details class="menu pop"><summary class="a" aria-label="Menu"><i></i><i></i></summary><nav class="paneel" aria-label="Menu"><a href="/en/#hoe-het-werkt" lang="en">How it works</a><a href="/#hoe-het-werkt" lang="nl">Hoe het werkt</a><a href="/en/cases/" lang="en">Cases</a><a href="/cases/" lang="nl">Cases</a><a href="/en/about/" lang="en">About us</a><a href="/over-ons/" lang="nl">Over ons</a><a href="/en/contact/" lang="en">Contact</a><a href="/contact/" lang="nl">Contact</a><a class="smal" href="/en/contact/" lang="en">Book a call</a><a class="smal" href="/contact/" lang="nl">Plan een gesprek</a><span lang="en"><a href="/insights/?lang=nl" hreflang="nl">Nederlands</a></span><span lang="nl"><a href="?lang=en" hreflang="en" data-set-lang="en">English</a></span></nav></details></div>
+</header>
+<main>
+<article>
+<div class="plak groenvlak" data-vlak="donker"><i class="mat rand"></i><i class="mat volg"></i><header class="paginakop artikelkop wrap">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href="/en/" lang="en">Home</a><a href="/" lang="nl">Home</a> <span>/</span> <a href="/insights/">Insights</a> <span>/</span> <span>Double Diamond</span>
         </nav>
-        <h1 class="article-title reveal">The Double Diamond is <span class="text-spruce">two decisions</span>, not four phases.</h1>
-        <p class="article-lede reveal">Four phases are the part of the model that is easy to put on a slide. The two points where the diamonds narrow are where the budget is committed, and they are usually the least documented moments in the whole project.</p>
-        <div class="article-byline reveal">
-          <span class="topic" style="color:var(--spruce)">Method</span>
+        <h1 class="article-title">The Double Diamond is <span class="text-spruce">two decisions</span>, not four phases.</h1>
+        <p class="article-lede">Four phases are the part of the model that is easy to put on a slide. The two points where the diamonds narrow are where the budget is committed, and they are usually the least documented moments in the whole project.</p>
+        <div class="article-byline">
+          <span class="topic">Method</span>
           <span>·</span>
           <span>14 September 2026</span>
           <span>·</span>
@@ -184,23 +149,15 @@
           <span>·</span>
           <span>By <strong>Anté</strong></span>
         </div>
-      </div>
-    </header>
-
-    <!-- ── Cover ──────────────────────────────────────────── -->
-    <div class="container">
-      <div class="cover reveal" style="margin-bottom: var(--space-block)">
+      </header></div>
+<div class="vel a-b" data-vlak="licht"><div class="strook wrap">
+<div class="cover">
         <img src="/assets/images/insights/double-diamond-design-process.svg"
              alt="The double diamond, with both of its convergence points marked as bright dots."
              width="1200" height="630">
         <span class="cover-label">Method · 01</span>
       </div>
-    </div>
-
-    <!-- ── Body ───────────────────────────────────────────── -->
-    <section class="section section--snug" style="padding-top:0">
-      <div class="container">
-        <div class="article-layout">
+<div class="article-layout">
 
           <div class="article-body">
 
@@ -226,15 +183,15 @@
 
             <p>Each diamond has the same rhythm. Widen, then narrow. Explore, then choose.</p>
 
-            <figure class="article-figure reveal">
+            <figure class="article-figure">
               <div class="figure-frame">
                 <svg viewBox="0 0 900 330" role="img" aria-labelledby="dd-title dd-desc">
                   <title id="dd-title">The Double Diamond, with its two decision points marked</title>
                   <desc id="dd-desc">Two diamonds side by side. The first covers Discover and Define, the second Develop and Deliver. The right-hand tip of each diamond is marked as a decision point.</desc>
 
                   <!-- space labels -->
-                  <text x="235" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" fill="#206A5B" letter-spacing="1.8">PROBLEM SPACE</text>
-                  <text x="665" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" fill="#206A5B" letter-spacing="1.8">SOLUTION SPACE</text>
+                  <text x="235" y="26" text-anchor="middle" font-family="Poppins, sans-serif" font-size="17" fill="#206A5B" letter-spacing="1.8">PROBLEM SPACE</text>
+                  <text x="665" y="26" text-anchor="middle" font-family="Poppins, sans-serif" font-size="17" fill="#206A5B" letter-spacing="1.8">SOLUTION SPACE</text>
 
                   <!-- diamond one -->
                   <polygon points="60,190 235,100 410,190 235,280" fill="rgba(156,227,248,0.20)" stroke="#206A5B" stroke-width="2"/>
@@ -254,10 +211,10 @@
                   <text x="753" y="196" text-anchor="middle" font-family="Poppins, sans-serif" font-size="17" fill="#28292B" opacity="0.5">converge</text>
 
                   <!-- phase names -->
-                  <text x="148" y="311" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#206A5B">Discover</text>
-                  <text x="323" y="311" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#206A5B">Define</text>
-                  <text x="578" y="311" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#206A5B">Develop</text>
-                  <text x="753" y="311" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#206A5B">Deliver</text>
+                  <text x="148" y="311" text-anchor="middle" font-family="Jakarta, sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#206A5B">Discover</text>
+                  <text x="323" y="311" text-anchor="middle" font-family="Jakarta, sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#206A5B">Define</text>
+                  <text x="578" y="311" text-anchor="middle" font-family="Jakarta, sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#206A5B">Develop</text>
+                  <text x="753" y="311" text-anchor="middle" font-family="Jakarta, sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#206A5B">Deliver</text>
 
                   <!-- the two decisions -->
                   <circle cx="410" cy="190" r="19" fill="none" stroke="#206A5B" stroke-width="1.2" opacity="0.35"/>
@@ -265,11 +222,11 @@
                   <circle cx="840" cy="190" r="19" fill="none" stroke="#206A5B" stroke-width="1.2" opacity="0.35"/>
                   <circle cx="840" cy="190" r="8" fill="#206A5B"/>
 
-                  <text x="410" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#28292B" letter-spacing="1.3" opacity="0.75">DECISION 1</text>
+                  <text x="410" y="62" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" fill="#28292B" letter-spacing="1.3" opacity="0.75">DECISION 1</text>
                   <text x="410" y="82" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" fill="#28292B" opacity="0.5">the problem</text>
                   <line x1="410" y1="94" x2="410" y2="166" stroke="#28292B" stroke-width="1" opacity="0.2"/>
 
-                  <text x="840" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#28292B" letter-spacing="1.3" opacity="0.75">DECISION 2</text>
+                  <text x="840" y="62" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" fill="#28292B" letter-spacing="1.3" opacity="0.75">DECISION 2</text>
                   <text x="840" y="82" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" fill="#28292B" opacity="0.5">the direction</text>
                   <line x1="840" y1="94" x2="840" y2="166" stroke="#28292B" stroke-width="1" opacity="0.2"/>
                 </svg>
@@ -533,86 +490,24 @@ Be specific and direct. Where I have given you too little to judge something, sa
           </aside>
 
         </div>
-      </div>
-    </section>
-
-    <!-- ── CTA ────────────────────────────────────────────── -->
-    <section class="section section--snug">
-      <div class="container">
-        <div class="green-cta-block reveal">
-          <h2>Which decision are you about to make?</h2>
-          <p>In a free 30-minute call you tell us where things get stuck. Afterwards you know whether we can help and what the first step is.</p>
-          <div class="btn-group">
-            <a href="/en/contact/" class="btn-primary">Book a free call</a>
-            <a href="/en/#hoe-het-werkt" class="btn-secondary">See our approach</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </article>
-
-  <!-- ── Footer ────────────────────────────────────────────── -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-
-        <div>
-          <a href="/en/" class="footer-logo">
-            <img src="/assets/images/SVG_LOGO_Transparent_Blue.svg" alt="anté">
-          </a>
-          <p class="footer-tagline">Decide before you build.</p>
-          <a href="mailto:hello@antedesign.be" class="footer-email">hello@antedesign.be</a>
-          <p class="footer-number">BE 1041.127.724</p>
-          <div class="footer-social">
-            <a href="https://www.linkedin.com/company/ant%C3%A9-design" class="footer-social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-            <a href="https://www.instagram.com/antedesign.be" class="footer-social-link" target="_blank" rel="noopener" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-            </a>
-            <a href="https://www.youtube.com/@ante.design" class="footer-social-link" target="_blank" rel="noopener" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61590565387982" class="footer-social-link" target="_blank" rel="noopener" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-            <a href="https://www.tiktok.com/@antedesign.be" class="footer-social-link" target="_blank" rel="noopener" aria-label="TikTok">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div>
-          <span class="footer-col-title">Navigation</span>
-          <ul class="footer-links">
-            <li><a href="/en/#hoe-het-werkt">How it works</a></li>
-            <li><a href="/en/cases/">Cases</a></li>
-            <li><a href="/insights/">Insights</a></li>
-            <li><a href="/en/about/">About us</a></li>
-            <li><a href="/en/contact/">Contact</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <span class="footer-col-title">Legal</span>
-          <ul class="footer-links">
-            <li><a href="/en/privacy/">Privacy Policy</a></li>
-            <li><a href="/en/terms/">Terms of Service</a></li>
-            <li><a href="/en/cookies/">Cookie Policy</a></li>
-          </ul>
-        </div>
-
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Anté. All rights reserved. Designed in Antwerp.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/js/reveal.js"></script>
-  <script src="/assets/js/nav.js"></script>
-  <script src="/assets/js/insights.js" defer></script>
-  <script src="/assets/js/magnetic-buttons.js" defer></script>
+</div></div>
+</article>
+<section class="slot groenvlak a-b" data-vlak="donker"><i class="mat rand"></i><i class="mat volg"></i><div class="wrap">
+<h2>Which decision are you about to make?</h2>
+<p class="intro">In a free 30-minute call you tell us where things get stuck. Afterwards you know whether we can help and what the first step is.</p>
+<div class="knoppen"><a class="knop a" href="/en/contact/"><span>Book a free call</span></a><a class="knop a tweede" href="/en/#hoe-het-werkt"><span>See our approach</span></a></div>
+</div></section>
+</main>
+<footer class="voet a-b" data-vlak="donker"><div class="wrap">
+<div class="voetrooster">
+<div><a class="logo" href="/en/" lang="en"><svg role="img" aria-label="Anté" viewBox="0 0 228.7 72.3" fill="currentColor"><use href="#woordmerk"/></svg></a><a class="logo" href="/" lang="nl"><svg role="img" aria-label="Anté" viewBox="0 0 228.7 72.3" fill="currentColor"><use href="#woordmerk"/></svg></a><p class="slogan">Decide before you build.</p></div>
+<nav aria-label="Footer"><h2><span lang="en">Navigation</span><span lang="nl">Navigatie</span></h2><ul><li lang="en"><a href="/en/#hoe-het-werkt">How it works</a></li><li lang="nl"><a href="/#hoe-het-werkt">Hoe het werkt</a></li><li lang="en"><a href="/en/cases/">Cases</a></li><li lang="nl"><a href="/cases/">Cases</a></li><li lang="en"><a href="/en/about/">About us</a></li><li lang="nl"><a href="/over-ons/">Over ons</a></li><li lang="en"><a href="/en/contact/">Contact</a></li><li lang="nl"><a href="/contact/">Contact</a></li><li><a href="/insights/">Insights</a></li></ul></nav>
+<div><h2><span lang="en">Details</span><span lang="nl">Gegevens</span></h2><ul><li><a href="mailto:hello@antedesign.be">hello@antedesign.be</a></li><li><span lang="en">Antwerp</span><span lang="nl">Antwerpen</span></li><li><span>BE 1041.127.724</span></li></ul></div>
+<div><h2><span lang="en">Follow us</span><span lang="nl">Volg ons</span></h2><ul><li><a class="sociaal" href="https://www.linkedin.com/company/ant%C3%A9-design"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li><li><a class="sociaal" href="https://www.instagram.com/antedesign.be"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>Instagram</a></li></ul></div>
+</div>
+<div class="onderlijn"><p>© 2026 Anté</p><ul><li lang="en"><a href="/en/privacy/">Privacy policy</a></li><li lang="nl"><a href="/privacy/">Privacybeleid</a></li><li lang="en"><a href="/en/terms/">Terms of use</a></li><li lang="nl"><a href="/terms/">Gebruiksvoorwaarden</a></li><li lang="en"><a href="/en/cookies/">Cookie policy</a></li><li lang="nl"><a href="/cookies/">Cookiebeleid</a></li><li><span lang="en"><a href="/insights/?lang=nl" hreflang="nl">Nederlands</a></span><span lang="nl"><a href="?lang=en" hreflang="en" data-set-lang="en">English</a></span></li></ul></div>
+</div></footer>
+<script src="/site.js?v=3c23ff0710"></script>
+<script src="/assets/js/insights.js?v=d998d7f8fd"></script>
 </body>
 </html>

@@ -175,4 +175,8 @@ const vak=een('.vraagvak');if(vak){const st=[...vak.querySelectorAll('.stap')],r
 
 // balk: de maand springt vanzelf mee. Er staat altijd de volgende maand, dus op de 1e verspringt hij. Enkel bij "case(s) in <maand>"
 const maanden=taal('januari februari maart april mei juni juli augustus september oktober november december','January February March April May June July August September October November December').split(' '),
- balk=een('.balk')?.firstChild;if(balk){const m=maanden[(new Date().getMonth()+1)%12];balk.data=balk.data.replace(RegExp('(cases? in )('+maanden.join('|')+')'),'$1'+m)}
+ balk=(een('.wissel>*')||een('.balk'))?.firstChild;if(balk){const m=maanden[(new Date().getMonth()+1)%12];balk.data=balk.data.replace(RegExp('(cases? in )('+maanden.join('|')+')'),'$1'+m)}
+
+// witte balk: wisselt elke 8 seconden rustig tussen 2 berichten. Blijft staan onder de muis, bij toetsenbordgebruik en als de bezoeker geen beweging wil
+$('.wissel').forEach(w=>{const l=[...w.children];let n=0;if(rust||l.length<2)return;
+ setInterval(()=>{if(document.hidden||w.matches(':hover,:focus-within'))return;l[n].classList.remove('aan');l[n=(n+1)%l.length].classList.add('aan')},8000)});

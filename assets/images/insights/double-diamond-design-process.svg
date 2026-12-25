@@ -3,7 +3,7 @@
 
   <!-- ============================================================
        ANTÉ INSIGHTS — COVER TEMPLATE v1
-       Canvas 1200x630 (Open Graph ratio). Charcoal ground, blueprint
+       Canvas 1200x630 (Open Graph ratio). Spruce ground, cutting-mat
        grid, one geometric motif carrying the post's argument, three
        signature ticks top-right, anté wordmark bottom-left.
        No <text> anywhere: the cover must render identically in an
@@ -14,7 +14,7 @@
 
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#9CE3F8" stroke-width="1" stroke-opacity="0.045"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.10"/>
     </pattern>
     <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9CE3F8" stop-opacity="0.30"/>
@@ -25,13 +25,13 @@
       <stop offset="100%" stop-color="#9CE3F8" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="vignette" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#28292B" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#1B1C1E" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#206A5B" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#185249" stop-opacity="0.45"/>
     </linearGradient>
   </defs>
 
   <!-- ground -->
-  <rect width="1200" height="630" fill="#28292B"/>
+  <rect width="1200" height="630" fill="#206A5B"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
 
   <!-- motif: two diamonds, problem space then solution space -->
@@ -42,14 +42,14 @@
 
     <!-- diamond one — the problem -->
     <polygon points="170,315 370,160 570,315 370,470"
-             fill="#206A5B" fill-opacity="0.42"
+             fill="#FFFFFF" fill-opacity="0.26"
              stroke="#9CE3F8" stroke-opacity="0.55" stroke-width="2"/>
     <line x1="370" y1="160" x2="370" y2="470"
           stroke="#9CE3F8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 7"/>
 
     <!-- diamond two — the solution -->
     <polygon points="630,315 830,160 1030,315 830,470"
-             fill="#206A5B" fill-opacity="0.28"
+             fill="#FFFFFF" fill-opacity="0.17"
              stroke="#9CE3F8" stroke-opacity="0.42" stroke-width="2"/>
     <line x1="830" y1="160" x2="830" y2="470"
           stroke="#9CE3F8" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="5 7"/>

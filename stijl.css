@@ -32,6 +32,8 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 
 /* aankondiging */
 .balk{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 12px;font-size:14px;line-height:20px;padding:10px 24px;background:#fff}.balk b{display:inline-flex;align-items:center;gap:6px;font-weight:500}.balk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s var(--vloei)}.balk:hover svg{transform:translateX(3px)}.balk:focus-visible{outline-offset:-4px}
+/* 2 berichten in de balk: ze wisselen rustig af (site.js) */
+.balk.wissel{display:grid;padding:0}.wissel>*{grid-area:1/1;display:flex;justify-content:center;align-items:center;align-content:center;flex-wrap:wrap;gap:0 12px;padding:10px 24px}.wissel>:not(.aan){opacity:0;visibility:hidden;transform:translateY(6px)}.wissel>*{transition:opacity .9s var(--vloei),transform .9s var(--vloei),visibility .9s}.wissel>.aan{transition-delay:.35s}.wissel>:focus-visible{outline-offset:-4px}.balk.wissel:hover svg{transform:none}.wissel>a:hover svg{transform:translateX(3px)!important}
 
 /* menubalk: 1 en dezelfde balk, wordt bij het scrollen smaller en van matglas */
 .kop{position:sticky;top:12px;z-index:20;height:68px;margin:12px auto -80px;width:min(1200px,100% - 64px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;color:#fff;--knop:#fff;--knoptekst:var(--inkt);transition:width .5s var(--vloei),padding .5s var(--vloei),color .2s var(--vloei)}
@@ -212,7 +214,7 @@ input,textarea{font:400 16px/24px Poppins,sans-serif;color:inherit;padding:15px 
 .stappen .foto{aspect-ratio:2/1}.verloop{grid-template-columns:1fr 1.3fr;gap:40px}.verloop .foto{aspect-ratio:4/5}.verloop ol{margin-top:40px;gap:32px}.verloop li:not(:last-child)::after{height:calc(100% + 32px - 56px)}
 .voetrooster{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:500px){.hero{min-height:0;padding:120px 0 calc(96px + var(--keus))}.paginakop{padding:120px 0 96px}}
-@media(max-width:560px){.kop .rechts>.knop{display:none}.wrap,.kop{width:calc(100% - 40px)}.kop.compact{width:calc(100% - 24px)}.knoppen{align-self:stretch;width:100%}.knoppen .knop,.verder,.stuur{width:100%}.eigen>div{grid-template-columns:1fr}.balk{padding-inline:16px}}
+@media(max-width:560px){.kop .rechts>.knop{display:none}.wrap,.kop{width:calc(100% - 40px)}.kop.compact{width:calc(100% - 24px)}.knoppen{align-self:stretch;width:100%}.knoppen .knop,.verder,.stuur{width:100%}.eigen>div{grid-template-columns:1fr}.balk:not(.wissel),.wissel>*{padding-inline:16px}}
 @media(max-width:380px){.voetrooster{grid-template-columns:1fr}}
 @media(max-width:560px){.keuze{width:100%}.keuze button{padding:8px;font-size:14px;line-height:20px}}
 @media(min-width:561px){.menu .paneel .smal{display:none}}
