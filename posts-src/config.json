@@ -1,8 +1,8 @@
 {
- "_note": "autopublish false: the routine opens a pull request and stops, a person merges. Set true to let it merge by itself once every gate and the independent review pass.",
- "autopublish": false,
+ "_note": "autopublish true: once Justin approved the idea in that month's run and every gate and the three reviewers pass, the routine merges by itself. Set false to stop at an open pull request.",
+ "autopublish": true,
  "max_posts_per_run": 1,
- "min_gap_days": 1,
+ "min_gap_days": 20,
  "reviewer_model": "sonnet",
  "research_model": "sonnet"
 }
