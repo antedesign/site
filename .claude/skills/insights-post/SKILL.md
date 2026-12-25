@@ -162,7 +162,7 @@ Two files in `assets/images/insights/`, both named after the slug:
 Use `assets/images/insights/double-diamond-design-process.svg` as the template.
 It documents the system in its own header comment. The fixed parts:
 
-- 1200 x 630, charcoal `#28292B` ground, blueprint grid at 40px
+- 1200 x 630, spruce `#206A5B` ground, white cutting-mat grid at 40px
 - One geometric motif that **carries the post's argument**, in spruce `#206A5B`
   fills with frosted `#9CE3F8` strokes. Not decoration: someone who has read the
   post should recognise the idea in the drawing.
@@ -180,7 +180,7 @@ python3 .claude/skills/insights-post/make-cover-png.py <slug>
 ## Step 6: wire it in
 
 - [ ] Add the post to `insights/index.html`: it becomes the new featured post,
-      and the previous featured post moves into the grid as a `.post-card`
+      as the first `.kaart` in the list
 - [ ] Add it to the `blogPost` array in the Blog JSON-LD on that page
 - [ ] Add a `<url>` block to `sitemap.xml`, and bump `<lastmod>` on
       `https://antedesign.be/insights/`

@@ -24,13 +24,32 @@
   var optin = document.getElementById('gate-optin');
   var submit = document.getElementById('gate-submit');
   var thanks = document.getElementById('gate-thanks');
+  function taal() { return document.documentElement.getAttribute('data-lang') === 'nl' ? 'nl' : 'en'; }
   var COPY = {
-    tools: { eyebrow: eyebrow.textContent, title: title.textContent, intro: intro.textContent, submit: submit.firstChild.textContent },
-    summary: {
-      eyebrow: 'Insights',
-      title: 'Get each new piece by email.',
-      intro: 'A short summary of each new piece, about twice a month. Nothing else, and you can unsubscribe anytime. This does not open the tools.',
-      submit: 'Send me the summaries '
+    en: {
+      tools: { eyebrow: eyebrow.textContent, title: title.textContent, intro: intro.textContent, submit: submit.textContent },
+      summary: {
+        eyebrow: 'Insights',
+        title: 'Get each new piece by email.',
+        intro: 'A short summary of each new piece, about twice a month. Nothing else, and you can unsubscribe anytime. This does not open the tools.',
+        submit: 'Send me the summaries'
+      },
+      fout: 'Please enter a valid email address.'
+    },
+    nl: {
+      tools: {
+        eyebrow: 'Gratis tools',
+        title: 'Open de 3 tools.',
+        intro: 'Laat je e-mailadres achter en de 3 tools gaan meteen open. We gebruiken het om te vragen hoe de tools werken voor jou en delen het nooit.',
+        submit: 'Open de tools'
+      },
+      summary: {
+        eyebrow: 'Insights',
+        title: 'Krijg elk nieuw stuk per mail.',
+        intro: 'Een korte samenvatting van elk nieuw stuk, ongeveer 2 keer per maand. Verder niets, en uitschrijven kan altijd. De tools gaan hiermee niet open.',
+        submit: 'Stuur me de samenvattingen'
+      },
+      fout: 'Vul een geldig e-mailadres in.'
     }
   };
   var mode = 'tools';
@@ -40,11 +59,11 @@
 
   function open(m) {
     mode = m;
-    var c = COPY[m];
+    var c = COPY[taal()][m];
     eyebrow.textContent = c.eyebrow;
     title.textContent = c.title;
     intro.textContent = c.intro;
-    submit.firstChild.textContent = c.submit;
+    submit.textContent = c.submit;
     optin.hidden = m === 'summary';
     form.hidden = false;
     thanks.hidden = true;
@@ -72,7 +91,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = form.elements.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = COPY[taal()].fout; err.hidden = false; return; }
     var news = mode === 'summary' || form.elements.news.checked ? 'yes' : 'no';
     var source = (mode === 'summary' ? 'summary' : 'tool=' + slug(target)) + '; news=' + news;
     if (GATE.action) {

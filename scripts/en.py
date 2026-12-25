@@ -20,6 +20,8 @@ for p in sorted((ROOT / "cases").glob("*/index.html")):
 T = json.loads((ROOT / "scripts/en.json").read_text(encoding="utf-8"))
 BALK = json.loads((ROOT / "balk.json").read_text(encoding="utf-8"))   # de witte balk bovenaan, leeg = geen balk
 T[BALK["nl"]] = BALK["en"]
+T[BALK["blog_nl"]] = BALK["blog_en"]   # 2e bericht in de balk, leeg = de balk wisselt niet
+T["Lees mee"] = "Start reading"
 INTRO_FOUT = 'intro.json moet {"aan": true} of {"aan": false} zijn'
 missing = {}
 
@@ -115,12 +117,28 @@ def balk(check):
         tekst = html.escape(BALK["nl"], quote=False)
         if not tekst:
             new = ""
-        elif f.parent.name == "contact":
-            new = f'<p class="balk">{tekst}</p>'
         else:
             pijl = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
-            new = f'<a class="balk" href="/contact/">{tekst} <b>Plan een gesprek {pijl}</b></a>'
+            blog = html.escape(BALK["blog_nl"], quote=False)
+            klas = "aan" if blog else "balk"
+            new = f'<p class="{klas}">{tekst}</p>' if f.parent.name == "contact" else f'<a class="{klas}" href="/contact/">{tekst} <b>Plan een gesprek {pijl}</b></a>'
+            if blog:
+                new = f'<div class="balk wissel">{new}<a href="/insights/">{blog} <b>Lees mee {pijl}</b></a></div>'
         out = re.sub(r"<!--balk-->.*?<!--/balk-->", lambda m: f"<!--balk-->{new}<!--/balk-->", s, flags=re.S)
+        if "<!--balk-->" not in s:
+            bad.append(f"{f.relative_to(ROOT)}: plaats voor de balk ontbreekt")
+        elif out != s:
+            if check:
+                bad.append(f"{f.relative_to(ROOT)}: balk is niet gelijk aan balk.json, draai python3 scripts/en.py")
+            else:
+                f.write_text(out, encoding="utf-8")
+    # Insights staat in 1 bestand in 2 talen, dus daar staan beide balken (insights.js toont de juiste)
+    pijl = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+    beide = "".join(f'<a class="balk" href="{u}" lang="{t}">{html.escape(BALK[t], quote=False)} <b>{k} {pijl}</b></a>'
+                    for t, u, k in (("en", "/en/contact/", "Book a call"), ("nl", "/contact/", "Plan een gesprek"))) if BALK["nl"] else ""
+    for f in sorted((ROOT / "insights").rglob("*.html")):
+        s = f.read_text(encoding="utf-8")
+        out = re.sub(r"<!--balk-->.*?<!--/balk-->", lambda m: f"<!--balk-->{beide}<!--/balk-->", s, flags=re.S)
         if "<!--balk-->" not in s:
             bad.append(f"{f.relative_to(ROOT)}: plaats voor de balk ontbreekt")
         elif out != s:

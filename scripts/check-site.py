@@ -81,7 +81,8 @@ def main():
         url = "/" + (str(rel.parent) + "/" if rel.name == "index.html" and rel.parent != Path(".") else "" if rel.name == "index.html" else str(rel))
         paginas[url] = (f, f.read_text(encoding="utf-8"))
     P = {u: Pagina(t) for u, (_, t) in paginas.items()}
-    versie = {n: hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:10] for n in ("stijl.css", "site.js", "assets/css/shared.css")}
+    versie = {n: hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:10] for n in ("stijl.css", "site.js", "assets/css/shared.css", "assets/css/insights.css", "assets/css/starter-kit.css",
+                                                                                     "assets/js/insights.js", "assets/js/starter-kit.js", "assets/js/gate.js")}
     # openingsanimatie: aan = op beide startpagina's, uit = nergens een spoor ervan
     try:
         intro = json.loads((ROOT / "intro.json").read_text(encoding="utf-8"))["aan"] is True
@@ -118,7 +119,7 @@ def main():
                 fout(u, f"link naar een verhuisde pagina {l}")
         if p.refresh:
             continue
-        for l, v in re.findall(r"/(stijl\.css|site\.js|assets/css/shared\.css)\?v=(\w+)", t):
+        for l, v in re.findall(r"/(stijl\.css|site\.js|assets/(?:css|js)/[\w-]+\.(?:css|js))\?v=(\w+)", t):
             if versie[l] != v:
                 fout(u, f"versiecode van {l} klopt niet, moet {versie[l]} zijn")
         dubbel = {i for i in p.ids if p.ids.count(i) > 1}

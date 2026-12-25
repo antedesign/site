@@ -1,7 +1,7 @@
 /* ============================================================
    starter-kit.js — behaviour for the ICM starter kit post
    Three independent pieces, each a no-op if its markup is absent:
-     1. language switch (EN / NL), remembered in localStorage
+     1. (the language switch EN / NL lives in insights.js)
      2. use-case tabs
      3. copy buttons for the prompts
    No dependencies.
@@ -10,42 +10,9 @@
   'use strict';
 
   var root = document.documentElement;
-  var TITLES = {
-    en: 'Agents made simple: build AI agents in plain language, and keep them when the tools change | Anté',
-    nl: 'Agents made simple: bouw AI-agents in gewone taal en hou ze als de tools veranderen | Anté'
-  };
 
   function currentLang() {
     return root.getAttribute('data-lang') === 'nl' ? 'nl' : 'en';
-  }
-
-  /* ── 1. Language switch ──────────────────────────────── */
-  var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
-
-  function setLang(lang, persist) {
-    if (lang === 'nl') root.setAttribute('data-lang', 'nl');
-    else root.removeAttribute('data-lang');
-    root.lang = lang;
-    document.title = TITLES[lang];
-    langButtons.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
-    });
-    if (persist) {
-      try { localStorage.setItem('ante-lang', lang); } catch (e) { /* private mode */ }
-      try {
-        var u = new URL(window.location.href);
-        if (lang === 'nl') u.searchParams.set('lang', 'nl');
-        else u.searchParams.delete('lang');
-        history.replaceState(null, '', u.pathname + u.search + u.hash);
-      } catch (e) { /* ignore */ }
-    }
-  }
-
-  if (langButtons.length) {
-    langButtons.forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
-    });
-    setLang(currentLang(), false);
   }
 
   /* ── 2. Use-case tabs ────────────────────────────────── */

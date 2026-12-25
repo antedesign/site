@@ -11,5 +11,5 @@ Statische HTML-site op GitHub Pages. De opbouw staat in `README.md`, hier staan 
   "Decide before you build." blijft Engels.
 - **Verzin niets:** geen cijfers, klanten, quotes of resultaten, ook niet in gestructureerde gegevens of `llms.txt`. Geen prijzen.
 - **Verwijder geen oude adressen** (`nl/`, `about/`, `approach/`, `check/`, `example/`, `scorecard/`), ze sturen bezoekers door.
-- **Insights en tools** hebben een eigen stijl en eigen regels: `.claude/skills/insights-post/`. Wijzigt het menu of de
+- **Insights** gebruikt de stijl van de site, met eigen regels: `.claude/skills/insights-post/`. De tools hebben nog een oude stijl. Wijzigt het menu of de
   voettekst daar, pas dan ook `scripts/shell/` aan.
