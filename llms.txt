@@ -42,6 +42,10 @@ Justin Lefebvre (medeoprichter), Jolan Dijkmans (medeoprichter) en Margot Baraja
 - [Over ons](https://antedesign.be/over-ons/): het team en de waarden
 - [Contact](https://antedesign.be/contact/): plan een gratis gesprek of laat je opbellen
 
+## Insights
+
+- [Overzicht](https://antedesign.be/insights/): elke maand een artikel over producten maken en vernieuwen met AI, met bronnen en een gratis prompt
+
 ## In English
 
 Anté is a team of product developers in Antwerp, Belgium, who know AI. They future-proof companies with AI, digitalisation, automation and robotics. They find where SMEs and innovation teams lose time, money and energy and solve it together with the team, often with AI.
@@ -52,6 +56,10 @@ Anté is a team of product developers in Antwerp, Belgium, who know AI. They fut
 - [Contact](https://antedesign.be/en/contact/)
 - [Insights](https://antedesign.be/insights/): articles about making products with AI
 - [Decide Before Build Checklist](https://antedesign.be/tools/111-decide-before-build-checklist/), [Double Diamond Blueprint](https://antedesign.be/tools/222-double-diamond-blueprint/) and [Idea Generation Toolkit](https://antedesign.be/tools/333-idea-generation-toolkit/): free tools
+
+## Insights in English
+
+- [Overview](https://antedesign.be/insights/): a monthly article on making and renewing products with AI, with sources and a free prompt
 
 ## Optional
 

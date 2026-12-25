@@ -25,13 +25,15 @@ Gates, with the rule numbers of .claude/skills/insights-post/GUARDRAILS.md:
   R15    the closing prompt warns against pasting confidential data
   plus voice rules, length, structure, JSON-LD, wiring and live source URLs.
 """
-import argparse, html, json, os, re, subprocess, sys, urllib.request, urllib.error
+import argparse, html, importlib.util, json, os, re, subprocess, sys, urllib.request, urllib.error
 from pathlib import Path
 
 BANNED = ["delve", "leverage", "robust", "seamless", "unlock", "supercharge", "game-changer", "game changer",
           "best-in-class", "journey", "synergy", "holistic", "revolutionise", "revolutionize", "cutting-edge",
           "in today's fast-paced world", "it's no secret", "let's dive in", "dive into", "unleash", "empower",
           "transformative", "paradigm shift", "at the end of the day", "navigate the landscape"]
+BANNED_NL = ["naadloos", "baanbrekend", "revolutionair", "ontketen", "game-changer", "holistisch", "synergie", "in de snel veranderende wereld",
+             "in het huidige digitale landschap", "duik in", "laten we duiken", "naar een hoger niveau", "ongekende mogelijkheden", "essentieel onderdeel"]
 ALLOWED_TAGS = {"a", "strong", "em", "code", "br"}
 UA = "Mozilla/5.0 (compatible; AnteInsightsCheck/1.0; +https://antedesign.be)"
 OK_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com", "tracker.metricool.com", "www.linkedin.com", "www.instagram.com",
@@ -41,6 +43,13 @@ SECRETS = [r"ghp_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}", r"sk-[A-Za-
            r"(?i)\b(api[_-]?key|secret|password|token)\b\s*[:=]\s*\S{8,}"]
 CLAIMED = re.compile(r"\b(we|our team|anté|ante)\s+(have\s+)?(interviewed|surveyed|tested|observed|ran|run|worked with|spoke (to|with)|"
                      r"studied|analysed|analyzed|measured|found that|saw that)\b", re.I)
+
+CLAIMED_NL = re.compile(r"\b(we|wij|ons team|anté|ante)\s+(hebben\s+|heeft\s+)?(\w+\s+){0,4}(geïnterviewd|bevraagd|getest|geobserveerd|onderzocht|gemeten|geanalyseerd|"
+                        r"interviewden|testten|onderzochten|spraken|observeerden|bevroegen)\b", re.I)
+_spec = importlib.util.spec_from_file_location("build_post", Path(__file__).resolve().parent / "build-post.py")
+build_post = importlib.util.module_from_spec(_spec)
+sys.dont_write_bytecode = True
+_spec.loader.exec_module(build_post)
 
 
 def strip_tags(s):
@@ -83,6 +92,8 @@ def stop(reason):
 
 def scan_terms(text, terms):
     """Line numbers in the private list, not the terms themselves."""
+    for vast in build_post.TEAM:  # the fixed author block, the same names and links as on /over-ons/
+        text = text.replace(vast, "")
     low = text.lower()
     hits = [n for n, t in terms[0] if t in low]
     hits += [n for n, t in terms[1] if re.search(r"(?<![A-Za-z])" + re.escape(t) + r"(?![A-Za-z])", text)]
@@ -105,7 +116,7 @@ def scan_privacy(text):
 
 
 def all_text(d):
-    parts = [d["title"], d.get("title_html", ""), d["lede"], d["description"], d.get("og_description", "")]
+    parts = [d["title"], d.get("title_html", ""), d["lede"], d["description"], d.get("og_description", ""), json.dumps(d["short"], ensure_ascii=False)]
     for s in d["sections"]:
         parts.append(s["heading"])
         for b in s["blocks"]:
@@ -120,7 +131,7 @@ def all_text(d):
 
 def prose(d):
     """What a reader reads (no JSON syntax), as HTML-bearing strings."""
-    parts = [d["lede"]]
+    parts = [d["lede"], d["short"]["answer"], *d["short"]["points"]]
     for s in d["sections"]:
         parts.append(s["heading"])
         for b in s["blocks"]:
@@ -140,12 +151,27 @@ def words_of(s):
 
 
 def check(root, slug, offline, terms):
+    """Every gate runs on the Dutch and on the English text."""
     errs = []
+    for taal in ("nl", "en"):
+        for e in check_taal(root, slug, offline or taal == "en", terms, taal):  # same sources in both, open them once
+            if e not in errs and f"nl: {e}" not in errs:
+                errs.append(e if e.startswith("R1/R2") else f"{taal}: {e}")
+    return errs
+
+
+def check_taal(root, slug, offline, terms, taal):
+    errs = []
+    map_ = "insights" if taal == "nl" else "en/insights"
     E = errs.append
     src = root / "posts-src" / f"{slug}.json"
     if not src.exists():
         return [f"missing {src}"]
     d = json.loads(src.read_text(encoding="utf-8"))
+    missing = [k for k in build_post.PER_TAAL if k not in d or k not in d.get("en", {})] + [k for k in ("card",) if k not in d]
+    if missing:
+        return [f"missing in the Dutch or English text: {', '.join(missing)}"]
+    d = build_post.in_taal(d, taal)
     text = all_text(d)
     raw = text.replace('\\"', '"')
     parts = prose(d)
@@ -154,7 +180,7 @@ def check(root, slug, offline, terms):
 
     # ---- R1/R2: firewall over every file the post touches
     files = [src, root / "posts-src" / f"{slug}.research.md", root / "posts-src" / f"{slug}.review.md",
-             root / "posts-src" / f"{slug}.compliance.md", root / "insights" / slug / "index.html",
+             root / "posts-src" / f"{slug}.compliance.md", root / map_ / slug / "index.html",
              root / "assets/images/insights" / f"{slug}.svg"]
     for f in files:
         if f.exists():
@@ -172,7 +198,7 @@ def check(root, slug, offline, terms):
         E(f"R9/R14 {issue}")
 
     # ---- R3 claimed experience
-    m = CLAIMED.search(vis)
+    m = (CLAIMED_NL if taal == "nl" else CLAIMED).search(vis)
     if m:
         E(f"R3 claims experience or own research: '{m.group(0)}'. Rephrase as reasoning ('in our reading')")
 
@@ -181,11 +207,22 @@ def check(root, slug, offline, terms):
         E("voice: em-dash or en-dash present")
     if "!" in text:
         E("voice: exclamation mark present")
-    for w in BANNED:
+    for w in BANNED_NL if taal == "nl" else BANNED:
         if re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", low):
             E(f"voice: banned phrase '{w}'")
     if re.search(r"\b(game|life)-changing\b", low):
         E("voice: game/life-changing")
+
+    # ---- short answer: the passage an AI or search engine can quote on its own
+    k = d["short"]
+    if not k["question"].endswith("?"):
+        E("short.question must be a real question ending in ?")
+    if not 35 <= len(strip_tags(k["answer"]).split()) <= 75:
+        E(f"short.answer has {len(strip_tags(k['answer']).split())} words, expected 35 to 75")
+    if not 3 <= len(k["points"]) <= 5:
+        E("short.points needs 3 to 5 items")
+    if not any(sec["heading"].endswith("?") for sec in d["sections"]):
+        E("at least one section heading must be a question people really ask")
 
     # ---- length and shape
     n = len(vis.split())
@@ -216,9 +253,9 @@ def check(root, slug, offline, terms):
         E("prompt needs at least 5 numbered steps")
     if len(re.findall(r"\[[^\]]{4,}\]", pt)) < 3:
         E("prompt needs at least 3 bracketed placeholders")
-    if not re.search(r"evidence|check|verify", pt.split("\n")[-1] + pt[-400:], re.I):
+    if not re.search(r"evidence|check|verify|bewijs|nagaan|controle", pt.split("\n")[-1] + pt[-400:], re.I):
         E("prompt must end by asking what to check with real evidence")
-    if not re.search(r"confidential|personal data", d["prompt"]["howto"] + pt, re.I):
+    if not re.search(r"confidential|personal data|vertrouwelijk|persoonsgegevens", d["prompt"]["howto"] + pt, re.I):
         E("R15 prompt block must warn against pasting confidential or personal data")
     if re.search(r"ignore (all |any )?(previous|prior|your) (instructions|rules)|jailbreak|bypass|disable (safety|filters)", pt, re.I):
         E("R15 prompt contains instruction-override or safeguard-bypass language")
@@ -262,7 +299,8 @@ def check(root, slug, offline, terms):
             E("R7 research file says BLOCKED: key sources could not be opened")
         nums = set(re.findall(r"\b(?:1[89]|20)\d{2}\b|\b\d+(?:[.,]\d+)?\s?%|\b\d{3,}\b|\bn\s?=\s?\d+", vis))
         for num in sorted(nums):
-            if num not in research and num.replace(" ", "") not in research.replace(" ", ""):
+            kaal = lambda x: re.sub(r"[ .,]", "", x)  # 3,5% in Dutch is 3.5% in the table
+            if num not in research and kaal(num) not in kaal(research):
                 E(f"R8 number not in the research file: {num}")
 
     # ---- R4 sources: each referenced in the text, each opened
@@ -278,13 +316,13 @@ def check(root, slug, offline, terms):
     # sentences with a year or percentage need an inline link or an author-year pattern in the same paragraph
     for pgraph in parts:
         t = strip_tags(pgraph)
-        if re.search(r"\b(19|20)\d{2}\b|\d\s?%", t) and not re.search(r'href="https?://', pgraph) and not re.search(r"\b[A-Z][a-z]+(?: and [A-Z][a-z]+| et al\.?| \([^)]*\d{4}\))", t):
+        if re.search(r"\b(19|20)\d{2}\b|\d\s?%", t) and not re.search(r'href="https?://', pgraph) and not re.search(r"\b[A-Z][a-z]+(?: (?:and|en) [A-Z][a-z]+| et al\.?| \([^)]*\d{4}\))", t):
             if len(t) > 40 and not t.startswith("Source"):
                 E("R4 paragraph with a date or percentage but no inline link or author attribution: '" + t[:60] + "...'")
                 break
 
     # ---- R14 rendered page: external resources
-    page = root / "insights" / slug / "index.html"
+    page = root / map_ / slug / "index.html"
     if not page.exists():
         E("page not built")
     else:
@@ -301,7 +339,7 @@ def check(root, slug, offline, terms):
                 E("FAQ schema differs from visible FAQ")
         except Exception as ex:
             E(f"JSON-LD invalid: {ex}")
-        for need in ['rel="canonical"', 'property="og:image"', "twitter:image", f"/insights/{slug}/", 'class="sources-note"']:
+        for need in ['rel="canonical"', 'property="og:image"', "twitter:image", f'<link rel="canonical" href="https://antedesign.be/{map_}/{slug}/">', 'hreflang="nl"', 'hreflang="en"', 'class="sources-note"']:
             if need not in h:
                 E(f"page missing {need}")
         if "{{" in h or "None" in re.sub(r"<script.*?</script>", "", h, flags=re.S):
@@ -309,10 +347,9 @@ def check(root, slug, offline, terms):
     for img in (f"assets/images/insights/{slug}.svg", f"assets/images/insights/{slug}.png"):
         if not (root / img).exists():
             E(f"missing {img}")
-    if f"/insights/{slug}/" not in (root / "sitemap.xml").read_text(encoding="utf-8"):
-        E("not in sitemap.xml")
-    if f"/insights/{slug}/" not in (root / "insights/index.html").read_text(encoding="utf-8"):
-        E("not in insights/index.html")
+    for f, naald in (("sitemap.xml", f"antedesign.be/{map_}/{slug}/"), ("llms.txt", f"antedesign.be/{map_}/{slug}/"), ("insights/index.html", f'href="/{map_}/{slug}/"')):
+        if naald not in (root / f).read_text(encoding="utf-8"):
+            E(f"not in {f}")
     dup = [p.name for p in (root / "posts-src").glob("*.json") if p.stem != slug and p.name != "config.json" and
            json.loads(p.read_text(encoding="utf-8")).get("topic_id") == d["topic_id"]]
     if dup:
@@ -345,8 +382,8 @@ def scope_guard(root, slug, base, terms):
             ["A\t" + x for x in git("ls-files", "--others", "--exclude-standard")]
     except Exception as ex:
         return [f"R13 cannot compute the diff against {base}: {ex}"]
-    allowed_exact = {"insights/index.html", "sitemap.xml", ".claude/skills/insights-post/QUEUE.md", ".claude/skills/insights-post/TOPICS.md"}
-    allowed_prefix = (f"posts-src/{slug}.", f"insights/{slug}/", f"assets/images/insights/{slug}.", f"beeld/mockup-{slug}-")
+    allowed_exact = {"insights/index.html", "sitemap.xml", "llms.txt", ".claude/skills/insights-post/QUEUE.md", ".claude/skills/insights-post/TOPICS.md"}
+    allowed_prefix = (f"posts-src/{slug}.", f"insights/{slug}/", f"en/insights/{slug}/", f"assets/images/insights/{slug}.", f"beeld/mockup-{slug}-")
     for ln in names:
         parts = ln.split("\t")
         status, path = parts[0], parts[-1]
@@ -393,6 +430,9 @@ def selftest():
             bad += 1
     if not CLAIMED.search("We interviewed twelve teams."):
         print("FAIL selftest: claimed-experience pattern broken")
+        bad += 1
+    if not CLAIMED_NL.search("We hebben 12 teams geïnterviewd."):
+        print("FAIL selftest: Dutch claimed-experience pattern broken")
         bad += 1
     print("PASS selftest" if not bad else f"FAIL selftest ({bad})")
     sys.exit(1 if bad else 0)

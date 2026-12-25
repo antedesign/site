@@ -99,8 +99,9 @@ implementation. Copy it to start a new post rather than writing markup fresh.
 translatable element carries `lang="en"` or `lang="nl"`, and `insights.css`
 hides the one that is not active. The choice is remembered in `localStorage`
 and can be forced with `?lang=nl`. Coming from a Dutch page of the site gives Dutch, from outside gives English. Search engines see the English text first,
-and the schema is English only. A post that needs to rank in Dutch should get
-its own URL instead.
+and the schema is English only. That is only for these two pages: new posts have
+one address per language (`/insights/<slug>/` in Dutch, `/en/insights/<slug>/` in English, `data-vast` on `<html>`), so search engines
+and AI assistants read one language per page.
 
 The starter kit post also has an animated cover (`data-hero`, four layers),
 steppers (`data-stepper`) for the agent explanation, the five-step build-up of
@@ -126,15 +127,17 @@ change either file, or `insights.css`, `insights.js` or `gate.js`, also change i
 
 ### The monthly routine
 
-A scheduled Claude Code task proposes three ideas once a month. After a green light on one of them it
-writes, checks and publishes that post. No answer means no post.
+On the 13th a scheduled Claude Code task proposes three ideas. After a choice it writes the post in Dutch and
+English, checks it and shows it. After feedback and a second green light, on the text, a second task puts it online on
+the 15th at 9:00. No answer means no post. The posts are built to be quoted by AI assistants: a short answer on top,
+sources in the structured data, one address per language and a line in `llms.txt`.
 
 | Piece | Where | What it does |
 |---|---|---|
 | Topic queue | `.claude/skills/insights-post/QUEUE.md` | 28 topics. **Tick `[x]` to approve.** Order is priority. Published lines get a `PUBLISHED` marker. |
 | Procedure | `.claude/skills/insights-post/AUTOPOST.md` | What the routine does, step by step, including the research and review prompts. |
 | Source of a post | `posts-src/<slug>.json` + `.research.md` + `.review.md` | The text, the verified-claims table and the reviewer's verdict. Generated HTML is never edited by hand. |
-| Renderer | `scripts/build-post.py` | Page, cover (SVG + PNG), index card, sitemap, queue status. |
+| Renderer | `scripts/build-post.py` | Page, cover (SVG + PNG), both languages, index cards, sitemap, `llms.txt`, queue status. |
 | Gates | `scripts/check-post.py` | Voice rules, length, structure, firewall terms, numbers traceable to research, JSON-LD, links return 200. |
 | Guardrails | `.claude/skills/insights-post/GUARDRAILS.md` | 16 numbered rules: confidentiality (nothing internal, and nothing on the private term list), copyright and attribution, people and companies, scope and safety. |
 | Private term list | `~/.config/ante-site/firewall-terms.txt`, **not in this repository** | Terms that fail a post in any file it touches. A missing, empty or incomplete list stops the check with exit code 2. See "The private term list" below. |
@@ -154,7 +157,7 @@ that fails if any file outside the post's own set changed) and three independent
 one for confidentiality and privacy, one for sources and copyright (it opens the key sources), one for
 editorial quality. Anything else leaves an open pull request with the reason. To unpublish a post,
 revert its pull request. New posts appear as the first card on the Insights page. The card text comes from
-`card` in the JSON, in Dutch and English. The posts themselves are in English.
+`card` in the JSON, in Dutch and English. The posts are in Dutch and English.
 
 Site-wide nav or footer changes: also update `scripts/shell/nav.html` and `scripts/shell/footer.html`.
 

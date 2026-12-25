@@ -16,6 +16,7 @@ Standard library only. Prints one status line per file written.
 The JSON schema is documented in .claude/skills/insights-post/AUTOPOST.md.
 """
 import argparse, hashlib, html, json, math, os, re, shutil, subprocess, sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 SITE = "https://antedesign.be"
@@ -37,8 +38,87 @@ def fail(msg):
 
 
 # ------------------------------------------------------------------ schema
+# Nederlands staat op het hoogste niveau van de JSON, Engels in "en". Bronnen, cover en datum zijn gedeeld.
+PER_TAAL = ["title", "lede", "description", "keywords", "short", "sections", "faq", "prompt"]
+OPTIONEEL = ["title_html", "crumb", "og_description"]
+L = {
+    "nl": {"html": '<html lang="nl" data-lang="nl" data-vast>', "locale": "nl_BE", "pad": "/insights/", "home": "/", "team": "/over-ons/", "wij": "/#hoe-het-werkt",
+           "tag": {"Method": "Methode", "Evidence": "Bewijs", "Practice": "Praktijk", "Decision quality": "Beslissen"},
+           "maand": "januari februari maart april mei juni juli augustus september oktober november december".split(),
+           "min": "min lezen", "door": "Door", "nagelezen": "Nagelezen door", "toc": "Op deze pagina", "faq": "Veelgestelde vragen", "prompt": "De prompt",
+           "kort": "Kort antwoord", "kopieer": "Kopieer de prompt", "bronnen": "Bronnen",
+           "veilig": "Plak geen vertrouwelijke gegevens, persoonsgegevens of klantgegevens in een AI-tool.",
+           "noot": "Bij elke bewering hierboven staat een link naar de pagina waar ze vandaan komt. Die hebben we tijdens het schrijven geopend. "
+                   "Citaten zijn kort en met naam, de rest is in onze eigen woorden. Bedrijven, producten en publicaties noemen we enkel als bron of voorbeeld. "
+                   "Dat betekent geen aanbeveling of samenwerking.",
+           "wie": "Een team uit Antwerpen dat producten ontwikkelt en AI kent. We zoeken waar bedrijven tijd verliezen en lossen het samen op, vaak met AI. We verkopen geen eigen tool.",
+           "werk": "Zo werken we", "volg": "volg Anté op LinkedIn", "en": "en"},
+    "en": {"html": '<html lang="en" data-vast>', "locale": "en_GB", "pad": "/en/insights/", "home": "/en/", "team": "/en/about/", "wij": "/en/#hoe-het-werkt",
+           "tag": {}, "maand": "January February March April May June July August September October November December".split(),
+           "min": "min read", "door": "By", "nagelezen": "Reviewed by", "toc": "On this page", "faq": "Common questions", "prompt": "The prompt",
+           "kort": "Short answer", "kopieer": "Copy the prompt", "bronnen": "Sources",
+           "veilig": "Do not paste confidential, personal or client data into any AI tool.",
+           "noot": "Every claim above links to the page it comes from, which we opened while writing. Quotations are short and attributed, and all other wording is our own. "
+                   "Companies, products and publications are named to identify them or as sources and examples. No endorsement or partnership is implied.",
+           "wie": "Product developers in Antwerp who know AI. We look at where companies lose time and solve it together, often with AI. We don't sell a tool of our own.",
+           "werk": "How we work", "volg": "follow Anté on LinkedIn", "en": "and"},
+}
+# De enige plek waar een blog ons team noemt. check-post.py laat precies deze stukken door, namen in de tekst zelf niet.
+TEAM = ['<a href="https://www.linkedin.com/in/lefebvrejustin/">Justin</a>', '<a href="https://www.linkedin.com/in/jolan-dijkmans-921135371/">Jolan</a>',
+        '"@id": "https://antedesign.be/over-ons/#justin-lefebvre"', '"name": "Justin Lefebvre"', '">Justin Lefebvre</a>', '"https://www.linkedin.com/in/lefebvrejustin/"']
+LINKEDIN = "https://www.linkedin.com/company/ant%C3%A9-design"
+
+
+def in_taal(d, t):
+    """De post in 1 taal: gedeelde velden + de velden van die taal."""
+    bron = d if t == "nl" else d["en"]
+    return {**{k: v for k, v in d.items() if k not in PER_TAAL + OPTIONEEL + ["en"]}, **{k: bron[k] for k in PER_TAAL + OPTIONEEL if k in bron}, "taal": t}
+
+
+class _Enkel(HTMLParser):
+    """Haalt alles in de andere taal uit de gedeelde kop en voettekst, zodat een zoeker of AI maar 1 taal leest."""
+    LEEG = {"path", "br", "img", "meta", "link", "input", "use", "hr"}
+
+    def __init__(self, weg):
+        super().__init__(convert_charrefs=False)
+        self.weg, self.diep, self.uit = weg, 0, []
+
+    def handle_starttag(self, tag, attrs):
+        if self.diep or dict(attrs).get("lang") == self.weg:
+            self.diep += tag not in self.LEEG
+        else:
+            self.uit.append(self.get_starttag_text())
+
+    def handle_startendtag(self, tag, attrs):
+        if not self.diep and dict(attrs).get("lang") != self.weg:
+            self.uit.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        if self.diep:
+            self.diep -= tag not in self.LEEG
+        else:
+            self.uit.append(f"</{tag}>")
+
+    def _tekst(self, x):
+        if not self.diep:
+            self.uit.append(x)
+
+    handle_data = _tekst
+
+    def handle_entityref(self, n): self._tekst(f"&{n};")
+    def handle_charref(self, n): self._tekst(f"&#{n};")
+    def handle_comment(self, x): self._tekst(f"<!--{x}-->")
+
+
+def enkel(s, taal):
+    p = _Enkel("en" if taal == "nl" else "nl")
+    p.feed(s)
+    p.close()
+    return "".join(p.uit)
+
+
 REQUIRED = ["slug", "topic_id", "title", "lede", "tag", "description", "published",
-            "cover", "sections", "faq", "prompt", "sources", "keywords"]
+            "cover", "sections", "faq", "prompt", "sources", "keywords", "short", "card", "en"]
 
 
 def load(root, slug):
@@ -49,6 +129,11 @@ def load(root, slug):
     for k in REQUIRED:
         if k not in d:
             fail(f"missing key: {k}")
+    for k in PER_TAAL:
+        if k not in d["en"]:
+            fail(f"missing key: en.{k}")
+    if [x["id"] for x in d["sections"]] != [x["id"] for x in d["en"]["sections"]]:
+        fail("Dutch and English must have the same sections, in the same order, with the same id")
     if d["slug"] != slug:
         fail("slug in JSON does not match file name")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
@@ -84,7 +169,11 @@ def block_html(b):
 
 
 def body_html(d):
-    out = []
+    t = L[d["taal"]]
+    k = d["short"]
+    # kort antwoord bovenaan: het stuk dat een zoeker of AI zonder de rest kan overnemen
+    out = [f'<div class="callout" id="short"><span class="eyebrow">{t["kort"]}</span><p><strong>{k["question"]}</strong></p><p>{k["answer"]}</p>'
+           + "<ul>" + "".join(f"<li>{x}</li>" for x in k["points"]) + "</ul></div>"]
     for s in d["sections"]:
         out.append(f'<h2 id="{s["id"]}">{s["heading"]}</h2>')
         out.extend(block_html(b) for b in s["blocks"])
@@ -93,20 +182,20 @@ def body_html(d):
         f'<details class="faq-item"><summary>{esc(f["q"])}</summary><div class="faq-answer">'
         + "".join(f"<p>{p}</p>" for p in f["a"].split("\n\n")) + "</div></details>"
         for f in d["faq"])
-    out.append('<h2 id="faq">Common questions</h2>')
+    out.append(f'<h2 id="faq">{t["faq"]}</h2>')
     out.append(f'<div class="faq-list">{items}</div>')
     # prompt
     p = d["prompt"]
     howto = p["howto"]
-    if not re.search(r"confidential|personal data", howto, re.I):
-        howto += " Do not paste confidential, personal or client data into any AI tool."
+    if not re.search(r"confidential|personal data|vertrouwelijk|persoonsgegevens", howto, re.I):
+        howto += " " + t["veilig"]
     out.append(f"""<div class="prompt-block" data-prompt-block>
               <span class="eyebrow">{p['eyebrow']}</span>
               <h2 id="prompt">{p['heading']}</h2>
               <p>{p['intro']}</p>
               <pre class="prompt-pre" id="prompt-text">{esc(p['text'])}</pre>
               <div class="prompt-actions">
-                <button class="btn-primary" type="button" data-copy-prompt>Copy the prompt <span class="arrow">→</span></button>
+                <button class="btn-primary" type="button" data-copy-prompt>{t["kopieer"]} <span class="arrow">→</span></button>
                 <span class="prompt-note" role="status" aria-live="polite"></span>
               </div>
               <p class="prompt-howto">{howto}</p>
@@ -114,22 +203,19 @@ def body_html(d):
     # sources
     src = "".join("<li>" + (f'<a href="{esc(s["url"])}" target="_blank" rel="noopener">{s["text"]}</a>' if s.get("url") else s["text"])
                   + (f' {s["note"]}' if s.get("note") else "") + "</li>" for s in d["sources"])
-    out.append(f'<div class="sources"><span class="eyebrow">Sources</span><ol>{src}</ol>'
-               '<p class="sources-note">Every claim above links to the page it comes from, which we opened while writing. '
-               'Quotations are short and attributed, and all other wording is our own. Companies, products and publications '
-               'are named to identify them or as sources and examples. No endorsement or partnership is implied.</p></div>')
-    out.append("""<div class="author-card">
+    out.append(f'<div class="sources"><span class="eyebrow">{t["bronnen"]}</span><ol>{src}</ol><p class="sources-note">{t["noot"]}</p></div>')
+    out.append(f"""<div class="author-card">
               <div class="author-mark"><span>a</span></div>
               <div>
                 <h4>Anté</h4>
-                <p>Product developers in Antwerp who know AI. We look at where companies lose time and solve it together, often with AI. We don't sell a tool of our own. Decide before you build.</p>
+                <p>{t["wie"]} Decide before you build. <a href="{t["wij"]}">{t["werk"]}</a>, <a href="{LINKEDIN}">{t["volg"]}</a>, <a href="https://www.linkedin.com/in/lefebvrejustin/">Justin</a> {t["en"]} <a href="https://www.linkedin.com/in/jolan-dijkmans-921135371/">Jolan</a>.</p>
               </div>
             </div>""")
     return "\n\n            ".join(out)
 
 
 def reading_minutes(d):
-    parts = [d["lede"]]
+    parts = [d["lede"], d["short"]["answer"], *d["short"]["points"]]
     for s in d["sections"]:
         for b in s["blocks"]:
             parts.append(json.dumps(b, ensure_ascii=False))
@@ -237,61 +323,77 @@ def make_cover(root, slug, motif, wordmark):
 
 
 # ------------------------------------------------------------------ page
+# zelfde call to action als de landingspagina, scripts/check-site.py controleert het
+SLOT = """<section class="slot groenvlak a-b" data-vlak="donker"><i class="mat rand"></i><i class="mat volg"></i><div class="wrap">
+<h2 class="groot" lang="en" aria-label="Where does your team get stuck?"><span class="w" data-wissel aria-hidden="true"><b class="aan">Where does your <br>team get stuck?</b><b>Something with AI, <br>but what?</b><b>Which idea do <br>you tackle first?</b><b>Is your competitor <br>already using AI?</b><b>Is your company <br>future-proof yet?</b></span></h2><h2 class="groot" lang="nl" aria-label="Waar loopt je team vast?"><span class="w" data-wissel aria-hidden="true"><b class="aan">Waar loopt <br>je team vast?</b><b>Iets met AI, <br>maar wat?</b><b>Welk idee pak <br>je eerst aan?</b><b>Is je concurrent <br>al mee met AI?</b><b>Is je bedrijf al <br>toekomstbestendig?</b></span></h2>
+<p class="intro" lang="en">30 minutes, free. Then you know whether we can help and what your first step is.</p><p class="intro" lang="nl">30 minuten, gratis. Daarna weet je of we kunnen helpen en wat je eerste stap is.</p>
+<div class="knoppen"><a class="knop a" lang="en" href="/en/contact/"><span>Book a call</span></a><a class="knop a" lang="nl" href="/contact/"><span>Plan een gesprek</span></a></div>
+</div></section>"""
+
+
 def ver(root, name):
     """Versiecode achter een stijl of script, scripts/check-site.py kijkt ze na."""
     return hashlib.sha1((root / name).read_bytes()).hexdigest()[:10]
 
 
-def page_html(root, d, minutes, number):
-    slug, title = d["slug"], d["title"]
-    url = f"{SITE}/insights/{slug}/"
+def page_html(root, post, taal, number):
+    d, t = in_taal(post, taal), L[taal]
+    minutes, words = reading_minutes(d)
+    slug, title_plain = d["slug"], strip_tags(d["title"])
+    urls = {x: f"{SITE}{L[x]['pad']}{slug}/" for x in L}
+    url, ander = urls[taal], "en" if taal == "nl" else "nl"
     img = f"{SITE}/assets/images/insights/{slug}.png"
-    date_h = d["published"]
-    y, m, dd = date_h.split("-")
-    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    date_h = f"{int(dd)} {months[int(m) - 1]} {y}"
-    toc_items = [(s["id"], s.get("toc") or strip_tags(s["heading"])) for s in d["sections"]] + [("faq", "Common questions"), ("prompt", "The prompt")]
-    toc = "\n".join(f'              <li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc_items)
+    y, m, dd = d["published"].split("-")
+    date_h = f"{int(dd)} {t['maand'][int(m) - 1]} {y}"
+    tag = t["tag"].get(d["tag"], d["tag"])
+    toc_items = [(s["id"], s.get("toc") or strip_tags(s["heading"])) for s in d["sections"]] + [("faq", t["faq"]), ("prompt", t["prompt"])]
+    toc = "\n".join(f'              <li><a href="#{i}">{esc(x)}</a></li>' for i, x in toc_items)
     faq_ld = [{"@type": "Question", "name": f["q"],
                "acceptedAnswer": {"@type": "Answer", "text": strip_tags(f["a"].replace("\n\n", " "))}} for f in d["faq"]]
-    title_plain = strip_tags(title)
+    ante = {"@type": "Organization", "@id": SITE + "/#organization", "name": "Anté", "url": SITE + "/", "sameAs": [LINKEDIN]}
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "BlogPosting", "@id": url + "#article", "headline": title_plain, "description": d["description"], "image": img,
-         "datePublished": d["published"], "dateModified": d["published"], "inLanguage": "en-GB", "articleSection": d["tag"],
-         "keywords": ", ".join(d["keywords"]),
-         "author": {"@type": "Organization", "name": "Anté", "url": SITE + "/"},
-         "publisher": {"@type": "Organization", "name": "Anté", "url": SITE + "/",
-                       "logo": {"@type": "ImageObject", "url": SITE + "/assets/images/ante-logo.svg"}},
+        {"@type": "BlogPosting", "@id": url + "#article", "headline": title_plain, "description": d["description"],
+         "abstract": strip_tags(d["short"]["answer"]), "image": img,
+         "datePublished": d["published"], "dateModified": d.get("updated") or d["published"], "inLanguage": taal, "articleSection": tag,
+         "keywords": ", ".join(d["keywords"]), "wordCount": words, "isAccessibleForFree": True,
+         "author": ante,
+         "editor": {"@type": "Person", "@id": SITE + "/over-ons/#justin-lefebvre", "name": "Justin Lefebvre", "url": SITE + t["team"],
+                    "sameAs": ["https://www.linkedin.com/in/lefebvrejustin/"]},
+         "publisher": {**ante, "logo": {"@type": "ImageObject", "url": SITE + "/assets/images/ante-logo.svg"}},
+         "citation": [{"@type": "CreativeWork", "name": strip_tags(x["text"]), "url": x["url"]} for x in d["sources"] if x.get("url")],
+         ("workTranslation" if taal == "nl" else "translationOfWork"): {"@id": urls[ander] + "#article"},
          "mainEntityOfPage": {"@type": "WebPage", "@id": url}},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + t["home"]},
             {"@type": "ListItem", "position": 2, "name": "Insights", "item": SITE + "/insights/"},
             {"@type": "ListItem", "position": 3, "name": d.get("crumb") or title_plain[:40]}]},
-        {"@type": "FAQPage", "mainEntity": faq_ld}]}
-    nl = '<a href="/insights/?lang=nl" hreflang="nl">Nederlands</a>'     # een post staat enkel in het Engels
-    en = '<a href="?lang=en" hreflang="en" data-set-lang="en">English</a>'
-    ander = f'<span lang="en">{nl}</span><span lang="nl">{en}</span>'
-    nav, foot = ((root / f"scripts/shell/{n}.html").read_text(encoding="utf-8").replace("{{nl-link}}", nl).replace("{{en-link}}", en)
-                 .replace("{{ander-link}}", ander) for n in ("nav", "footer"))
+        {"@type": "FAQPage", "inLanguage": taal, "mainEntity": faq_ld}]}
+    def naar(x, tekst):
+        return f'<a href="{L[x]["pad"]}{slug}/" hreflang="{x}"' + (' aria-current="true"' if x == taal else "") + f">{tekst}</a>"
+    nl, en = naar("nl", "Nederlands"), naar("en", "English")
+    nav, foot = (enkel((root / f"scripts/shell/{n}.html").read_text(encoding="utf-8"), taal).replace("{{nl-link}}", nl).replace("{{en-link}}", en)
+                 .replace("{{ander-link}}", en if taal == "nl" else nl) for n in ("nav", "footer"))
     nav = nav.replace('<a href="/insights/">', '<a href="/insights/" aria-current="true">')
-    # de keuze van de taal van het menu is dezelfde als op het overzicht
-    taal = re.search(r"<script>\(function\(d\)\{var l,r;.*?</script>", (root / "insights/index.html").read_text(encoding="utf-8"))[0]
-    label = f'{d["tag"]} · {number:02d}'
+    slot = enkel(SLOT, taal)
+    label = f'{tag} · {number:02d}'
     h1 = d.get("title_html") or esc(title_plain)
     og_desc = d.get("og_description") or d["description"]
     return f"""<!DOCTYPE html>
-<html lang="en">
+{t["html"]}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{esc(title_plain)} | Anté</title>
   <meta name="description" content="{esc(d['description'])}">
   <link rel="canonical" href="{url}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="alternate" hreflang="nl" href="{urls['nl']}">
+  <link rel="alternate" hreflang="en" href="{urls['en']}">
+  <link rel="alternate" hreflang="x-default" href="{urls['nl']}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Anté">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="{t['locale']}">
   <meta property="og:title" content="{esc(title_plain)}">
   <meta property="og:description" content="{esc(og_desc)}">
   <meta property="og:url" content="{url}">
@@ -300,7 +402,8 @@ def page_html(root, d, minutes, number):
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{esc(d['cover'].get('alt', title_plain))}">
   <meta property="article:published_time" content="{d['published']}">
-  <meta property="article:section" content="{esc(d['tag'])}">
+  <meta property="article:modified_time" content="{d.get('updated') or d['published']}">
+  <meta property="article:section" content="{esc(tag)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title_plain)}">
   <meta name="twitter:description" content="{esc(og_desc)}">
@@ -317,7 +420,6 @@ def page_html(root, d, minutes, number):
   {json.dumps(ld, indent=2, ensure_ascii=False)}
   </script>
   <script>function loadScript(a){{var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}}loadScript(function(){{beTracker.t({{hash:"68ea92b283d5d6d8bad1366116d1438b"}})}});</script>
-  {taal}
 </head>
 <body class="insights">
 <div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
@@ -326,18 +428,20 @@ def page_html(root, d, minutes, number):
 
     <div class="plak groenvlak" data-vlak="donker"><i class="mat rand"></i><i class="mat volg"></i><header class="paginakop artikelkop wrap">
         <nav class="crumb" aria-label="Breadcrumb">
-          <a href="/en/" lang="en">Home</a><a href="/" lang="nl">Home</a> <span>/</span> <a href="/insights/">Insights</a> <span>/</span> <span>{esc(d.get('crumb') or title_plain[:40])}</span>
+          <a href="{t["home"]}">Home</a> <span>/</span> <a href="/insights/">Insights</a> <span>/</span> <span>{esc(d.get('crumb') or title_plain[:40])}</span>
         </nav>
         <h1 class="article-title">{h1}</h1>
         <p class="article-lede">{d['lede']}</p>
         <div class="article-byline">
-          <span class="topic">{esc(d['tag'])}</span>
+          <span class="topic">{esc(tag)}</span>
           <span>·</span>
           <span>{date_h}</span>
           <span>·</span>
-          <span>{minutes} min read</span>
+          <span>{minutes} {t["min"]}</span>
           <span>·</span>
-          <span>By <strong>Anté</strong></span>
+          <span>{t["door"]} <strong>Anté</strong></span>
+          <span>·</span>
+          <span>{t["nagelezen"]} <a href="{t["team"]}">Justin Lefebvre</a></span>
         </div>
     </header></div>
 
@@ -354,8 +458,8 @@ def page_html(root, d, minutes, number):
 
           </div>
 
-          <aside class="toc" aria-label="On this page">
-            <span class="toc-title">On this page</span>
+          <aside class="toc" aria-label="{t["toc"]}">
+            <span class="toc-title">{t["toc"]}</span>
             <ul>
 {toc}
             </ul>
@@ -365,11 +469,7 @@ def page_html(root, d, minutes, number):
     </div></div>
 
   </article>
-<section class="slot groenvlak a-b" data-vlak="donker"><i class="mat rand"></i><i class="mat volg"></i><div class="wrap">
-<h2 class="groot" lang="en" aria-label="Where does your team get stuck?"><span class="w" data-wissel aria-hidden="true"><b class="aan">Where does your <br>team get stuck?</b><b>Something with AI, <br>but what?</b><b>Which idea do <br>you tackle first?</b><b>Is your competitor <br>already using AI?</b><b>Is your company <br>future-proof yet?</b></span></h2><h2 class="groot" lang="nl" aria-label="Waar loopt je team vast?"><span class="w" data-wissel aria-hidden="true"><b class="aan">Waar loopt <br>je team vast?</b><b>Iets met AI, <br>maar wat?</b><b>Welk idee pak <br>je eerst aan?</b><b>Is je concurrent <br>al mee met AI?</b><b>Is je bedrijf al <br>toekomstbestendig?</b></span></h2>
-<p class="intro" lang="en">30 minutes, free. Then you know whether we can help and what your first step is.</p><p class="intro" lang="nl">30 minuten, gratis. Daarna weet je of we kunnen helpen en wat je eerste stap is.</p>
-<div class="knoppen"><a class="knop a" lang="en" href="/en/contact/"><span>Book a call</span></a><a class="knop a" lang="nl" href="/contact/"><span>Plan een gesprek</span></a></div>
-</div></section>
+{slot}
 </main>
 {foot}<script src="/site.js?v={ver(root, 'site.js')}"></script>
 <script src="/assets/js/insights.js?v={ver(root, 'assets/js/insights.js')}"></script>
@@ -379,31 +479,33 @@ def page_html(root, d, minutes, number):
 
 
 # ------------------------------------------------------------------ site wiring
-def card_html(root, d):
-    """Korte kaart in 2 talen, zoals op de casespagina. Beeld: de mock-up als die er is, anders de cover."""
-    slug, c = d["slug"], d.get("card") or {}
-    te, tn = (esc(c.get(k) or strip_tags(d["title"]).rstrip(".")) for k in ("title_en", "title_nl"))
-    xe, xn = (esc(c.get(k) or d["description"]) for k in ("text_en", "text_nl"))
-    if all((root / f"beeld/mockup-{slug}-{l}{m}.webp").exists() for l in ("en", "nl") for m in ("", "-800")):
-        beeld = "".join(f'<img src="/beeld/mockup-{slug}-{l}.webp" srcset="/beeld/mockup-{slug}-{l}-800.webp 800w, /beeld/mockup-{slug}-{l}.webp 2000w" sizes="(min-width:900px) 584px, calc(100vw - 40px)" alt="" width="2000" height="1334" loading="lazy" lang="{l}">' for l in ("en", "nl"))
-    else:
-        beeld = f'<img src="/assets/images/insights/{slug}.svg" alt="" width="1200" height="630" loading="lazy">'
-    return f"""<li><a class="kaart" href="/insights/{slug}/"><span class="beeld a">{beeld}</span><h2 class="h4"><span lang="en">{te}</span><span lang="nl">{tn}</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2><p class="tekst" lang="en">{xe}</p><p class="tekst" lang="nl">{xn}</p><p class="klein"><span lang="en">{d['_minutes']} min read</span><span lang="nl">{d['_minutes']} min lezen, in het Engels</span></p></a></li>
+def card_html(root, post):
+    """Korte kaart zoals op de casespagina, 1 per taal. Beeld: de mock-up als die er is, anders de cover."""
+    slug, c, uit = post["slug"], post["card"], ""
+    for x in ("nl", "en"):
+        mock = f"beeld/mockup-{slug}-{x}"
+        if (root / f"{mock}.webp").exists() and (root / f"{mock}-800.webp").exists():
+            beeld = f'<img src="/{mock}.webp" srcset="/{mock}-800.webp 800w, /{mock}.webp 2000w" sizes="(min-width:900px) 584px, calc(100vw - 40px)" alt="" width="2000" height="1334" loading="lazy">'
+        else:
+            beeld = f'<img src="/assets/images/insights/{slug}.svg" alt="" width="1200" height="630" loading="lazy">'
+        minuten = reading_minutes(in_taal(post, x))[0]
+        uit += f"""<li lang="{x}"><a class="kaart" href="{L[x]['pad']}{slug}/"><span class="beeld a">{beeld}</span><h2 class="h4">{esc(c['title_' + x])} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2><p class="tekst">{esc(c['text_' + x])}</p><p class="klein">{minuten} {L[x]['min']}</p></a></li>
 """
+    return uit
 
 
 def wire_index(root, d, number):
     p = root / "insights/index.html"
     s = p.read_text(encoding="utf-8")
     if "AUTOPOST:CARD:" + d["slug"] + " -->" in s:
-        out = re.sub(rf"(<!-- AUTOPOST:CARD:{d['slug']} -->\n)<li>.*?</li>\n", lambda m: m[1] + card_html(root, d), s, count=1, flags=re.S)
+        out = re.sub(rf"(<!-- AUTOPOST:CARD:{d['slug']} -->\n)(?:<li lang=.*?</li>\n)+", lambda m: m[1] + card_html(root, d), s, count=1, flags=re.S)
         p.write_text(out, encoding="utf-8")
         return "index card refreshed"
     marker = "<!-- AUTOPOST:GRID -->"
     if marker not in s:
         fail("insights/index.html has no AUTOPOST:GRID marker")
     s = s.replace(marker, marker + f"\n        <!-- AUTOPOST:CARD:{d['slug']} -->\n" + card_html(root, d), 1)
-    entry = {"@type": "BlogPosting", "headline": strip_tags(d["title"]), "url": f"{SITE}/insights/{d['slug']}/",
+    entry = {"@type": "BlogPosting", "headline": strip_tags(d["title"]), "inLanguage": "nl", "url": f"{SITE}/insights/{d['slug']}/",
              "datePublished": d["published"], "image": f"{SITE}/assets/images/insights/{d['slug']}.png",
              "author": {"@type": "Organization", "name": "Anté"}}
     ld_marker = '"blogPost": ['
@@ -418,7 +520,7 @@ def wire_sitemap(root, d):
     loc = f"{SITE}/insights/{d['slug']}/"
     if loc in s:
         return "sitemap already wired"
-    block = f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{d['published']}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.8</priority>\n  </url>\n\n"
+    block = "".join(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{d['published']}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.8</priority>\n  </url>\n\n" for loc in (loc, f"{SITE}/en/insights/{d['slug']}/"))
     anchor = "  <url>\n    <loc>" + SITE + "/insights/double-diamond-design-process/</loc>"
     if anchor not in s:
         anchor = "  <url>\n    <loc>" + SITE + "/insights/</loc>"
@@ -426,6 +528,21 @@ def wire_sitemap(root, d):
     s = re.sub(r"(<loc>" + re.escape(SITE) + r"/insights/</loc>\s*<lastmod>)[^<]+(</lastmod>)", r"\g<1>" + d["published"] + r"\g<2>", s, count=1)
     p.write_text(s, encoding="utf-8")
     return "sitemap wired"
+
+
+def wire_llms(root, d):
+    """llms.txt: het overzicht dat AI-assistenten als eerste lezen."""
+    p = root / "llms.txt"
+    s = p.read_text(encoding="utf-8")
+    for x, merk in (("nl", "## Insights\n\n"), ("en", "## Insights in English\n\n")):
+        dd, url = in_taal(d, x), f"{SITE}{L[x]['pad']}{d['slug']}/"
+        regel = f"- [{strip_tags(dd['title'])}]({url}): {strip_tags(dd['short']['answer'])}\n"
+        s = re.sub(rf"^- \[[^\n]*\]\({re.escape(url)}\)[^\n]*\n", "", s, flags=re.M)
+        if merk not in s:
+            fail(f"llms.txt has no heading {merk.strip()}")
+        s = s.replace(merk, merk + regel, 1)
+    p.write_text(s, encoding="utf-8")
+    return "llms.txt wired"
 
 
 def wire_queue(root, d):
@@ -457,21 +574,21 @@ def main():
     a = ap.parse_args()
     root = Path(a.root)
     d = load(root, a.slug)
-    minutes, words = reading_minutes(d)
-    d["_minutes"] = minutes
     number = next_number(root) + (0 if (root / "insights" / a.slug).exists() else 1)
     ref_svg = (root / "assets/images/insights/double-diamond-design-process.svg").read_text(encoding="utf-8")
     m = LOGO_RE.search(ref_svg)
     if not m:
         fail("could not find the wordmark in the reference cover")
     how = make_cover(root, a.slug, d["cover"].get("motif", "layers"), m.group(1))
-    out = root / "insights" / a.slug
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(page_html(root, d, minutes, number), encoding="utf-8")
-    notes = [wire_index(root, d, number), wire_sitemap(root, d), wire_queue(root, d)]
+    for x in L:
+        out = root / L[x]["pad"].strip("/") / a.slug
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(page_html(root, d, x, number), encoding="utf-8")
+    notes = [wire_index(root, d, number), wire_sitemap(root, d), wire_llms(root, d), wire_queue(root, d)]
     # witte balk volgens balk.json
     subprocess.run([sys.executable, str(root / "scripts/en.py")], capture_output=True, check=True)
-    print(f"built {a.slug}: {words} words, {minutes} min, cover via {how}; " + "; ".join(notes))
+    aantal = {x: reading_minutes(in_taal(d, x))[1] for x in L}
+    print(f"built {a.slug}: {aantal} words, cover via {how}; " + "; ".join(notes))
 
 
 if __name__ == "__main__":

@@ -103,7 +103,7 @@ def main():
         m = slot(t)
         if not m:
             continue
-        if u.startswith("/insights/"):  # 2 talen in 1 bestand
+        if u.startswith("/insights/") and "data-vast" not in t[:200]:  # 2 talen in 1 bestand
             ok = all(plat("".join(x[0] for x in re.finditer(rf'<(h2|p|a)\b[^>]*lang="{l}".*?</\1>', m[0], re.S))) == cta[l] for l in cta)
         else:
             ok = plat(m[0]) == cta["en" if u.startswith("/en/") else "nl"]
