@@ -41,7 +41,9 @@ const menu=een('.menu');if(menu){menu.addEventListener('toggle',()=>$('main,foot
 $('[data-wissel]').forEach(w=>{const l=[...w.children],hero=w.classList.contains('rolvak');let n=0,klok=0;
  const breed=()=>{if(hero)w.style.width=l[n].offsetWidth+'px'};document.fonts.ready.then(breed);luister(breed,'resize');if(rust)return;
  const volgende=()=>{if(document.hidden)return;const oud=l[n],b=l[n=(n+1)%l.length];l.forEach(x=>{if(x!==oud&&x.classList.contains('weg1')){x.style.transition='none';x.classList.remove('weg1');x.offsetWidth;x.style.transition=''}});oud.classList.replace('aan','weg1');b.classList.add('aan');breed()};
- new IntersectionObserver(e=>{clearInterval(klok);if(e.at(-1).isIntersecting)klok=setInterval(volgende,hero?2500:3500)},{threshold:.4}).observe(w)});
+ // hero: vast ritme. Titel onderaan: een langere zin blijft iets langer staan, de eerste iets korter want die staat er al
+ const duur=()=>hero?2500:2300+28*l[n].textContent.length,plan=t=>klok=setTimeout(()=>{volgende();plan(duur())},t);
+ new IntersectionObserver(e=>{clearTimeout(klok);if(e.at(-1).isIntersecting)plan(duur()-(hero?0:500))},{threshold:.4}).observe(w)});
 
 // kmo of innovatieteam: 1 keuze voor de hele pagina, ze blijft bewaard in de browser. Nog niets gekozen: kmo
 const SL='ante-groep',wortel=document.documentElement;let gekozen=null;try{gekozen=localStorage.getItem(SL)}catch{}
