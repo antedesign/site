@@ -38,8 +38,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')dicht(null,true)});
 const menu=een('.menu');if(menu){menu.addEventListener('toggle',()=>$('main,footer,.balk').forEach(e=>e.inert=menu.open));matchMedia('(max-width:900px)').addEventListener('change',()=>menu.open=false)}
 
 // wisselende woorden: blijven wisselen zolang ze in beeld zijn. Tijd per beurt in ms, de beweging van 700 ms zit erin
+// wil de bezoeker minder beweging (op Windows: animatie-effecten uit), dan wisselen ze ook, maar vervagen ze ter plaatse (stijl.css)
 $('[data-wissel]').forEach(w=>{const l=[...w.children],hero=w.classList.contains('rolvak');let n=0,klok=0;
- const breed=()=>{if(hero)w.style.width=l[n].offsetWidth+'px'};document.fonts.ready.then(breed);luister(breed,'resize');if(rust)return;
+ const breed=()=>{if(hero)w.style.width=l[n].offsetWidth+'px'};document.fonts.ready.then(breed);luister(breed,'resize');
  const volgende=()=>{if(document.hidden)return;const oud=l[n],b=l[n=(n+1)%l.length];l.forEach(x=>{if(x!==oud&&x.classList.contains('weg1')){x.style.transition='none';x.classList.remove('weg1');x.offsetWidth;x.style.transition=''}});oud.classList.replace('aan','weg1');b.classList.add('aan');breed()};
  // hero: vast ritme. Titel onderaan: een langere zin blijft iets langer staan, de eerste iets korter want die staat er al
  const duur=()=>hero?2500:2300+28*l[n].textContent.length,plan=t=>klok=setTimeout(()=>{volgende();plan(duur())},t);
