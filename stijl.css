@@ -220,7 +220,9 @@ input,textarea{font:400 16px/24px Poppins,sans-serif;color:inherit;padding:15px 
 @media(max-width:560px){.keuze{width:100%}.keuze button{padding:8px;font-size:14px;line-height:20px}}
 @media(min-width:561px){.menu .paneel .smal{display:none}}
 @media(prefers-reduced-transparency:reduce){.glas{background:var(--groen)!important;-webkit-backdrop-filter:none;backdrop-filter:none}.kop.licht .glas{background:#fff!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.plak{position:relative;top:0}.baan{overflow-x:auto}.band ul[aria-hidden],.pauze{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.plak{position:relative;top:0}.baan{overflow-x:auto}.band ul[aria-hidden],.pauze{display:none}
+/* de wisselende woorden blijven wisselen, zonder te rollen: het oude woord vervaagt, dan verschijnt het nieuwe */
+[data-wissel]>b{transform:none!important;transition:opacity .25s!important}[data-wissel]>.aan{transition:opacity .35s .25s!important}.rolvak{transition:width 0s .25s!important}}
 /* juridische pagina's */
 .juridisch>*{max-width:720px;margin-left:auto;margin-right:auto}.juridisch h2{font-size:var(--h4);margin-top:48px}.juridisch h2:first-child{margin-top:0}.juridisch .tekst{margin-top:12px}
 /* menu op gsm */
