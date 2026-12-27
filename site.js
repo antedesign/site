@@ -72,12 +72,23 @@ const zin=een('.zin');if(zin){let regels=[],breed=innerWidth;
  const waar=()=>{const r=zin.getBoundingClientRect(),van=innerHeight*.8,tot=Math.max(104,innerHeight*.62-r.height);return rust?1:Math.min(1,Math.max(0,(van-r.top)/(van-tot)))},lees=()=>lijn.naar(waar());
  luister(lees,'scroll');luister(()=>{if(innerWidth!==breed){breed=innerWidth;splits()}lijn.zet(waar())},'resize');document.fonts.ready.then(()=>{splits();lijn.zet(waar())})}
 
-// cases: traag bij hover, stil bij toetsenbord. Tijdens het scrollen blijft de snelheid zoals ze is: elke wijziging laat de band dan schokken.
-// Staat de pagina weer stil, dan telt waar de muis op dat moment staat
-const strook=een('#cases');if(strook&&!rust){const a=een('.band').getAnimations()[0],baan=een('.baan');let over=0,focus=0,scrolt=0;const snel=veer(200,v=>{if(a.playbackRate!==v)a.playbackRate=v});snel.zet(1);
- const zet=()=>{if(!scrolt)snel.naar(focus?0:over?.3:1)};
- luister(()=>{if(!scrolt)snel.zet(a.playbackRate);clearTimeout(scrolt);scrolt=setTimeout(()=>{scrolt=0;zet()},150)},'scroll');
- baan.onpointerenter=()=>{over=1;zet()};baan.onpointerleave=()=>{over=0;zet()};baan.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');zet()});baan.addEventListener('focusout',()=>{focus=0;baan.scrollLeft=0;zet()})}
+// cases: de band schuift hier beeld per beeld, niet met een CSS-animatie: die tekent Safari onregelmatig terwijl je scrolt.
+// Laptop: 1 ronde in 60 s. Gsm en tablet: 45 px per seconde. Traag bij hover met de muis, stil bij toetsenbord.
+// Tijdens het scrollen blijft de snelheid gelijk, pas als de pagina stilstaat telt waar de muis staat
+const strook=een('#cases');if(strook&&!rust){const baan=een('.baan'),band=een('.band'),smal=matchMedia('(hover:none),(max-width:760px)');
+ let x=0,rond=0,tempo=1,over=false,focus=false,scrolt=0,veeg=0,raak=false,zicht=false,loopt=false,t0=0;
+ const meet=()=>{rond=band.firstElementChild.getBoundingClientRect().width},toon=()=>band.style.transform=`translate3d(${-x}px,0,0)`;
+ const stap=t=>{if(!zicht){loopt=false;return}const dt=grens(t-t0,0,50);t0=t;if(!scrolt)tempo+=((focus||veeg?0:over?.3:1)-tempo)*(1-Math.exp(-dt/200));
+  if(rond){x=(x+tempo*dt*(smal.matches?.045:rond/60000))%rond;toon()}requestAnimationFrame(stap)};
+ // met de vinger geveegd: tel dat bij de plaats van de band zodra het vegen stopt, dan kan je blijven vegen. Tijdens het vegen staat de band zelf stil
+ const neem=()=>{veeg=0;if(raak||focus||!baan.scrollLeft||!rond)return;x=(x+baan.scrollLeft)%rond;toon();baan.scrollLeft=0};
+ band.style.animation='none';band.style.willChange='transform';meet();luister(meet,'resize');
+ luister(()=>{clearTimeout(scrolt);scrolt=setTimeout(()=>scrolt=0,150)},'scroll');
+ baan.addEventListener('scroll',()=>{clearTimeout(veeg);veeg=setTimeout(neem,200)},{passive:true});
+ baan.addEventListener('touchstart',()=>{raak=true},{passive:true});['touchend','touchcancel'].forEach(n=>baan.addEventListener(n,()=>{raak=false;clearTimeout(veeg);veeg=setTimeout(neem,200)},{passive:true}));
+ baan.onpointerenter=e=>{over=e.pointerType!=='touch'};baan.onpointerleave=()=>{over=false};
+ baan.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible')});baan.addEventListener('focusout',()=>{focus=false;neem()});
+ new IntersectionObserver(l=>{zicht=l.at(-1).isIntersecting;if(zicht&&!loopt){loopt=true;t0=performance.now();requestAnimationFrame(stap)}},{rootMargin:'100px'}).observe(baan)}
 
 // snijmat licht op rond de muis
 const buiten=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('weg',!x.isIntersecting)));
