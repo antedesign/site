@@ -83,7 +83,6 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 
 /* cases */
 .strook{padding-top:64px}.strookkop{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:40px}
-.pauze .speel,.stil .pauze .stop{display:none}.stil .pauze .speel{display:block}
 .baan{overflow:hidden}.band{display:flex;width:max-content;animation:schuif var(--duur,54s) linear infinite}.band ul{display:flex;gap:32px;padding-right:32px}@keyframes schuif{to{transform:translateX(calc(-100%/var(--keer,2)))}}
 .baan{scrollbar-width:none}@media(hover:none){.baan{overflow-x:auto}}
 .case{display:block;width:clamp(272px,33.5vw,484px);padding-bottom:8px}.beeld{--r:32px;display:block;aspect-ratio:3/2;overflow:hidden;position:relative;isolation:isolate}.beeld img,.beeld>svg{width:100%;height:100%;object-fit:cover}
@@ -220,7 +219,7 @@ input,textarea{font:400 16px/24px Poppins,sans-serif;color:inherit;padding:15px 
 @media(max-width:560px){.keuze{width:100%}.keuze button{padding:8px;font-size:14px;line-height:20px}}
 @media(min-width:561px){.menu .paneel .smal{display:none}}
 @media(prefers-reduced-transparency:reduce){.glas{background:var(--groen)!important;-webkit-backdrop-filter:none;backdrop-filter:none}.kop.licht .glas{background:#fff!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.plak{position:relative;top:0}.baan{overflow-x:auto}.band ul[aria-hidden],.pauze{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.plak{position:relative;top:0}.baan{overflow-x:auto;scrollbar-width:thin;padding-bottom:16px}.band ul[aria-hidden]{display:none}
 /* de wisselende woorden blijven wisselen, zonder te rollen: het oude woord vervaagt, dan verschijnt het nieuwe */
 [data-wissel]>b{transform:none!important;transition:opacity .25s!important}[data-wissel]>.aan{transition:opacity .35s .25s!important}.rolvak{transition:width 0s .25s!important}}
 /* juridische pagina's */

@@ -72,11 +72,12 @@ const zin=een('.zin');if(zin){let regels=[],breed=innerWidth;
  const waar=()=>{const r=zin.getBoundingClientRect(),van=innerHeight*.8,tot=Math.max(104,innerHeight*.62-r.height);return rust?1:Math.min(1,Math.max(0,(van-r.top)/(van-tot)))},lees=()=>lijn.naar(waar());
  luister(lees,'scroll');luister(()=>{if(innerWidth!==breed){breed=innerWidth;splits()}lijn.zet(waar())},'resize');document.fonts.ready.then(()=>{splits();lijn.zet(waar())})}
 
-// cases: traag bij hover, stil bij pauze of toetsenbord
-const strook=een('#cases');if(strook&&!rust){const a=een('.band').getAnimations()[0],baan=een('.baan'),k=een('.pauze');let over=0,focus=0,stil=0;const snel=veer(200,v=>a.playbackRate=v);snel.zet(1);
- const zet=()=>snel.naar(stil||focus?0:over?.3:1);
- baan.onpointerenter=()=>{over=1;zet()};baan.onpointerleave=()=>{over=0;zet()};baan.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');zet()});baan.addEventListener('focusout',()=>{focus=0;baan.scrollLeft=0;zet()});
- k.onclick=()=>{stil=strook.classList.toggle('stil');k.setAttribute('aria-label',stil?taal('Cases laten bewegen','Move the cases'):taal('Cases stilzetten','Pause the cases'));zet()}}
+// cases: traag bij hover, stil bij toetsenbord. Tijdens het scrollen blijft de snelheid zoals ze is: elke wijziging laat de band dan schokken.
+// Staat de pagina weer stil, dan telt waar de muis op dat moment staat
+const strook=een('#cases');if(strook&&!rust){const a=een('.band').getAnimations()[0],baan=een('.baan');let over=0,focus=0,scrolt=0;const snel=veer(200,v=>{if(a.playbackRate!==v)a.playbackRate=v});snel.zet(1);
+ const zet=()=>{if(!scrolt)snel.naar(focus?0:over?.3:1)};
+ luister(()=>{if(!scrolt)snel.zet(a.playbackRate);clearTimeout(scrolt);scrolt=setTimeout(()=>{scrolt=0;zet()},150)},'scroll');
+ baan.onpointerenter=()=>{over=1;zet()};baan.onpointerleave=()=>{over=0;zet()};baan.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');zet()});baan.addEventListener('focusout',()=>{focus=0;baan.scrollLeft=0;zet()})}
 
 // snijmat licht op rond de muis
 const buiten=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('weg',!x.isIntersecting)));
