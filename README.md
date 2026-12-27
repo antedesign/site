@@ -65,7 +65,8 @@ Gestructureerde gegevens en `llms.txt` zeggen enkel wat ook op de pagina staat.
 De 5 vragen en het formulier om opgebeld te worden gaan naar een Google-script (`data-koppeling` in
 `contact/index.html`). Dat script bewaart ze in een Google Sheet en stuurt een mail naar `hello@antedesign.be`.
 De agenda komt van cal.com (`data-cal`) en laadt pas na de vragen. Antwoorden uit de Engelse versie komen in het
-Nederlands binnen (`data-waarde`), dan tellen ze samen. Na elke wijziging aan het script of het formulier: 1 test
+Nederlands binnen (`data-waarde`), dan tellen ze samen. Wie opgebeld wil worden, kan een notitie
+achterlaten (`notitie`): die staat in de mail en in de laatste kolom van de sheet. Na elke wijziging aan het script of het formulier: 1 test
 insturen en nakijken of de rij en de mail er zijn.
 
 ## Foto's
