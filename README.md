@@ -47,7 +47,10 @@ Ze speelt enkel als je van buiten de site komt of herlaadt. Na een overname van 
 **Stijl of script aangepast?** De versiecode achter `stijl.css?v=`, `site.js?v=` en `shared.css?v=` zijn de
 eerste 10 tekens van `shasum <bestand>`. De controle zegt welke code het moet zijn.
 
-**Titel van de startpagina aangepast?** Pas ook het deelbeeld aan (`scripts/delen.html`) en `llms.txt`.
+**Titel van de startpagina aangepast?** Pas ook `llms.txt` aan. Op de startpagina staat Anté vooraan in de titel, op de andere pagina's achteraan.
+
+**Deelbeeld** (`scripts/delen.html`): enkel het logo op de snijmat, zonder tekst, dus gelijk in beide talen. Hou het logo in het midden:
+Safari en WhatsApp snijden de zijkanten af.
 
 **Tekst gewijzigd? Hou de pagina vindbaar in dezelfde aanpassing:**
 - titel en beschrijving (tot 155 tekens) zeggen nog wat er op de pagina staat, ook in `og:` en in de gestructureerde gegevens
