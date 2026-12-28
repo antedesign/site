@@ -38,7 +38,7 @@ p,li{text-wrap:pretty}.tekst{font-size:var(--p);line-height:1.6;color:var(--zach
 /* menubalk: 1 en dezelfde balk, alles staat meteen op zijn plek, bij het scrollen verschijnt enkel het matglas. Even breed als .wrap, zodat de randen gelijk vallen met de inhoud */
 .kop{position:sticky;top:12px;z-index:20;height:68px;margin:12px auto -80px;width:min(1200px,100% - 64px);padding:0 12px 0 24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;color:#fff;--knop:#fff;--knoptekst:var(--inkt);transition:color .2s var(--vloei)}
 .glas{position:absolute;inset:0;z-index:-1;border-radius:20px;opacity:0;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff33,0 8px 24px #28292b1a;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);transition:opacity .3s var(--vloei),background-color .2s var(--vloei)}
-@supports (corner-shape:squircle){.glas{border-radius:28px;corner-shape:superellipse(1.5)}}
+/* geen corner-shape op .glas: Safari 27 tekent de vervaging dan verschoven, met een zichtbaar kleurvlak in de balk */
 .kop.compact .glas{opacity:1}
 .kop.licht{color:var(--inkt);--knop:var(--inkt);--knoptekst:#fff}.kop.licht .glas{background:#ffffffb8;box-shadow:inset 0 0 0 1px #ffffffb3,0 8px 24px #28292b1a}
 .kop .logo{justify-self:start}.logo{display:inline-block;padding:8px 0}.kop .logo svg{width:80px;height:25px}
