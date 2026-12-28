@@ -183,7 +183,7 @@ const vak=een('.vraagvak');if(vak){const st=[...vak.querySelectorAll('.stap')],r
  const velden=[...vak.querySelectorAll('.veldje input')],status=een('.status'),knop=een('.stuur');velden.forEach(f=>f.oninput=()=>{if(f.hasAttribute('aria-invalid'))toonFout(f)});
  vak.addEventListener('submit',async e=>{e.preventDefault();if(st[nu].dataset.p!=='afspraak'||een('#belvak').hidden||knop.disabled)return;const fout=velden.filter(toonFout);if(fout.length)return fout[0].focus();
   status.textContent=taal('Even geduld, we versturen je gegevens.','One moment, we are sending your details.');knop.disabled=true;
-  try{const ok=await stuur('bellen',Object.fromEntries(velden.map(f=>[f.name,f.value.trim()])));if(ok){status.textContent='';weg.length=0;toon(welk('klaar'))}else throw Error('geen koppeling')}
+  try{const ok=await stuur('bellen',{...Object.fromEntries(velden.map(f=>[f.name,f.value.trim()])),notitie:waarde('notitie')});if(ok){status.textContent='';weg.length=0;toon(welk('klaar'))}else throw Error('geen koppeling')}
   catch{status.textContent=taal('Het versturen lukte niet. Probeer opnieuw of mail naar hello@antedesign.be.','Sending did not work. Try again or email hello@antedesign.be.')}
   knop.disabled=false});
  een('.alsnog').onclick=()=>{kies(tabs[0]);toon(welk('afspraak'),-1)}}
