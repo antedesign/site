@@ -82,7 +82,7 @@ const I=INHOUD[document.documentElement.lang==='en'?'en':'nl'],NL=INHOUD.nl,T=I.
 const pijl=(d,k='')=>`<svg class="t-pijl${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,VOORUIT='M4 12h16M14 6l6 6-6 6',TERUG='M20 12H4M10 6l-6 6 6 6',
  LOGO='<svg viewBox="0 0 228.7 72.3" role="img" aria-label="Anté" fill="currentColor"><use href="#woordmerk"/></svg>',VINK='<span class="t-vink"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span>';
 // n = scherm: 0 tot 4 vragen, 5 bewaard en e-mail, 6 tools kiezen, 7 klaar. ver = het verste scherm, zo zien we waar iemand stopt
-const S={n:0,ver:0,wie:'',maat:-1,werk:[],winst:[],ai:[],open:['','',''],mail:'',tel:'',naam:'',brief:false,tools:[]};let vers=false,zend=null,gelukt=true,vorige='',straks;
+const S={n:0,ver:0,wie:'',maat:-1,werk:[],winst:[],ai:[],open:['','',''],mail:'',tel:'',naam:'',brief:false,tools:[]};let bezig=null,straksNog=false,vers=false,zend=null,gelukt=true,vorige='',straks;
 const G=()=>S.wie||'kmo',pdf=id=>{const [f,n]=PDF[id==='nieuws'?(G()==='kmo'?'nieuwsKmo':'nieuwsTeam'):id];return{url:`/assets/downloads/tool/${f}.pdf`,bestand:f+'.pdf',beeld:`/beeld/tool/${f}.webp`,n}},
  titel=(v,meer)=>`<div class="t-titel"><h3 tabindex="-1">${v}</h3>${meer?`<span class="t-meer">${meer}</span>`:''}</div>`,druk=(b,aan)=>b.setAttribute('aria-pressed',aan);
 kaart.innerHTML=`<div id="t-scherm"></div><div class="t-onder"><button class="t-terug a" type="button" aria-label="${T.terug}">${pijl(TERUG)}</button><div class="t-stappen" role="img">${'<i></i>'.repeat(5)}</div><button class="t-verder a" type="button"><span></span>${pijl(VOORUIT)}</button></div><p class="t-akkoord" hidden>${T.akkoord} <a href="${T.privacyUrl}" target="_blank" rel="noopener">${T.privacy}</a></p>`;
@@ -95,14 +95,17 @@ const antwoorden=()=>({stap:Math.min(S.ver,6),taal:document.documentElement.lang
 const stuur=(soort,extra={})=>window.anteStuur?window.anteStuur(soort,{tool:{...antwoorden(),...extra}}):Promise.resolve(false);
 const gegevens=()=>({email:S.mail,naam:S.naam,telefoon:S.tel,nieuwsbrief:S.brief});
 // na elke vraag, en ook als iemand de pagina halverwege verlaat. Het e-mailadres gaat pas mee nadat iemand het zelf bevestigde (scherm 6)
-const bewaar=()=>{if(!S.wie||S.n>6)return;const wie=S.ver>5&&goed()?gegevens():{},nu=JSON.stringify([antwoorden(),wie]);if(nu===vorige)return;vorige=nu;stuur('tool-antwoorden',wie).catch(()=>{vorige=''})};
+const bewaar=()=>{if(!S.wie||S.n>6)return;const wie=S.ver>5&&goed()?gegevens():{},nu=JSON.stringify([antwoorden(),wie]);if(nu===vorige)return;if(bezig){straksNog=true;return}vorige=nu;
+ bezig=stuur('tool-antwoorden',wie).catch(()=>{vorige=''}).then(()=>{bezig=null;if(straksNog){straksNog=false;bewaar()}})};
+// 1 bericht tegelijk: is er nog een onderweg, dan wacht de aanvraag daar even op. Lukt ze niet, dan nog 1 keer. Het script mailt nooit dubbel
+const vraagAan=async extra=>{straksNog=false;const mee=()=>stuur('tool-versturen',extra);if(bezig)await Promise.race([bezig,wacht(3000)]);try{return await mee()}catch{return mee()}};
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bewaar()});
 // wat in onze mail naar de bezoeker komt, in de taal van de bezoeker
 const voorMail=()=>{const q=I.werk[G()],stappen=S.werk.slice(0,3).map(i=>q.o[i][1]);return{stappen:stappen.length?stappen:[T.standaard],overzicht:[[q.k,S.werk.map(i=>q.o[i][0])],[I.winst.k,S.winst.map(i=>I.winst.o[i])],[I.ai.k,S.ai.map(i=>I.ai[G()][i])]].filter(r=>r[1].length).map(([k,l])=>[k,l.join(', ')])}};
 
 // de terugknop van de browser gaat naar de vorige vraag. Andere sprongen op de pagina laten de tool met rust
 function naar(n){if(n===S.n)return;clearTimeout(straks);scherm.style.setProperty('--kant',n>S.n?1:-1);vers=n===5&&S.n===4;S.ver=Math.max(S.ver,n);
- if(n===7)zend=stuur('tool-versturen',{...gegevens(),mail:voorMail(),tools:S.tools.map(id=>({naam:NL.tools[id],titel:I.tools[id],bestand:pdf(id).bestand}))}).catch(()=>false);
+ if(n===7)zend=vraagAan({...gegevens(),mail:voorMail(),tools:S.tools.map(id=>({naam:NL.tools[id],titel:I.tools[id],bestand:pdf(id).bestand}))}).catch(()=>false);
  S.n=n;bewaar();history.pushState({tool:n},'');teken(true)}
 if(history.state?.tool!==0)history.replaceState({tool:0},'');
 addEventListener('popstate',e=>{const n=e.state?.tool;if(n===undefined||n===S.n)return;clearTimeout(straks);scherm.style.setProperty('--kant',n>S.n?1:-1);S.n=n;vers=false;zend=null;teken(true)});
