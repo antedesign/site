@@ -95,11 +95,11 @@ const antwoorden=()=>({stap:Math.min(S.ver,6),taal:document.documentElement.lang
 const stuur=(soort,extra={})=>window.anteStuur?window.anteStuur(soort,{tool:{...antwoorden(),...extra}}):Promise.resolve(false);
 const gegevens=()=>({email:S.mail,naam:S.naam,telefoon:S.tel,nieuwsbrief:S.brief});
 // na elke vraag, en ook als iemand de pagina halverwege verlaat. Het e-mailadres gaat pas mee nadat iemand het zelf bevestigde (scherm 6)
-const bewaar=()=>{if(!S.wie||S.n>6)return;const wie=S.ver>5&&goed()?gegevens():{},nu=JSON.stringify([antwoorden(),wie]);if(nu===vorige)return;if(bezig){straksNog=true;return}vorige=nu;
+const bewaar=meteen=>{if(!S.wie||S.n>6)return;const wie=S.ver>5&&goed()?gegevens():{},nu=JSON.stringify([antwoorden(),wie]);if(nu===vorige)return;if(bezig&&!meteen){straksNog=true;return}vorige=nu;
  bezig=stuur('tool-antwoorden',wie).catch(()=>{vorige=''}).then(()=>{bezig=null;if(straksNog){straksNog=false;bewaar()}})};
 // 1 bericht tegelijk: is er nog een onderweg, dan wacht de aanvraag daar even op. Lukt ze niet, dan nog 1 keer. Het script mailt nooit dubbel
 const vraagAan=async extra=>{straksNog=false;const mee=()=>stuur('tool-versturen',extra);if(bezig)await Promise.race([bezig,wacht(3000)]);try{return await mee()}catch{return mee()}};
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bewaar()});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bewaar(true)});
 // wat in onze mail naar de bezoeker komt, in de taal van de bezoeker
 const voorMail=()=>{const q=I.werk[G()],stappen=S.werk.slice(0,3).map(i=>q.o[i][1]);return{stappen:stappen.length?stappen:[T.standaard],overzicht:[[q.k,S.werk.map(i=>q.o[i][0])],[I.winst.k,S.winst.map(i=>I.winst.o[i])],[I.ai.k,S.ai.map(i=>I.ai[G()][i])]].filter(r=>r[1].length).map(([k,l])=>[k,l.join(', ')])}};
 
