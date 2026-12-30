@@ -70,9 +70,10 @@ stap, de vragentool "Waar begin jij met AI?" (`#tool`). Boekingen, belverzoeken 
 Google-script (`data-koppeling` in `contact/index.html`), dat ze in een Google Sheet bewaart en mailt. Alles van 1 bezoeker
 heeft dezelfde `code`. Wie opgebeld wil worden, kan een notitie achterlaten (`notitie`).
 
-**De tool** staat in `assets/js/tool.js` (ook alle tekst, NL en EN) en `assets/css/tool.css`. Ze verstuurt 2 keer:
-`tool-antwoorden` na vraag 5 en `tool-versturen` met het e-mailadres en de 2 gekozen tools. Het script mailt dan het overzicht en
-de tools naar de bezoeker. Lukt dat niet, dan kan de bezoeker alles op de pagina zelf downloaden. Keuzes komen altijd in het Nederlands binnen.
+**De tool** staat in `assets/js/tool.js` (ook alle tekst, NL en EN) en `assets/css/tool.css`. Ze bewaart
+na elke vraag (`tool-antwoorden`), ook als iemand halverwege stopt, en stuurt op het einde `tool-versturen` met het e-mailadres en de
+2 gekozen tools. Het script zet alles in 1 rij per bezoeker en mailt Anté, met het antwoord aan de bezoeker al klaar. Versturen doen we
+zelf, binnen 1 werkdag. Lukt het versturen niet, dan kan de bezoeker alles op de pagina zelf downloaden. Keuzes komen altijd in het Nederlands binnen.
 De pdf's staan in `assets/downloads/tool/`, hun beeld in `beeld/tool/`. Het AI-nieuws wisselt elke maand: nieuwe pdf en beeld toevoegen
 en de naam aanpassen in `PDF` in `tool.js`.
 

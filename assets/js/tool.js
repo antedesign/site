@@ -26,12 +26,12 @@
   kmo:[['Welk werk ligt stil als 1 collega 2 weken weg is?','Bv. de planning'],['Welke tool kochten jullie die bijna niemand gebruikt?','Bv. een CRM'],['Wat moet er over een jaar anders zijn?','Bv. geen werk in het weekend']],
   team:[['Welk goed idee ligt al te lang stil?','Bv. een slimme sensor'],['Welke AI-proef raakte nooit af?','Bv. een chatbot voor support'],['Wat wil je over een jaar kunnen, wat nu niet lukt?','Bv. elke week iets testen']]},
  tools:{verkoper:'5 vragen voor je AI-verkoper',bottleneck:'Vind je bottleneck',brein:'Begin je eigen bedrijfsbrein',prompts:'Betere prompts in 4 stappen',nieuws:'AI-nieuws van de maand'},
- t:{meer:'Kies er 1 of meer',vrij:'Vul in wat je wilt',volgende:'Volgende',over:'Sla over',kies:'Kies je tools',stuur:'Stuur naar mezelf',nog:n=>`Kies er nog ${n}`,terug:'Terug',vraag:n=>`Vraag ${n} van 5`,
-  akkoord:'Klik je op Volgende, dan mogen we je antwoorden gebruiken voor het gesprek en, zonder je naam, voor onderzoek.',privacy:'Lees het privacybeleid',privacyUrl:'/privacy/',
-  bewaard:'Bewaard',overzicht:'Jouw overzicht',gratis:n=>`Gratis tool ${n}`,waar:'Waar mogen we het naartoe sturen?',waarom:'Je krijgt meteen je eerste stappen en 2 gratis tools in je mailbox.',
+ t:{meer:'Kies er 1 of meer',vrij:'Vul in wat je wilt',volgende:'Volgende',over:'Sla over',kies:'Kies je tools',stuur:'Vraag ze aan',nog:n=>`Kies er nog ${n}`,terug:'Terug',vraag:n=>`Vraag ${n} van 5`,
+  akkoord:'We bewaren je antwoorden na elke vraag. We gebruiken ze voor het gesprek en, zonder je naam, voor onderzoek.',privacy:'Lees het privacybeleid',privacyUrl:'/privacy/',
+  bewaard:'Bewaard',overzicht:'Jouw overzicht',gratis:n=>`Gratis tool ${n}`,waar:'Waar mogen we het naartoe sturen?',waarom:'Binnen 1 werkdag mailen we je eerste stappen en 2 gratis tools.',
   mail:'E-mail',naam:'Naam (niet verplicht)',tel:'Telefoon (niet verplicht)',fout:'Vul een geldig e-mailadres in, zoals naam@bedrijf.be.',brief:'Schrijf me in voor de nieuwsbrief',of:'Of',gesprek:'plan meteen een gesprek',
-  toolkop:'Je overzicht staat klaar.<br>Kies nog 2 gratis tools.',blad:n=>n===1?'1 pagina':`${n} pagina’s`,onderweg:'Onderweg naar',
-  klaar:n=>`Klaar${n}.<br>Check je mailbox.`,verstuurd:'Verstuurd naar',mislukt:n=>`Klaar${n}.<br>Download alles hier.`,misluktUitleg:'De mail raakte niet verstuurd. Je overzicht en je tools staan hieronder. Lukt er iets niet? Mail naar hello@antedesign.be.',
+  toolkop:'Je overzicht staat klaar.<br>Kies nog 2 gratis tools.',blad:n=>n===1?'1 pagina':`${n} pagina’s`,onderweg:'Onderweg naar Anté',
+  klaar:n=>`Klaar${n}.<br>Download alles hier al.`,verstuurd:m=>`Binnen 1 werkdag mailen we je eerste stappen naar ${m}.`,mislukt:n=>`Klaar${n}.<br>Download alles hier.`,misluktUitleg:'Je aanvraag raakte niet verstuurd. Je overzicht en je tools staan hieronder. Lukt er iets niet? Mail naar hello@antedesign.be.',
   bekijk:'Bekijk',download:'Download',samen:'Samen bekijken?',duur:'30 minuten, gratis.',plan:'Plan een gesprek',pdf:'Bewaar als pdf',sluit:'Sluit',
   titel:'Waar begin jij met AI?',jullie:'Jullie',mensen:'mensen',begin:'Begin hier',standaard:'Kies 1 taak die elke week terugkomt. Klok ze 5 keer, dan weet je wat ze echt kost.',
   geen:'Dit zijn vaste tips bij je antwoorden, geen analyse van je bedrijf.',verder:'Wil je verder? Dan werken we de belangrijkste kans samen met je team uit. Je krijgt uitgewerkte documenten en een programma op maat. antedesign.be/contact'}},
@@ -60,12 +60,12 @@ en:{
   kmo:[['Which work stops if 1 colleague is away for 2 weeks?','E.g. the planning'],['Which tool did you buy that hardly anyone uses?','E.g. a CRM'],['What should be different a year from now?','E.g. no work at weekends']],
   team:[['Which good idea has been waiting too long?','E.g. a smart sensor'],['Which AI trial was never finished?','E.g. a support chatbot'],['What do you want to be able to do in a year that you can’t do now?','E.g. test something every week']]},
  tools:{verkoper:'5 questions for your AI vendor',bottleneck:'Find your bottleneck',brein:'Start your own company brain',prompts:'Better prompts in 4 steps',nieuws:'AI news of the month'},
- t:{meer:'Choose 1 or more',vrij:'Fill in what you like',volgende:'Next',over:'Skip',kies:'Choose your tools',stuur:'Send it to me',nog:n=>`Choose ${n} more`,terug:'Back',vraag:n=>`Question ${n} of 5`,
-  akkoord:'By clicking Next, you let us use your answers for the call and, without your name, for research.',privacy:'Read the privacy policy',privacyUrl:'/en/privacy/',
-  bewaard:'Saved',overzicht:'Your overview',gratis:n=>`Free tool ${n}`,waar:'Where can we send it?',waarom:'You get your first steps and 2 free tools in your inbox right away.',
+ t:{meer:'Choose 1 or more',vrij:'Fill in what you like',volgende:'Next',over:'Skip',kies:'Choose your tools',stuur:'Request them',nog:n=>`Choose ${n} more`,terug:'Back',vraag:n=>`Question ${n} of 5`,
+  akkoord:'We save your answers after every question. We use them for the call and, without your name, for research.',privacy:'Read the privacy policy',privacyUrl:'/en/privacy/',
+  bewaard:'Saved',overzicht:'Your overview',gratis:n=>`Free tool ${n}`,waar:'Where can we send it?',waarom:'Within 1 working day we email you your first steps and 2 free tools.',
   mail:'Email',naam:'Name (optional)',tel:'Phone (optional)',fout:'Enter a valid email address, like name@company.com.',brief:'Sign me up for the newsletter',of:'Or',gesprek:'book a call right away',
-  toolkop:'Your overview is ready.<br>Choose 2 free tools.',blad:n=>(n===1?'1 page':`${n} pages`)+', in Dutch',onderweg:'On its way to',
-  klaar:n=>`Done${n}.<br>Check your inbox.`,verstuurd:'Sent to',mislukt:n=>`Done${n}.<br>Download it all here.`,misluktUitleg:'The email could not be sent. Your overview and your tools are below. Something not working? Email hello@antedesign.be.',
+  toolkop:'Your overview is ready.<br>Choose 2 free tools.',blad:n=>(n===1?'1 page':`${n} pages`)+', in Dutch',onderweg:'On its way to Anté',
+  klaar:n=>`Done${n}.<br>Download it all now.`,verstuurd:m=>`Within 1 working day we email your first steps to ${m}.`,mislukt:n=>`Done${n}.<br>Download it all here.`,misluktUitleg:'Your request could not be sent. Your overview and your tools are below. Something not working? Email hello@antedesign.be.',
   bekijk:'View',download:'Download',samen:'Go through it together?',duur:'30 minutes, free.',plan:'Book a call',pdf:'Save as PDF',sluit:'Close',
   titel:'Where do you start with AI?',jullie:'You',mensen:'people',begin:'Start here',standaard:'Pick 1 task that comes back every week. Time it 5 times, then you know what it really costs.',
   geen:'These are fixed tips based on your answers, not an analysis of your company.',verder:'Want to go further? We work out the most important opportunity together with your team. You get worked-out documents and a custom programme. antedesign.be/en/contact'}}};
@@ -81,8 +81,8 @@ const I=INHOUD[document.documentElement.lang==='en'?'en':'nl'],NL=INHOUD.nl,T=I.
  $=(s,e=kaart)=>e.querySelector(s),$$=(s,e=kaart)=>[...e.querySelectorAll(s)],esc=t=>{const d=document.createElement('div');d.textContent=t;return d.innerHTML},wacht=ms=>new Promise(r=>setTimeout(r,ms));
 const pijl=(d,k='')=>`<svg class="t-pijl${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,VOORUIT='M4 12h16M14 6l6 6-6 6',TERUG='M20 12H4M10 6l-6 6 6 6',
  LOGO='<svg viewBox="0 0 228.7 72.3" role="img" aria-label="Anté" fill="currentColor"><use href="#woordmerk"/></svg>',VINK='<span class="t-vink"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span>';
-// n = scherm: 0 tot 4 vragen, 5 bewaard en e-mail, 6 tools kiezen, 7 klaar
-const S={n:0,wie:'',maat:-1,werk:[],winst:[],ai:[],open:['','',''],mail:'',tel:'',naam:'',brief:false,tools:[]};let vers=false,zend=null,gelukt=true,vorige='',straks;
+// n = scherm: 0 tot 4 vragen, 5 bewaard en e-mail, 6 tools kiezen, 7 klaar. ver = het verste scherm, zo zien we waar iemand stopt
+const S={n:0,ver:0,wie:'',maat:-1,werk:[],winst:[],ai:[],open:['','',''],mail:'',tel:'',naam:'',brief:false,tools:[]};let vers=false,zend=null,gelukt=true,vorige='',straks;
 const G=()=>S.wie||'kmo',pdf=id=>{const [f,n]=PDF[id==='nieuws'?(G()==='kmo'?'nieuwsKmo':'nieuwsTeam'):id];return{url:`/assets/downloads/tool/${f}.pdf`,bestand:f+'.pdf',beeld:`/beeld/tool/${f}.webp`,n}},
  titel=(v,meer)=>`<div class="t-titel"><h3 tabindex="-1">${v}</h3>${meer?`<span class="t-meer">${meer}</span>`:''}</div>`,druk=(b,aan)=>b.setAttribute('aria-pressed',aan);
 kaart.innerHTML=`<div id="t-scherm"></div><div class="t-onder"><button class="t-terug a" type="button" aria-label="${T.terug}">${pijl(TERUG)}</button><div class="t-stappen" role="img">${'<i></i>'.repeat(5)}</div><button class="t-verder a" type="button"><span></span>${pijl(VOORUIT)}</button></div><p class="t-akkoord" hidden>${T.akkoord} <a href="${T.privacyUrl}" target="_blank" rel="noopener">${T.privacy}</a></p>`;
@@ -91,21 +91,26 @@ venster.innerHTML=`<div class="t-knoppen"><button type="button">${T.pdf}</button
 {const [druk1,dicht]=$$('button',venster);druk1.onclick=()=>print();dicht.onclick=()=>venster.close();venster.onclick=e=>{if(e.target===venster)venster.close()}}
 
 // versturen. Tekst gaat altijd in het Nederlands, wat iemand zelf typt blijft zoals het is
-const antwoorden=()=>({taal:document.documentElement.lang,groep:S.wie?NL.wie.o[S.wie==='kmo'?0:1]:'',maat:NL.wie.m[S.maat]||'',werk:S.werk.map(i=>NL.werk[G()].o[i][0]),winst:S.winst.map(i=>NL.winst.o[i]),ai:S.ai.map(i=>NL.ai[G()][i]),open:S.open.map((a,i)=>({vraag:NL.open[G()][i][0],antwoord:a}))});
+const antwoorden=()=>({stap:Math.min(S.ver,6),taal:document.documentElement.lang,groep:S.wie?NL.wie.o[S.wie==='kmo'?0:1]:'',maat:NL.wie.m[S.maat]||'',werk:S.werk.map(i=>NL.werk[G()].o[i][0]),winst:S.winst.map(i=>NL.winst.o[i]),ai:S.ai.map(i=>NL.ai[G()][i]),open:S.open.map((a,i)=>({vraag:NL.open[G()][i][0],antwoord:a}))});
 const stuur=(soort,extra={})=>window.anteStuur?window.anteStuur(soort,{tool:{...antwoorden(),...extra}}):Promise.resolve(false);
-const bewaar=()=>{const nu=JSON.stringify(antwoorden());if(nu===vorige)return;vorige=nu;stuur('tool-antwoorden').catch(()=>{vorige=''})};
+const gegevens=()=>({email:S.mail,naam:S.naam,telefoon:S.tel,nieuwsbrief:S.brief});
+// na elke vraag, en ook als iemand de pagina halverwege verlaat. Het e-mailadres gaat pas mee nadat iemand het zelf bevestigde (scherm 6)
+const bewaar=()=>{if(!S.wie||S.n>6)return;const wie=S.ver>5&&goed()?gegevens():{},nu=JSON.stringify([antwoorden(),wie]);if(nu===vorige)return;vorige=nu;stuur('tool-antwoorden',wie).catch(()=>{vorige=''})};
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bewaar()});
+// wat in onze mail naar de bezoeker komt, in de taal van de bezoeker
+const voorMail=()=>{const q=I.werk[G()],stappen=S.werk.slice(0,3).map(i=>q.o[i][1]);return{stappen:stappen.length?stappen:[T.standaard],overzicht:[[q.k,S.werk.map(i=>q.o[i][0])],[I.winst.k,S.winst.map(i=>I.winst.o[i])],[I.ai.k,S.ai.map(i=>I.ai[G()][i])]].filter(r=>r[1].length).map(([k,l])=>[k,l.join(', ')])}};
 
 // de terugknop van de browser gaat naar de vorige vraag. Andere sprongen op de pagina laten de tool met rust
-function naar(n){if(n===S.n)return;clearTimeout(straks);scherm.style.setProperty('--kant',n>S.n?1:-1);vers=n===5&&S.n===4;if(vers)bewaar();
- if(n===7)zend=stuur('tool-versturen',{email:S.mail,naam:S.naam,telefoon:S.tel,nieuwsbrief:S.brief,tools:S.tools.map(id=>({naam:NL.tools[id],bestand:pdf(id).bestand}))}).catch(()=>false);
- S.n=n;history.pushState({tool:n},'');teken(true)}
+function naar(n){if(n===S.n)return;clearTimeout(straks);scherm.style.setProperty('--kant',n>S.n?1:-1);vers=n===5&&S.n===4;S.ver=Math.max(S.ver,n);
+ if(n===7)zend=stuur('tool-versturen',{...gegevens(),mail:voorMail(),tools:S.tools.map(id=>({naam:NL.tools[id],titel:I.tools[id],bestand:pdf(id).bestand}))}).catch(()=>false);
+ S.n=n;bewaar();history.pushState({tool:n},'');teken(true)}
 if(history.state?.tool!==0)history.replaceState({tool:0},'');
 addEventListener('popstate',e=>{const n=e.state?.tool;if(n===undefined||n===S.n)return;clearTimeout(straks);scherm.style.setProperty('--kant',n>S.n?1:-1);S.n=n;vers=false;zend=null;teken(true)});
 const knop={5:T.kies,6:T.stuur};
 function balk(){const n=S.n,v=$('.t-verder'),ok=[S.wie&&S.maat>=0,S.werk.length,S.winst.length,S.ai.length,true,true,S.tools.length===2][n];
  $('span',v).textContent=n===6&&!ok?T.nog(2-S.tools.length):n>0&&n<4&&!ok?T.over:knop[n]||T.volgende;v.setAttribute('aria-disabled',(n===0||n===6)&&!ok);v.style.visibility=n===0&&!ok?'hidden':'';
  $('.t-terug').style.visibility=n?'':'hidden';$$('.t-stappen i').forEach((e,i)=>e.classList.toggle('t-aan',i<=n));$('.t-stappen').hidden=n>4;$('.t-stappen').setAttribute('aria-label',T.vraag(Math.min(n+1,5)));
- $('.t-onder').classList.toggle('t-kort',n>4);$('.t-onder').hidden=n>6;$('.t-akkoord').hidden=n!==4;kaart.classList.toggle('t-slot',n===7)}
+ $('.t-onder').classList.toggle('t-kort',n>4);$('.t-onder').hidden=n>6;$('.t-akkoord').hidden=n>4;kaart.classList.toggle('t-slot',n===7)}
 function teken(focus){scherm.className='';void scherm.offsetWidth;[wie,werk,winst,ai,open,bewaard,tools,klaar][S.n]();if(S.n!==5)scherm.className='t-in';balk();
  if(focus){const t=kaart.getBoundingClientRect().top;if(Math.abs(t-104)>24)scrollTo({top:scrollY+t-104,behavior:rust?'auto':'smooth'});$('h3',scherm)?.focus({preventScroll:true})}}
 
@@ -137,10 +142,10 @@ function tools(){scherm.innerHTML=titel(T.toolkop)+`<ul class="t-tools">${Object
 
 // eerst de brief die vertrekt, ondertussen wordt er verstuurd. Lukt dat niet, dan staat alles er om te downloaden
 function klaar(){if(zend){const z=zend,v='<i class="t-g"></i><i></i><i style="width:70%"></i><i></i>',vel=`<div class="t-vel">${LOGO}${v}</div>`;zend=null;
- scherm.innerHTML=`<div class="t-zend a" role="status"><div class="t-brievenbus" aria-hidden="true"><div class="t-rug"></div>${vel.repeat(3)}<svg class="t-klep" viewBox="0 0 240 100"><path d="M18 0h204a18 18 0 0114 29l-101 65a26 26 0 01-30 0L4 29A18 18 0 0118 0z"/></svg><svg class="t-zak" viewBox="0 0 240 160"><path d="M0 30l106 70a26 26 0 0028 0l106-70v112a18 18 0 01-18 18H18a18 18 0 01-18-18z"/></svg></div><p class="t-groot">${T.onderweg}<br>${esc(S.mail)}</p></div>`;
+ scherm.innerHTML=`<div class="t-zend a" role="status"><div class="t-brievenbus" aria-hidden="true"><div class="t-rug"></div>${vel.repeat(3)}<svg class="t-klep" viewBox="0 0 240 100"><path d="M18 0h204a18 18 0 0114 29l-101 65a26 26 0 01-30 0L4 29A18 18 0 0118 0z"/></svg><svg class="t-zak" viewBox="0 0 240 160"><path d="M0 30l106 70a26 26 0 0028 0l106-70v112a18 18 0 01-18 18H18a18 18 0 01-18-18z"/></svg></div><p class="t-groot">${T.onderweg}</p></div>`;
  Promise.all([z,wacht(rust?0:2950)]).then(([ok])=>{gelukt=ok;if(S.n===7)teken(true)});return}
  const n=S.naam?', '+esc(S.naam.split(' ')[0]):'';
- scherm.innerHTML=`<div class="t-klaar"><div class="t-links"><h3 tabindex="-1">${gelukt?T.klaar(n):T.mislukt(n)}</h3><p>${gelukt?`${T.verstuurd} ${esc(S.mail)}`:T.misluktUitleg}</p><div class="t-pakket"><button class="a t-over" type="button"><span class="t-mini">${LOGO}<i></i><i></i><i style="width:60%"></i><i class="t-g"></i><i></i><i style="width:70%"></i></span><span class="t-groot">${T.overzicht}</span><small>${T.bekijk}</small></button>${S.tools.map(id=>{const p=pdf(id);return`<a class="a" href="${p.url}" download="${p.bestand}"><img src="${p.beeld}" alt="" width="437" height="618"><span class="t-groot">${I.tools[id]}</span><small>${T.download}</small></a>`}).join('')}</div></div>
+ scherm.innerHTML=`<div class="t-klaar"><div class="t-links"><h3 tabindex="-1">${gelukt?T.klaar(n):T.mislukt(n)}</h3><p>${gelukt?T.verstuurd(esc(S.mail)):T.misluktUitleg}</p><div class="t-pakket"><button class="a t-over" type="button"><span class="t-mini">${LOGO}<i></i><i></i><i style="width:60%"></i><i class="t-g"></i><i></i><i style="width:70%"></i></span><span class="t-groot">${T.overzicht}</span><small>${T.bekijk}</small></button>${S.tools.map(id=>{const p=pdf(id);return`<a class="a" href="${p.url}" download="${p.bestand}"><img src="${p.beeld}" alt="" width="437" height="618"><span class="t-groot">${I.tools[id]}</span><small>${T.download}</small></a>`}).join('')}</div></div>
  <div class="t-plan a"><div><h4>${T.samen}</h4><p>${T.duur}</p><a class="a" href="#plan">${T.plan} ${pijl(VOORUIT)}</a></div></div></div>`;
  $('.t-over').onclick=()=>{overzicht();venster.showModal();venster.scrollTop=0}}
 function overzicht(){const q=I.werk[G()],r=(k,l)=>l.length?`<div class="t-r"><span>${k}</span><p>${l.map(esc).join('<br>')}</p></div>`:'',stap=S.werk.slice(0,3).map(i=>q.o[i][1]);
