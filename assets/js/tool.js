@@ -103,12 +103,12 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')
 // wat in onze mail naar de bezoeker komt, in de taal van de bezoeker
 const voorMail=()=>{const q=I.werk[G()],stappen=S.werk.slice(0,3).map(i=>q.o[i][1]);return{stappen:stappen.length?stappen:[T.standaard],overzicht:[[q.k,S.werk.map(i=>q.o[i][0])],[I.winst.k,S.winst.map(i=>I.winst.o[i])],[I.ai.k,S.ai.map(i=>I.ai[G()][i])]].filter(r=>r[1].length).map(([k,l])=>[k,l.join(', ')])}};
 
-// de terugknop van de browser gaat naar de vorige vraag. Andere sprongen op de pagina laten de tool met rust
+// de terugknop van de browser gaat naar de vorige vraag. Na herladen is alles leeg, dan begint de tool bij vraag 1. Andere sprongen op de pagina laten de tool met rust
 function naar(n){if(n===S.n)return;clearTimeout(straks);scherm.style.setProperty('--kant',n>S.n?1:-1);vers=n===5&&S.n===4;S.ver=Math.max(S.ver,n);
  if(n===7)zend=vraagAan({...gegevens(),mail:voorMail(),tools:S.tools.map(id=>({naam:NL.tools[id],titel:I.tools[id],bestand:pdf(id).bestand}))}).catch(()=>false);
  S.n=n;bewaar();history.pushState({tool:n},'');teken(true)}
 if(history.state?.tool!==0)history.replaceState({tool:0},'');
-addEventListener('popstate',e=>{const n=e.state?.tool;if(n===undefined||n===S.n)return;clearTimeout(straks);scherm.style.setProperty('--kant',n>S.n?1:-1);S.n=n;vers=false;zend=null;teken(true)});
+addEventListener('popstate',e=>{let n=e.state?.tool;if(n===undefined)return;if(!S.wie||S.maat<0)n=0;if(n===S.n)return;clearTimeout(straks);scherm.style.setProperty('--kant',n>S.n?1:-1);S.n=n;vers=false;zend=null;teken(true)});
 const knop={5:T.kies,6:T.stuur};
 function balk(){const n=S.n,v=$('.t-verder'),ok=[S.wie&&S.maat>=0,S.werk.length,S.winst.length,S.ai.length,true,true,S.tools.length===2][n];
  $('span',v).textContent=n===6&&!ok?T.nog(2-S.tools.length):n>0&&n<4&&!ok?T.over:knop[n]||T.volgende;v.setAttribute('aria-disabled',(n===0||n===6)&&!ok);v.style.visibility=n===0&&!ok?'hidden':'';
@@ -132,7 +132,8 @@ function ai(){scherm.innerHTML=titel(I.ai.v,T.meer)+lijst(I.ai[G()],'ai');meer('
 function open(){scherm.innerHTML=titel(I.open.v,T.vrij)+`<div class="t-open">${I.open[G()].map(([q,vb])=>`<label class="a">${q}<textarea rows="1" maxlength="600" placeholder="${vb}"></textarea></label>`).join('')}</div>`;$$('textarea',scherm).forEach((t,i)=>{t.value=S.open[i];t.oninput=()=>S.open[i]=t.value.trim()})}
 
 // bewaard, en waar het naartoe mag
-const goed=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.mail);
+// dezelfde controle als in het Google-script
+const goed=()=>/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(S.mail);
 function bewaard(){const v=vers&&!rust;scherm.innerHTML=`<div class="t-bewaar ${v?'t-vol t-nieuw':''}"><div class="t-paneel a"><div class="t-zegel" role="status"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M19 33l9 9 17-19"/></svg><span class="t-groot">${T.bewaard}</span></div><div class="t-waaier" aria-hidden="true"><div class="t-vel">${LOGO}<b>${T.overzicht}</b><i class="t-g"></i><i></i><i style="width:70%"></i><i class="t-g" style="width:85%;margin-top:14px"></i><i></i><i style="width:55%"></i></div><div class="t-vel t-leeg">${T.gratis(1)}</div><div class="t-vel t-leeg">${T.gratis(2)}</div></div></div>
  <form class="t-vorm" novalidate><h3 tabindex="-1">${T.waar}</h3><p class="t-waarom">${T.waarom}</p><label for="t-mail">${T.mail}</label><input id="t-mail" type="email" autocomplete="email" maxlength="150" required aria-describedby="t-mf"><p class="t-fout" id="t-mf" role="alert" hidden>${T.fout}</p><label for="t-naam">${T.naam}</label><input id="t-naam" type="text" autocomplete="name" maxlength="100"><label for="t-tel">${T.tel}</label><input id="t-tel" type="tel" autocomplete="tel" maxlength="40"><label class="t-brief"><input id="t-brief" type="checkbox">${VINK}${T.brief}</label><p class="t-of">${T.of} <a href="#plan">${T.gesprek}</a></p><button hidden></button></form></div>`;
  ['mail','naam','tel'].forEach(k=>{const e=$('#t-'+k);e.value=S[k];e.oninput=()=>{S[k]=e.value.trim();if(k==='mail'&&goed()){$('#t-mf').hidden=true;e.removeAttribute('aria-invalid')}}});
