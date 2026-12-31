@@ -82,7 +82,7 @@ def main():
         paginas[url] = (f, f.read_text(encoding="utf-8"))
     P = {u: Pagina(t) for u, (_, t) in paginas.items()}
     versie = {n: hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:10] for n in ("stijl.css", "site.js", "assets/css/shared.css", "assets/css/insights.css", "assets/css/starter-kit.css",
-                                                                                     "assets/js/insights.js", "assets/js/starter-kit.js", "assets/js/gate.js")}
+                                                                                     "assets/js/insights.js", "assets/js/starter-kit.js", "assets/js/gate.js", "assets/css/tool.css", "assets/js/tool.js")}
     # openingsanimatie: aan = op beide startpagina's, uit = nergens een spoor ervan
     try:
         intro = json.loads((ROOT / "intro.json").read_text(encoding="utf-8"))["aan"] is True
@@ -182,7 +182,7 @@ def main():
     for x in re.findall(r"\((https://antedesign\.be[^)]*)\)", (ROOT / "llms.txt").read_text()):
         if x[len(BASE):] not in P:
             fout("llms.txt", f"dode link {x}")
-    for f in [*(ROOT / "beeld").iterdir(), *(ROOT / "assets").rglob("*.jpg"), *(ROOT / "assets").rglob("*.png")]:
+    for f in [*(x for x in (ROOT / "beeld").rglob("*") if x.is_file()), *(ROOT / "assets").rglob("*.jpg"), *(ROOT / "assets").rglob("*.png")]:
         b = f.read_bytes()
         if b"Exif\0\0" in b or b"EXIF" in b[:200] or b"GPSLatitude" in b:
             fout(f.relative_to(ROOT), "foto bevat verborgen gegevens (EXIF), verwijder ze")

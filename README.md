@@ -63,13 +63,21 @@ Geef ze een eigen titel, beschrijving, canonical, deelbeeld, de 3 taalregels (`n
 gestructureerde gegevens. Zet het paar in `NL` in `scripts/en.py` en beide adressen in `sitemap.xml`.
 Gestructureerde gegevens en `llms.txt` zeggen enkel wat ook op de pagina staat.
 
-## Contactformulier
+## Contactpagina
 
-De 5 vragen en het formulier om opgebeld te worden gaan naar een Google-script (`data-koppeling` in
-`contact/index.html`). Dat script bewaart ze in een Google Sheet en stuurt een mail naar `hello@antedesign.be`.
-De agenda komt van cal.com (`data-cal`) en laadt pas na de vragen. Antwoorden uit de Engelse versie komen in het
-Nederlands binnen (`data-waarde`), dan tellen ze samen. Na elke wijziging aan het script of het formulier: 1 test
-insturen en nakijken of de rij en de mail er zijn.
+Bovenaan staat meteen de agenda van cal.com (`data-cal`), met een schakelaar naar "Laat je opbellen". Daaronder, als kleinere
+stap, de vragentool "Waar begin jij met AI?" (`#tool`). Boekingen, belverzoeken en antwoorden uit de tool gaan naar een
+Google-script (`data-koppeling` in `contact/index.html`), dat ze in een Google Sheet bewaart en mailt. Alles van 1 bezoeker
+heeft dezelfde `code`. Wie opgebeld wil worden, kan een notitie achterlaten (`notitie`).
+
+**De tool** staat in `assets/js/tool.js` (ook alle tekst, NL en EN) en `assets/css/tool.css`. Ze bewaart
+na elke vraag (`tool-antwoorden`), ook als iemand halverwege stopt, en stuurt op het einde `tool-versturen` met het e-mailadres en de
+2 gekozen tools. Het script zet alles in 1 rij per bezoeker en mailt Anté, met het antwoord aan de bezoeker al klaar. Versturen doen we
+zelf, binnen 1 werkdag. Lukt het versturen niet, dan kan de bezoeker alles op de pagina zelf downloaden. Keuzes komen altijd in het Nederlands binnen.
+De pdf's staan in `assets/downloads/tool/`, hun beeld in `beeld/tool/`. Het AI-nieuws wisselt elke maand: nieuwe pdf en beeld toevoegen
+en de naam aanpassen in `PDF` in `tool.js`.
+
+Na elke wijziging aan het script of het formulier: 1 test insturen en nakijken of de rij en de mails er zijn.
 
 ## Foto's
 
